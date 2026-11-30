@@ -58,5 +58,17 @@
         "CB:DA:7A:76:9E:B9:B8:D7:58:BA:84:F6:22:9A:B4:E7:22:37:0C:59:8F:50:DE:D7:99:1A:A3:ED:04:7E:E7:C7"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.co.drawbread.haccp",
+      "sha256_cert_fingerprints": [
+        "64:8F:2B:94:C9:60:43:32:43:48:5F:01:3A:7C:EB:AF:35:CC:70:62:D6:20:7D:26:EC:98:42:BC:0C:E4:68:7E"
+      ]
+    }
   }
 ]
