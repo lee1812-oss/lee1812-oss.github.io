@@ -2,7 +2,7 @@
  "id": "/pos/bang_admin.html",
  "name": "빵을그리다 방송실 관리",
  "short_name": "방송실 관리",
- "description": "방송 받는 화면 이름·그룹을 관리하는 화면 (이사님 전용)",
+ "description": "방송 받는 화면 이름·그룹을 관리하는 화면 (상무님 전용)",
  "lang": "ko",
  "start_url": "bang_admin.html",
  "scope": "bang_admin.html",

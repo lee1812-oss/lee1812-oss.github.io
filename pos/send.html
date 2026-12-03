@@ -55,14 +55,14 @@ audio{width:100%;margin-top:10px}
 .who button.sel{background:#5A3A22;color:#fff;border-color:#5A3A22}
 .foot{font-size:17px;color:#4A4038;text-align:center;margin:16px 0 30px}
 </style></head><body>
-<header><h1>📢 방송실 보내기 <small style="font-size:17px;font-weight:700">v005 · 11/12 20:15</small></h1><button id="btnOut" style="display:none">설정</button></header>
+<header><h1>📢 방송실 보내기 <small style="font-size:17px;font-weight:700">v006 · 12/03 15:15</small></h1><button id="btnOut" style="display:none">설정</button></header>
 <main id="app"></main>
-<div class="foot">v005 (11/12 20:15) · 앱 이름 「방송실 보내기」로 설치할 수 있어요(설치 안내: lee1812-oss.github.io/pos/apps.html) · v004 · 받는 곳(전체·그룹·화면 이름)을 골라 보낼 수 있어요 · v003 · 누가 확인했는지 이름이 떠요 · 생산실 답장도 여기에 떠요 · 보낸 말은 생산실 포스기에서 소리와 함께 크게 떠요</div>
+<div class="foot">v006 (12/03 15:15) · 보내는 사람 단추 「이사님」을 「상무님」으로 바꿈 · v005 · 앱 이름 「방송실 보내기」로 설치할 수 있어요(설치 안내: lee1812-oss.github.io/pos/apps.html) · v004 · 받는 곳(전체·그룹·화면 이름)을 골라 보낼 수 있어요 · v003 · 누가 확인했는지 이름이 떠요 · 생산실 답장도 여기에 떠요 · 보낸 말은 생산실 포스기에서 소리와 함께 크게 떠요</div>
 <script>
 (function () {
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbxoQ4OCTBGw06Z6ttoSHiEnLt__WQ5NL-As1t66U9vQVH-tGOl_kDMYfUuod9ouU1QFOQ/exec';
-  var pin = localStorage.getItem('bang_send_pin') || '', from = localStorage.getItem('bang_from') || '대표님';
+  var pin = localStorage.getItem('bang_send_pin') || '', from = localStorage.getItem('bang_from') || '대표님'; if (from === '이사님') { from = '상무님'; try { localStorage.setItem('bang_from', from); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   var toSel = [], devInfo = null;
   function toLine() { return toSel.length ? toSel.join('·') + '에게만' : '모든 화면에'; }
@@ -86,7 +86,7 @@ audio{width:100%;margin-top:10px}
   function loginView(err) {
     $('btnOut').style.display = 'none';
     $('app').innerHTML = '<div class="box login"><h2>처음 한 번만 설정해요</h2><p>받은 「보내기 번호」를 넣어 주세요. 이 휴대폰이 기억해서 다음부터는 묻지 않아요.</p>' +
-      '<div class="who">' + ['대표님', '이사님', '사무실'].map(function (n) { return '<button data-w="' + n + '"' + (n === from ? ' class="sel"' : '') + '>' + n + '</button>'; }).join('') + '</div>' +
+      '<div class="who">' + ['대표님', '상무님', '사무실'].map(function (n) { return '<button data-w="' + n + '"' + (n === from ? ' class="sel"' : '') + '>' + n + '</button>'; }).join('') + '</div>' +
       '<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="보내기 번호">' +
       '<button class="btn b-send" id="go">시작하기</button><div class="msg err" id="lerr">' + (err || '') + '</div></div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (b) {
