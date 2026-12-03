@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="jojo-build" content="v002-20261029">
+<meta name="jojo-build" content="v003-20261203">
 <meta name="theme-color" content="#010736">
 <meta name="robots" content="noindex">
 <title>조조 비서</title>
@@ -83,7 +83,7 @@ footer b{color:var(--n)}
 </div></header>
 
 <div class="wrap">
-  <div class="notice hide" id="lock">이 기기는 아직 <b>연결</b>되지 않았어요. 이혜영 이사님께 받은 <b>연결 주소</b>로 한 번만 열어 주세요. 그 뒤로는 이 주소만 열어도 됩니다. 아래 바로가기는 지금도 쓸 수 있어요.</div>
+  <div class="notice hide" id="lock">이 기기는 아직 <b>연결</b>되지 않았어요. 이혜영 상무님께 받은 <b>연결 주소</b>로 한 번만 열어 주세요. 그 뒤로는 이 주소만 열어도 됩니다. 아래 바로가기는 지금도 쓸 수 있어요.</div>
   <div class="notice hide" id="err"></div>
 
   <h2>오늘 <small id="todaySub"></small></h2>
@@ -119,13 +119,13 @@ footer b{color:var(--n)}
 
   <footer>
     <div id="srcs"></div>
-    <div><b>조조 비서 홈 v002</b> · 1단계 시험판(이혜영 이사 시험용 임시 주소). 회사 계정이 생기면 주소를 옮겨요.</div>
+    <div><b>조조 비서 홈 v003</b> · 1단계 시험판(이혜영 상무 시험용 임시 주소). 회사 계정이 생기면 주소를 옮겨요.</div>
   </footer>
 </div>
 
 <script>
 'use strict';
-const VER='v002';
+const VER='v003';
 const FACTORY_URL='https://lee1812-oss.github.io/drawbread/factory.enc.json'; // 업무 대시보드 직원용 공장 자료(암호화)
 const HEALTH_API='https://script.google.com/macros/s/AKfycbzNl5rHzO50ma6wfpor9ScTccQkmXTviCfofLdq0E0EV3n1yRaA1lplrtoOgMfTPF0pDQ/exec';
 const NOTE_API='https://script.google.com/macros/s/AKfycbxY06btvioyILHCFRauZAjuY94PmsjEL6bxgew0DaqdWGja3KLxabQv3aqyO1xKDK1v/exec';
@@ -180,7 +180,7 @@ async function loadFactory(){
     const tmr=new Date(Date.parse(t+'T00:00:00Z')+864e5).toISOString().slice(0,10);
     setTile('Del',d0.custs.length,'곳',(d0.custs.length?names+'<br>':'')+(nx?(nx.date===tmr?'내일':esc(mdw(nx.date)))+' '+nx.custs.length+'곳':''),false);}
   else setTile('Del','-','','오늘 자료가 아직 없어요');
-  // 2) 재고 부족: 가용 재고 카드(김명우 대리 실물 − 아직 안 뺀 출고 예정)
+  // 2) 재고 부족: 가용 재고 카드(김명우 과장 실물 − 아직 안 뺀 출고 예정)
   const st=D.stock;
   if(st&&st.cnt){const n=(st.cnt.short||0)+(st.cnt.need||0);
     const bad=(st.rows||[]).filter(r=>r.lvl!=='ok').slice(0,2).map(r=>esc(r.nm)+' '+(r.needBox||0)+'박스').join(', ');
