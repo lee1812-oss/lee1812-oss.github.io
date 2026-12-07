@@ -5,7 +5,8 @@ body{margin:0;background:#111827;color:#fff;font:18px/1.4 system-ui,sans-serif;m
 h1{font-size:22px;margin:8px 14px 0;text-align:center}p{margin:2px 14px;text-align:center;color:#cbd5e1}
 .b{display:flex;flex-direction:column;gap:10px;padding:12px 14px 20px}
 a,button{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:12px;border:0;background:#1d4ed8;color:#fff;font-weight:700;font-size:19px;text-decoration:none;font-family:inherit}
-.g{background:#374151}</style></head><body><div id="w"></div><h1 id="nm"></h1><p id="co"></p><div class="b" id="b"></div>
+.g{background:#374151}</style><script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
+</head><body><div id="w"></div><h1 id="nm"></h1><p id="co"></p><div class="b" id="b"></div>
 <script>const q=new URLSearchParams(location.search),g=k=>q.get(k)||'',$=id=>document.getElementById(id);
 $('nm').textContent=(g('n')+' '+g('t')).trim();$('co').textContent=g('c');document.title=g('n')?g('n')+' 명함':'명함';
 let rot=0;if(g('i')){const im=new Image();im.alt='명함';im.src='https://lh3.googleusercontent.com/d/'+encodeURIComponent(g('i'));im.onerror=()=>{$('w').innerHTML='<p>명함 사진을 불러오지 못했어요</p>'};im.onclick=()=>{rot=(rot+90)%360;im.style.transform='rotate('+rot+'deg)'};$('w').appendChild(im);
