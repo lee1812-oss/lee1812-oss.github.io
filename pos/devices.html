@@ -17,6 +17,12 @@ button,input,select{font:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--br);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top h1{font-size:22px;margin:0;flex:1;min-width:180px}
 .top .t{font-size:15px;opacity:.9;white-space:nowrap}
+.vb{display:inline-block;font-size:14px;font-weight:700;background:rgba(255,255,255,.18);border-radius:8px;padding:2px 8px;vertical-align:middle;white-space:nowrap}
+.grp{font-size:19px;font-weight:800;color:var(--br);margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.grp:first-child{margin-top:4px}
+.grp .cnt{font-size:15px;font-weight:700;color:var(--sub)}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.upd{color:var(--info);border-color:#b9cde6}
 .btn{min-height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;font-weight:700;cursor:pointer}
 .btn:active{transform:scale(.98)}
 .btn.pri{background:var(--br);border-color:var(--br);color:#fff}
@@ -73,7 +79,7 @@ ol.steps li{margin:6px 0}
 </head>
 <body>
 <div class="top">
-  <h1>기기 전원 관리</h1>
+  <h1>기기 전원 관리 <span class="vb">v003 · 2026.12.14 17:50 업데이트</span></h1>
   <span class="t" id="tm"></span>
   <button class="btn add" id="addBtn" style="display:none">＋ 기기 추가</button>
 </div>
@@ -81,10 +87,13 @@ ol.steps li{margin:6px 0}
 <div class="sheet" id="sh"><div class="pane" id="pane"></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const VER='v002', API='https://script.google.com/macros/s/AKfycbzjUsV8qyoOoJ4pQqD3M1osmkCfHsSA5qzKNZpCVQAOyUw92OQCuQhQRyFul2JzkgZk/exec';
-const KIND={kiosk:['키오스크','🖥️'],pos:['포스기','🧾'],pc:['사무실 PC','💻'],etc:['기타','🔌']};
-const OPN={screen_off:'화면 끄기',screen_on:'화면 켜기',restart:'다시 시작',shutdown:'컴퓨터 끄기',cancel:'끄기 취소',wake:'원격으로 켜기'};
-const RES={pending:'1분 취소 대기 · 저장 안 한 앱이 있으면 종료가 막힐 수 있음',sent:'보냄 · 기기가 받기 전',ok:'실행됨',err:'실패',badmac:'실패(기기 주소 오류)',unknown:'실패'};
+const VER='v003', API='https://script.google.com/macros/s/AKfycbzjUsV8qyoOoJ4pQqD3M1osmkCfHsSA5qzKNZpCVQAOyUw92OQCuQhQRyFul2JzkgZk/exec';
+const KIND={kiosk:['키오스크','🖥️'],pos:['포스기','🧾'],pc:['컴퓨터','💻'],etc:['기타','🔌']};
+const AGENT_URL='device_agent.ps1';let LATEST={av:'',h:''};
+async function latestAgent(){try{const b=await (await fetch(AGENT_URL+'?t='+Date.now(),{cache:'no-store'})).arrayBuffer();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');const m=/AVER = '(a\d{3})'/.exec(new TextDecoder().decode(b));LATEST={av:m?m[1]:'',h}}catch(e){}}
+const avNo=v=>{const m=/^a(\d{3})$/.exec(String(v||''));return m?+m[1]:0};
+const OPN={screen_off:'화면 끄기',screen_on:'화면 켜기',restart:'다시 시작',shutdown:'컴퓨터 끄기',cancel:'끄기 취소',wake:'원격으로 켜기',sleep:'절전',lock:'화면 잠금',update:'도우미 새 버전'};
+const RES={pending:'1분 취소 대기 · 저장 안 한 앱이 있으면 종료가 막힐 수 있음',sent:'보냄 · 기기가 받기 전',ok:'실행됨',err:'실패',badmac:'실패(기기 주소 오류)',unknown:'실패',hash:'실패(파일 확인 안 됨)',badarg:'실패',bad:'실패(파일 이상)',oldagent:'도우미 업데이트 필요',unsafeagent:'도우미 업데이트 필요',relayonly:'제어 안 함'};
 const DAYN=['','월','화','수','목','금','토','일'];
 let A=localStorage.getItem('dm_a')||'', DATA=null, timer=null, skew=0;
 const $=s=>document.querySelector(s);
@@ -134,24 +143,27 @@ function render(){
   const now=Date.now()+skew;$('#tm').textContent='새로 읽음 '+hm(now);
   const ds=DATA.devs||[];
   if(!ds.length){$('#app').innerHTML=`<div class="empty"><p style="font-size:20px;font-weight:800;color:var(--ink)">아직 등록된 기기가 없어요</p><p>위의 「＋ 기기 추가」를 눌러 키오스크·포스기·PC를 넣어 주세요.</p></div><div class="ver">${VER}</div>`;return}
-  $('#app').innerHTML='<div class="grid">'+ds.map(d=>{
-    const k=KIND[d.kind]||KIND.etc,st=devState(d,now),on=st.c==='on',safe=d.st&&d.st.ver==='a002';
+  const groups=[];ds.forEach(d=>{const g=(d.place||'기타').split('·')[0].trim()||'기타';let x=groups.find(y=>y.g===g);if(!x)groups.push(x={g,ds:[]});x.ds.push(d)});
+  $('#app').innerHTML=groups.map(G=>`<div class="grp">📍 ${esc(G.g)} <span class="cnt">${G.ds.length}대 · 켜짐 ${G.ds.filter(d=>devState(d,now).c==='on').length}</span></div><div class="grid">`+G.ds.map(d=>{
+    const k=KIND[d.kind]||KIND.etc,st=devState(d,now),on=st.c==='on',an=avNo(d.st&&d.st.ver),safe=an>=2,nw=an>=3,canUpd=nw&&LATEST.av&&avNo(LATEST.av)>an;
     const L=d.last;let last='';
     if(L){last=`마지막 명령: <b>${OPN[L.op]||L.op}</b> · <span class="nw">${hm(L.at)} 보냄</span> → `+(L.res==='sent'?(now-L.at>60000&&L.op!=='wake'?'<span style="color:var(--warn)">아직 기기가 못 받음</span>':'기다리는 중'):`<span style="color:${L.res==='ok'?'var(--ok)':'var(--bad)'}">${RES[L.res]||L.res}${L.done?' '+hm(L.done):''}</span>`)+(L.op==='wake'&&L.by?` <span class="nw">(${esc(L.by)}이 신호 보냄)</span>`:'')}
-    const sdRecent=L&&(L.op==='restart'||L.op==='shutdown')&&now-L.at<70000;
+    const sdRecent=L&&(L.op==='restart'||L.op==='shutdown'||L.op==='sleep')&&now-L.at<70000;
     return `<div class="card" data-id="${d.id}">
       <div class="hd"><div class="ic">${k[1]}</div><div><div class="nm">${esc(d.name)}</div><div class="pl">${k[0]}${d.place?' · '+esc(d.place):''}</div></div>
         <button class="btn more" data-a="edit">⋯ 관리</button></div>
       <div class="st ${st.c}">${st.t}<small>${st.s}</small></div>
       ${d.relayOnly?`<div class="infobox">깨우기 신호 전달 전용 · 이 PC의 화면과 전원은 제어하지 않습니다.</div>${!d.enrolled?'<button class="btn pri" data-a="code">도우미 설치 번호 받기</button>':''}`:!d.enrolled?`<button class="btn pri" data-a="code">설치 번호 받기</button>`:on?`
       <div class="row"><button class="btn" data-a="screen_off">🌙 화면 끄기</button><button class="btn" data-a="screen_on">☀️ 화면 켜기</button></div>
+      <div class="row"><button class="btn" data-a="lock" ${nw?'':'disabled'}>🔒 화면 잠금</button><button class="btn" data-a="sleep" ${nw?'':'disabled'}>💤 절전</button></div>
       <div class="row"><button class="btn" data-a="restart" ${safe?'':'disabled'}>🔄 다시 시작</button><button class="btn red" data-a="shutdown" ${safe?'':'disabled'}>⏻ 컴퓨터 끄기</button></div>
-      ${sdRecent?`<button class="btn grn" data-a="cancel">✋ 끄기·다시 시작 취소 (1분 안에)</button>`:''}`
+      ${sdRecent?`<button class="btn grn" data-a="cancel">✋ 끄기·절전·다시 시작 취소</button>`:''}
+      ${canUpd?`<button class="btn upd" data-a="update">⬆ 도우미 새 버전 (${esc(d.st.ver)} → ${esc(LATEST.av)})</button>`:''}`
       :`<button class="btn pri" data-a="wake">⏻ 원격으로 켜기</button><div class="note">꺼진 컴퓨터는 같은 매장에 켜져 있는 다른 기기가 깨우는 신호를 보내요. 처음엔 안 될 수 있어요(아래 안내 참고).</div>`}
       ${d.kind==='pc'&&!d.relayOnly?`<div class="infobox"><b>담당자: ${esc(d.owner||'아직 지정 안 함')}</b><div class="note">휴대폰 ${d.phoneConnected?'연결됨':'미연결'} · 자기 컴퓨터만 제어</div><button class="btn" data-a="phone">개인 휴대폰 연결 관리</button></div>`:''}
-      ${!d.relayOnly?`<div class="sch"><span>${schedText(d.sched)}</span><button class="btn" data-a="sched">설정</button></div>`:''}${on&&!safe&&!d.relayOnly?'<div class="note">자료 보호를 위해 종료·재시작은 도우미 v002 업데이트 후 사용할 수 있습니다.</div>':''}
+      ${!d.relayOnly?`<div class="sch"><span>${schedText(d.sched)}</span><button class="btn" data-a="sched">설정</button></div>`:''}${on&&!nw&&!d.relayOnly?'<div class="note">'+(safe?'잠금·절전은':'잠금·절전·종료·재시작은')+' 이 기기에 새 도우미(a003)를 한 번 설치한 뒤 쓸 수 있어요. (지금 '+esc(d.st&&d.st.ver||'-')+')</div>':''}
       ${last?`<div class="last">${last}</div>`:''}
-    </div>`}).join('')+`</div><div class="ver">${VER} · 화면 켜기·끄기는 컴퓨터는 켜 둔 채 화면만 끄는 것이라 언제든 앱으로 다시 켤 수 있어요.</div>`;
+    </div>`}).join('')+'</div>').join('')+`<div class="ver">${VER} · 2026.12.14 17:50 업데이트 · 도우미 최신 ${esc(LATEST.av||'-')} · 화면 켜기·끄기는 컴퓨터는 켜 둔 채 화면만 끄는 것이라 언제든 앱으로 다시 켤 수 있어요.</div>`;
   document.querySelectorAll('.card button[data-a]').forEach(b=>b.onclick=()=>act(b.closest('.card').dataset.id,b.dataset.a));
 }
 const devById=id=>(DATA.devs||[]).find(d=>d.id===id);
@@ -159,13 +171,16 @@ function sheet(html){$('#pane').innerHTML=html;$('#sh').classList.add('show')}
 function close_(){$('#sh').classList.remove('show')}
 $('#sh').onclick=e=>{if(e.target.id==='sh')close_()};
 async function send(d,op){
-  const r=await call({op:'cmd',dev:d.id,cmd:op});
+  const o={op:'cmd',dev:d.id,cmd:op};if(op==='update'){if(!LATEST.h)await latestAgent();o.arg=LATEST.h}
+  const r=await call(o);
   if(r.ok){toast(`「${d.name}」에 ${OPN[op]} 보냈어요`+(op==='wake'?' (켜지기까지 1~2분)':''));load()}
-  else toast(({nomac:'이 기기의 네트워크 주소(MAC)를 아직 몰라요. 한 번 켜져 연결되면 자동으로 알게 돼요.',nohelper:'지금 켜져 있는 다른 기기가 없어서 깨울 수 없어요.',unsafeagent:'저장 파일 보호를 위해 새 도우미 설치가 필요해요. 설치 안내에서 다시 받아 실행해 주세요.',relayonly:'깨우기 전용 기기는 전원을 제어하지 않아요.'})[r.err]||('실패: '+r.err),5000);
+  else toast(({nomac:'이 기기의 네트워크 주소(MAC)를 아직 몰라요. 한 번 켜져 연결되면 자동으로 알게 돼요.',nohelper:'지금 켜져 있는 다른 기기가 없어서 깨울 수 없어요.',unsafeagent:'저장 파일 보호를 위해 새 도우미 설치가 필요해요. 설치 안내에서 다시 받아 실행해 주세요.',relayonly:'깨우기 전용 기기는 전원을 제어하지 않아요.',oldagent:'이 기능은 새 도우미(a003)를 설치한 기기에서만 돼요.',arg:'새 도우미 파일을 읽지 못했어요. 잠시 뒤 다시 눌러 주세요.'})[r.err]||('실패: '+r.err),5000);
 }
 function act(id,a){
   const d=devById(id);if(!d)return;
-  if(a==='screen_off'||a==='screen_on'||a==='cancel')return send(d,a);
+  if(a==='screen_off'||a==='screen_on'||a==='cancel'||a==='lock')return send(d,a);
+  if(a==='update'){sheet(`<h2>${esc(d.name)} 도우미 새 버전</h2><p>이 기기의 도우미를 <b>${esc(LATEST.av)}</b>로 바꿔요. 화면에는 아무것도 안 뜨고, 1분 안에 다시 연결돼요. 파일 지문이 맞을 때만 바꿔요.</p><div class="acts"><button class="btn" id="no">그만두기</button><button class="btn pri" id="yes">새 버전으로</button></div>`);$('#no').onclick=close_;$('#yes').onclick=()=>{close_();send(d,'update')};return}
+  if(a==='sleep'){sheet(`<h2>${esc(d.name)} 절전</h2><p>20초 뒤 절전에 들어가요(그 안에 「취소」 가능). 하던 작업은 그대로 남고, 전기는 거의 안 써요.</p><div class="warnbox">⚠ 절전 중에는 앱 연결이 끊겨요. 다시 쓰려면 현장에서 마우스·키보드·전원 버튼을 누르거나, 「원격으로 켜기」를 시도해 주세요(유선 연결 기기만 될 수 있어요).</div><div class="acts"><button class="btn" id="no">그만두기</button><button class="btn pri" id="yes">절전</button></div>`);$('#no').onclick=close_;$('#yes').onclick=()=>{close_();send(d,'sleep')};return}
   if(a==='wake')return send(d,'wake');
   if(a==='restart'||a==='shutdown'){
     const busy=d.st&&(d.st.idle||0)<120;
@@ -236,9 +251,9 @@ function codeView(name,code,exp){
 async function codeFor(d){const r=await call({op:'code',dev:d.id});if(r.ok)codeView(d.name,r.code,r.exp);else toast('실패: '+r.err)}
 $('#addBtn').onclick=()=>{
   sheet(`<h2>＋ 기기 추가</h2>
-    <label class="f">이름</label><input class="in" id="a_nm" maxlength="30" placeholder="예: 사무실 PC, 생산실 키오스크">
+    <label class="f">이름</label><input class="in" id="a_nm" maxlength="30" placeholder="예: 사무실 컴퓨터, 홈포스">
     <label class="f">종류</label><select class="in" id="a_k">${Object.keys(KIND).map(k=>`<option value="${k}" ${k==='pc'?'selected':''}>${KIND[k][1]} ${KIND[k][0]}</option>`).join('')}</select>
-    <label class="f">위치</label><input class="in" id="a_pl" maxlength="30" placeholder="예: 생산실">
+    <label class="f">위치</label><input class="in" id="a_pl" maxlength="30" placeholder="예: 사무실, 집, 생산실 (같은 위치끼리 묶여 보여요)">
     <p class="note">다음 화면에 나오는 6자리 번호를 그 컴퓨터에 넣으면 연결돼요.</p>
     <div class="acts"><button class="btn" id="no">닫기</button><button class="btn pri" id="yes">추가하고 번호 받기</button></div>`);
   $('#no').onclick=close_;
@@ -247,6 +262,7 @@ $('#addBtn').onclick=()=>{
     if(r.ok)codeView(nm,r.code,r.exp);else toast('추가 실패: '+r.err)};
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&A)load()});
+latestAgent().then(()=>{if(DATA)render()});
 if(A){load().then(()=>{if(A)loop()})}else pinView();
 </script>
 </body>
