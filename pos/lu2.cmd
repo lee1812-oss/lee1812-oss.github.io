@@ -1,0 +1,17 @@
+@echo off
+title Drawbread health7 weekdays
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText('%~f0');$i=$t.IndexOf('##PAY'+'LOAD##');$p=$t.Substring($i+11).Trim();iex ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($p)))"
+exit /b
+##PAYLOAD##
+JG89QCgpOyAkcj0nQzpcZHJhd2JyZWFkXGxvYmJ5X3R2XHUyX3Jlc3VsdC50eHQnCiRvKz0nZml4
+ICcrKEdldC1EYXRlIC1Gb3JtYXQgJ3l5eXktTU0tZGQgSEg6bW06c3MnKQokYT1AKCcvY3JlYXRl
+JywnL3RuJywnRHJhd2JyZWFkSGVhbHRoNycsJy90cicsJ3dzY3JpcHQuZXhlIEM6XGRyYXdicmVh
+ZFxoZWFsdGg3LnZicycsJy9zYycsJ3dlZWtseScsJy9kJywnTU9OLFRVRSxXRUQsVEhVLEZSSScs
+Jy9zdCcsJzA3OjAwJywnL2l0JywnL2YnKQomIHNjaHRhc2tzLmV4ZSAkYSAyPiYxIHwgRm9yRWFj
+aC1PYmplY3QgeyAkbys9KCdjcmVhdGU6ICcrJF8pIH0KJG8rPSctLS0gaGVhbHRoIHRhc2sgYWZ0
+ZXInCiRvKz0oc2NodGFza3MgL3F1ZXJ5IC90biBEcmF3YnJlYWRIZWFsdGg3IC92IC9mbyBMSVNU
+IHwgU2VsZWN0LVN0cmluZyAnTmV4dCBSdW58U2NoZWR1bGV8RGF5c3xTdGFydCBUaW1lfFRhc2sg
+VG8gUnVufOuLpOydjCDsi6Ttlol87J287KCVfOyalOydvHzsi5zsnpEg7Iuc6rCEfOyLpO2Wie2V
+oCDsnpHsl4V87JuUJykKJG8rPSctLS0gbG9iYnkgbG9nJwokbys9KEdldC1Db250ZW50ICdDOlxk
+cmF3YnJlYWRcbG9iYnlfdHZcbG9iYnlfdHYubG9nJyB8IFNlbGVjdC1PYmplY3QgLUxhc3QgOCkK
+JG8gfCBPdXQtRmlsZSAkciAtRW5jb2RpbmcgVVRGOApub3RlcGFkLmV4ZSAkcgo=
