@@ -1,4 +1,4 @@
-﻿# 빵을그리다 신발장 포스기 영상 대기화면 + 생산실 방송 맨 앞으로 v005 (2026-12-13)
+﻿# 빵을그리다 신발장 포스기 영상 대기화면 + 생산실 방송 맨 앞으로 v005b (2026-12-13)
 # v005 (2026-12-13, 이혜영 상무님 요청): 방송 창은 실시간 방송 중에만 화면에 나오고, 방송이 끝나면 자동으로 내려감(최소화, 받기는 계속).
 #       방송 중이 아닐 때 방송 창이 떠 있으면 1분 뒤 자동으로 내림(직원이 보고 있으면 손 뗀 뒤 1분).
 #       토·일요일은 10분 동안 손을 안 대면 모니터를 끔(10분마다 다시 확인). 주말에 방송이 오면 모니터를 켜서 보여 줌.
@@ -100,12 +100,13 @@ function KillVideo($why) {
 }
 function Allowed {
   if (Test-Path $offFile) { return '꺼 둠' }
+  $wd = [int](Get-Date).DayOfWeek; if ($wd -eq 0 -or $wd -eq 6) { return '주말' }   # v005b: 토·일은 영상 안 켬
   $n = Get-Date; $nm = $n.Hour * 60 + $n.Minute
   if ($nm -lt $ON_FROM -or $nm -ge $ON_TO) { return '시간 밖' }
   return ''
 }
 
-Log 'start v005'
+Log 'start v005b'
 KillVideo '시작 정리'
 $launched = [datetime]::MinValue; $running = $false; $lastFront = $null; $dbg = $false
 $bIdleSince = $null; $wkOff = [datetime]::MinValue; $monOff = $false
