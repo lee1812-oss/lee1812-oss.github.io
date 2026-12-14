@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0D1C42">
+<title>조조 CCTV 카메라 · 휴대폰</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#0D1C42;color:#FCF1D0;font:18px/1.5 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#010736}
+.top h1{font-size:21px;margin:0}.ver{font-size:13px;background:#BF913C;color:#fff;border-radius:8px;padding:3px 9px;white-space:nowrap}
+.wrap{padding:12px 14px}
+.st{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin:2px 0 10px}
+.dot{width:18px;height:18px;border-radius:50%;background:#9CA3AF;flex:none}.ok .dot{background:#22C55E}.wait .dot{background:#F59E0B}.bad .dot{background:#EF4444}
+.vbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;position:relative}
+video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.info div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:16px}
+.info b{display:block;font-size:22px;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;font-weight:800;min-height:56px;padding:0 18px;border-radius:12px;border:2px solid #FCF1D0;background:transparent;color:#FCF1D0;flex:1 1 auto}
+button.pri{background:#FCF1D0;color:#0D1C42}
+.note{font-size:16px;color:#E5E7EB;background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-top:6px}
+.note ol{margin:4px 0 0;padding-left:22px}.note li{margin:3px 0}
+.err{color:#FCA5A5;font-size:15px;white-space:pre-wrap;margin-top:8px}
+#dim{position:fixed;inset:0;background:#000;display:none;z-index:9;color:#555;font-size:16px;align-items:flex-end;justify-content:center;padding-bottom:40px}
+#dim.on{display:flex}
+</style></head><body>
+<div class="top"><h1>조조 CCTV 카메라</h1><span class="ver">v001 · 2026.12.14 15:40</span></div>
+<div class="wrap">
+<div class="st wait" id="st"><span class="dot"></span><span id="stx">준비 중...</span></div>
+<div class="vbox"><video id="v" autoplay muted playsinline></video></div>
+<div class="info"><div>보는 화면<b id="viewers">0</b></div><div>배터리<b id="bat">-</b></div></div>
+<div class="btns"><button class="pri" id="go">카메라 시작</button><button id="flip">앞/뒤 카메라</button><button id="dimB">화면 어둡게</button></div>
+<div class="note"><b>이 휴대폰을 CCTV로 쓰는 동안</b><ol>
+<li>이 화면을 켠 채로 두세요. 다른 앱으로 넘어가면 영상이 끊깁니다.</li>
+<li>충전기를 꽂아 두세요.</li>
+<li>와이파이에 연결해 두세요(데이터 요금 방지).</li>
+<li>「화면 어둡게」를 누르면 화면만 까맣게 되고 촬영은 계속됩니다. 화면을 한 번 누르면 돌아옵니다.</li>
+</ol>보는 곳: 조조 상황실 › CCTV 탭. 소리는 보내지 않습니다.</div>
+<div class="err" id="err"></div>
+</div>
+<div id="dim">촬영 중 · 화면을 누르면 돌아옵니다</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+var VER='v001';
+var K=(location.hash.match(/k=([\w-]+)/)||[])[1]||'';
+try{if(K)localStorage.setItem('jojoCamK',K);else K=localStorage.getItem('jojoCamK')||''}catch(e){}
+var V=document.getElementById('v'),ST=document.getElementById('st'),STX=document.getElementById('stx'),ERR=document.getElementById('err');
+var stream=null,facing='environment',peer=null,calls=[],conns=[],wake=null,started=false,bat=null,retryT=null;
+function S(c,t){ST.className='st '+c;STX.textContent=t}
+function E(t){ERR.textContent=t||''}
+function upd(){calls=calls.filter(function(c){return c.open!==false});document.getElementById('viewers').textContent=calls.length;
+  if(started&&peer&&peer.open&&stream)S('ok','촬영 중 · 상황실에서 볼 수 있습니다');}
+async function cam(){
+  var c={video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:15,max:20}},audio:false};
+  var s=await navigator.mediaDevices.getUserMedia(c);
+  var old=stream;stream=s;V.srcObject=s;V.play().catch(function(){});
+  var tr=s.getVideoTracks()[0];
+  tr.onended=function(){S('wait','카메라가 꺼졌습니다. 다시 켜는 중...');setTimeout(function(){cam().catch(camErr)},3000)};
+  calls.forEach(function(c){try{var sn=c.peerConnection&&c.peerConnection.getSenders().find(function(x){return x.track&&x.track.kind==='video'});if(sn)sn.replaceTrack(tr)}catch(e){}});
+  if(old)old.getTracks().forEach(function(t){t.stop()});
+}
+function camErr(e){var n=e&&e.name;S('bad',n==='NotAllowedError'?'카메라 사용이 막혀 있습니다. 주소창 왼쪽 자물쇠 › 권한 › 카메라 「허용」으로 바꿔 주세요.':'카메라를 켜지 못했습니다 ('+(n||e)+'). 다른 카메라 앱을 닫고 「카메라 시작」을 다시 눌러 주세요.')}
+function mkPeer(){
+  clearTimeout(retryT);try{peer&&peer.destroy()}catch(e){}
+  S('wait','상황실과 연결 준비 중...');
+  peer=new Peer(K,{debug:0});
+  peer.on('open',function(){E('');upd()});
+  peer.on('call',function(c){if(!stream){c.close();return}c.answer(stream);calls.push(c);upd();
+    c.on('close',function(){c.open=false;upd()});c.on('error',function(){c.open=false;upd()})});
+  peer.on('connection',function(cn){conns.push(cn);cn.on('data',function(d){if(d&&d.t==='status'){try{cn.send({t:'status',live:!!(stream&&stream.active),bat:bat?Math.round(bat.level*100):null,chg:bat?bat.charging:null,cam:facing==='user'?'앞':'뒤',ver:VER})}catch(e){}}});
+    cn.on('close',function(){conns=conns.filter(function(x){return x!==cn})})});
+  peer.on('disconnected',function(){S('wait','인터넷 연결이 잠깐 끊겼습니다. 다시 연결 중...');setTimeout(function(){try{peer.reconnect()}catch(e){mkPeer()}},3000)});
+  peer.on('error',function(e){var t=e&&e.type;
+    if(t==='unavailable-id'){S('wait','다른 화면에서 이 카메라가 이미 켜져 있습니다. 10초 뒤 다시 시도합니다.');retryT=setTimeout(mkPeer,10000);return}
+    if(t==='peer-unavailable')return;
+    S('wait','연결 오류('+t+'). 다시 연결 중...');retryT=setTimeout(mkPeer,6000)});
+}
+async function lock(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',function(){wake=null})}}catch(e){}}
+async function start(){
+  if(!K){S('bad','주소에 카메라 열쇠가 없습니다. 조조 상황실 CCTV 탭의 QR로 다시 열어 주세요.');return}
+  try{await cam()}catch(e){camErr(e);return}
+  started=true;document.getElementById('go').textContent='카메라 다시 켜기';
+  lock();if(!peer||peer.destroyed)mkPeer();else upd();
+}
+document.getElementById('go').onclick=function(){start()};
+document.getElementById('flip').onclick=function(){facing=facing==='environment'?'user':'environment';try{localStorage.setItem('jojoCamF',facing)}catch(e){}if(started)cam().catch(camErr)};
+document.getElementById('dimB').onclick=function(){document.getElementById('dim').classList.add('on')};
+document.getElementById('dim').onclick=function(){this.classList.remove('on')};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){lock();if(started&&(!stream||!stream.active))cam().catch(camErr)}});
+try{facing=localStorage.getItem('jojoCamF')||'environment'}catch(e){}
+if(navigator.getBattery)navigator.getBattery().then(function(b){bat=b;function f(){document.getElementById('bat').textContent=Math.round(b.level*100)+'%'+(b.charging?' 충전 중':'')}f();b.onlevelchange=f;b.onchargingchange=f});
+setInterval(function(){if(started&&peer&&peer.disconnected&&!peer.destroyed){try{peer.reconnect()}catch(e){}}},20000);
+if(!K)S('bad','주소에 카메라 열쇠가 없습니다. 조조 상황실 CCTV 탭의 QR로 다시 열어 주세요.');
+else{S('wait','「카메라 시작」을 눌러 주세요');
+  if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'camera'}).then(function(p){if(p.state==='granted')start()}).catch(function(){})}}
+</script></body></html>

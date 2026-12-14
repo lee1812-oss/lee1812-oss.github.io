@@ -1,68 +1,120 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>사무실 CCTV · 실시간</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>CCTV · 실시간</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F3F4F6;color:#111;font:18px/1.5 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#0D1C42;color:#FCF1D0}
 .top h1{font-size:22px;margin:0}.ver{font-size:14px;background:#BF913C;color:#fff;border-radius:8px;padding:3px 10px;white-space:nowrap}
-.wrap{max-width:1100px;margin:0 auto;padding:12px}
-.st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin:4px 0 10px}
+.wrap{max-width:1200px;margin:0 auto;padding:12px}
+.sel{display:flex;gap:6px;background:#E5E7EB;border-radius:14px;padding:5px;margin-bottom:12px}
+.sel button{flex:1 1 0;min-height:54px;border:0;border-radius:10px;background:transparent;color:#22396F;font-size:18px;padding:0 8px}
+.sel button.on{background:#22396F;color:#fff}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.grid.two{grid-template-columns:1fr}}
+.cam h2{font-size:19px;margin:0 0 4px}
+.st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin:2px 0 8px}
 .dot{width:16px;height:16px;border-radius:50%;background:#9CA3AF;flex:none}.ok .dot{background:#16A34A}.wait .dot{background:#F59E0B}.bad .dot{background:#DC2626}
 .vbox{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
 video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-button{font:inherit;font-weight:800;min-height:56px;padding:0 22px;border-radius:12px;border:2px solid #22396F;background:#fff;color:#22396F}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;font-weight:800;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;background:#fff;color:#22396F}
 button.pri{background:#22396F;color:#fff}
 .card{background:#fff;border:2px solid #E5E7EB;border-radius:14px;padding:16px;margin-top:12px}
 .card h2{font-size:20px;margin:0 0 6px}.card p{margin:4px 0 10px;color:#333}
+.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
 label{display:block;font-weight:700;margin:8px 0 4px}input{width:100%;font:inherit;padding:12px;border:2px solid #CBD5E1;border-radius:10px}
 .note{font-size:15px;color:#444;margin-top:10px}.err{color:#B91C1C;font-size:15px;white-space:pre-wrap}
+.qrrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#qr{background:#fff;padding:8px;border:2px solid #E5E7EB;border-radius:12px;line-height:0}
+#qr img,#qr svg{width:220px;height:220px}
+details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>사무실 CCTV · 실시간</h1><span class="ver">v001 · 2026.12.14 12:10</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v002 · 2026.12.14 15:45</span></div>
 <div class="wrap">
-<div class="st wait" id="st"><span class="dot"></span><span id="stx">연결 중...</span></div>
-<div class="vbox"><video id="v" autoplay muted playsinline></video></div>
-<div class="btns"><button class="pri" id="re">다시 연결</button><button id="fs">크게 보기</button></div>
-<div class="card" id="acc" style="display:none"><h2>처음 한 번: 카메라 계정 입력</h2>
+<div class="sel" id="sel"></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="acc" style="display:none"><h2>처음 한 번: 사무실 타포 카메라 계정 입력</h2>
 <p>타포 앱 › 카메라 › 설정(톱니) › 고급 설정 › 카메라 계정에서 만든 아이디와 비밀번호를 넣어 주세요.<br>사무실 PC로 바로 암호화되어 전달되고, 채팅·드라이브에는 남지 않습니다.</p>
 <label for="u">카메라 계정 아이디</label><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label for="p">카메라 계정 비밀번호</label><input id="p" type="password" autocomplete="new-password">
 <div class="btns"><button class="pri" id="save">저장하고 연결</button></div><div class="err" id="aerr"></div></div>
-<div class="note">영상은 사무실 PC를 거쳐 이 화면으로 바로 옵니다(서버 저장 없음). 사무실 PC가 꺼져 있으면 보이지 않습니다.</div>
-<div class="err" id="err"></div>
+<details class="card" id="add"><summary>휴대폰을 CCTV 카메라로 연결하기 (노트10+)</summary>
+<div class="qrrow"><div id="qr"></div><div style="flex:1 1 260px">
+<ol>
+<li>노트10+를 와이파이에 연결하고 충전기를 꽂습니다.</li>
+<li>노트10+ <b>카메라 앱</b>으로 왼쪽 QR을 비춥니다. 위에 뜨는 주소를 눌러 <b>크롬</b>으로 엽니다.</li>
+<li>「카메라 시작」을 누르고 카메라 사용을 <b>허용</b>합니다.</li>
+<li>노트10+를 원하는 곳에 세워 두고 그 화면을 켠 채로 둡니다. 이 화면 「노트10+」에 영상이 나옵니다.</li>
+</ol>
+<p class="note">QR을 찍기 어려우면 아래 단추로 주소를 복사해 노트10+로 보내 여세요. 이 주소는 이 카메라 전용 열쇠라 다른 사람에게 보내지 마세요.</p>
+<div class="btns"><button id="cp">카메라 주소 복사</button></div><div class="err" id="cperr"></div>
+</div></div></details>
+<div class="note">영상은 카메라에서 이 화면으로 바로 옵니다(서버 저장 없음). 사무실 타포는 사무실 PC가, 노트10+는 그 휴대폰 화면이 켜져 있어야 보입니다.</div>
 </div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
-var K=(location.hash.match(/k=([\w-]+)/)||[])[1]||'';
-var V=document.getElementById('v'),ST=document.getElementById('st'),STX=document.getElementById('stx'),ACC=document.getElementById('acc'),ERR=document.getElementById('err');
-var peer=null,conn=null,call=null,tmr=null,got=false;
-function S(c,t){ST.className='st '+c;STX.textContent=t}
+var H=location.hash;
+function hk(n){return (H.match(new RegExp('[#&]'+n+'=([\\w-]+)'))||[])[1]||''}
+var CAMS=[{id:'o',key:hk('k'),name:'사무실 타포',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false}].filter(function(c){return c.key});
+var PH=CAMS.find(function(c){return c.id==='n'});
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
-function stop(){try{call&&call.close()}catch(e){}try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}call=conn=peer=null;clearInterval(tmr)}
-function go(){
-  stop();got=false;ERR.textContent='';
-  if(!K){S('bad','주소에 열쇠가 없습니다. 조조 상황실 CCTV 탭에서 열어 주세요.');return}
-  S('wait','사무실 PC에 연결 중...');
-  peer=new Peer();
-  peer.on('open',function(){
-    conn=peer.connect(K,{reliable:true});
-    conn.on('open',function(){conn.send({t:'status'});tmr=setInterval(function(){try{conn.send({t:'status'})}catch(e){}},8000)});
-    conn.on('data',onData);
-    call=peer.call(K,dummy());
-    if(call)call.on('stream',function(s){V.srcObject=s;V.play().catch(function(){});got=true});
-  });
-  peer.on('error',function(e){if(e.type==='peer-unavailable')S('bad','사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.');else S('bad','연결 오류: '+e.type+' (다시 연결을 눌러 주세요)')});
-}
-function onData(d){if(!d)return;
-  if(d.t==='status'){
-    ACC.style.display=d.acc?'none':'block';
-    if(!d.acc)S('wait','카메라 계정 입력이 필요합니다 (아래)');
-    else if(d.live)S('ok','실시간 연결됨');
-    else S('wait','카메라 영상 받는 중...'+(d.err?' 카메라 응답 없음':''));
-    ERR.textContent=d.acc&&!d.live&&d.err?('카메라 메시지: '+d.err):'';
+function Cam(c){
+  var el=document.createElement('div');el.className='cam';
+  el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button></div><div class="err"></div>';
+  var st=el.querySelector('.st'),stx=el.querySelector('.stx'),v=el.querySelector('video'),er=el.querySelector('.err');
+  var peer=null,conn=null,call=null,tmr=null,rt=null,live=0,on=false;
+  function S(k,t){st.className='st '+k;stx.textContent=t}
+  function stop(){clearInterval(tmr);clearTimeout(rt);try{call&&call.close()}catch(e){}try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}call=conn=peer=null}
+  function retry(ms){clearTimeout(rt);if(on)rt=setTimeout(go,ms)}
+  function go(){stop();if(!on)return;er.textContent='';
+    S('wait',c.relay?'사무실 PC에 연결 중...':c.name+' 카메라에 연결 중...');
+    peer=new Peer();
+    peer.on('open',function(){
+      conn=peer.connect(c.key,{reliable:true});
+      conn.on('open',function(){conn.send({t:'status'});tmr=setInterval(function(){try{conn.send({t:'status'})}catch(e){}},8000)});
+      conn.on('data',onData);
+      call=peer.call(c.key,dummy());
+      if(call){call.on('stream',function(s){v.srcObject=s;v.play().catch(function(){});live=Date.now();if(!c.relay)S('ok','실시간 연결됨')});call.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})}
+    });
+    peer.on('error',function(e){if(e.type==='peer-unavailable'){S('bad',c.relay?'사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.':c.name+' 카메라 화면이 꺼져 있습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜 주세요. (15초마다 다시 찾음)');retry(15000)}else{S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
   }
-  if(d.t==='account'){document.getElementById('aerr').textContent=d.ok?'저장했습니다. 10초쯤 뒤 영상이 나옵니다.':'저장하지 못했습니다. 다시 시도해 주세요.';if(d.ok){document.getElementById('p').value='';setTimeout(function(){conn&&conn.send({t:'status'})},6000)}}
+  function onData(d){if(!d||d.t!=='status')return;
+    if(c.relay){
+      document.getElementById('acc').style.display=d.acc?'none':'block';
+      if(!d.acc)S('wait','카메라 계정 입력이 필요합니다 (아래)');
+      else if(d.live)S('ok','실시간 연결됨');
+      else S('wait','카메라 영상 받는 중...'+(d.err?' 카메라 응답 없음':''));
+      er.textContent=d.acc&&!d.live&&d.err?('카메라 메시지: '+d.err):'';
+    }else{
+      var b=d.bat!=null?(' · 배터리 '+d.bat+'%'+(d.chg?' 충전 중':'')):'';
+      if(d.live)S(d.bat!=null&&d.bat<20&&!d.chg?'wait':'ok','실시간 연결됨'+b+(d.bat!=null&&d.bat<20&&!d.chg?' (충전기를 꽂아 주세요)':''));
+      else S('wait',c.name+' 카메라가 꺼져 있습니다. 「카메라 시작」을 눌러 주세요'+b);
+    }
+  }
+  el.querySelector('.re').onclick=function(){if(on)go()};
+  el.querySelector('.fs').onclick=function(){(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)};
+  c.el=el;c.start=function(){if(on)return;on=true;go()};c.stop=function(){on=false;stop();v.srcObject=null};c.send=function(m){if(conn&&conn.open){conn.send(m);return true}return false};
+  c.onAcc=function(f){conn&&conn.on('data',function(d){if(d&&d.t==='account')f(d)})};
 }
-document.getElementById('save').onclick=function(){var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;if(!u||!p){document.getElementById('aerr').textContent='아이디와 비밀번호를 모두 넣어 주세요.';return}if(!conn||!conn.open){document.getElementById('aerr').textContent='사무실 PC와 아직 연결되지 않았습니다.';return}conn.send({t:'account',u:u,p:p})};
-document.getElementById('re').onclick=go;
-document.getElementById('fs').onclick=function(){var el=V;(el.requestFullscreen||el.webkitEnterFullscreen||el.webkitRequestFullscreen).call(el)};
-go();
+CAMS.forEach(Cam);
+var SEL=document.getElementById('sel'),GRID=document.getElementById('grid');
+var modes=CAMS.map(function(c){return{id:c.id,name:c.name}});if(CAMS.length>1)modes.push({id:'all',name:'둘 다'});
+var mode;try{mode=localStorage.getItem('cctvMode')}catch(e){}
+if(!modes.some(function(m){return m.id===mode}))mode=modes.length?modes[0].id:'';
+function show(m){mode=m;try{localStorage.setItem('cctvMode',m)}catch(e){}
+  [].forEach.call(SEL.children,function(b){b.classList.toggle('on',b.dataset.m===m)});
+  GRID.innerHTML='';GRID.className='grid'+(m==='all'?' two':'');
+  CAMS.forEach(function(c){var vis=m==='all'||m===c.id;if(vis){GRID.appendChild(c.el);c.start()}else c.stop()});
+  if(m!=='all'&&m!=='o')document.getElementById('acc').style.display='none';
+}
+if(modes.length>1)modes.forEach(function(m){var b=document.createElement('button');b.textContent=m.name;b.dataset.m=m.id;b.onclick=function(){show(m.id)};SEL.appendChild(b)});else SEL.style.display='none';
+if(!CAMS.length)GRID.innerHTML='<div class="err">주소에 열쇠가 없습니다. 조조 상황실 CCTV 탭에서 열어 주세요.</div>';else show(mode);
+document.getElementById('save').onclick=function(){var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,A=document.getElementById('aerr');var o=CAMS.find(function(c){return c.id==='o'});if(!u||!p){A.textContent='아이디와 비밀번호를 모두 넣어 주세요.';return}
+  if(!o||!o.send({t:'account',u:u,p:p})){A.textContent='사무실 PC와 아직 연결되지 않았습니다.';return}
+  A.textContent='보내는 중...';o.onAcc(function(d){A.textContent=d.ok?'저장했습니다. 10초쯤 뒤 영상이 나옵니다.':'저장하지 못했습니다. 다시 시도해 주세요.';if(d.ok)document.getElementById('p').value=''})};
+var ADD=document.getElementById('add');
+if(!PH)ADD.style.display='none';
+else{var purl='https://lee1812-oss.github.io/cctv/phone.html#k='+PH.key;
+  ADD.addEventListener('toggle',function(){if(ADD.open&&!document.getElementById('qr').firstChild){try{var q=qrcode(0,'M');q.addData(purl);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){document.getElementById('qr').textContent='QR을 만들지 못했습니다. 주소 복사를 써 주세요.'}}});
+  document.getElementById('cp').onclick=function(){var E=document.getElementById('cperr');(navigator.clipboard?navigator.clipboard.writeText(purl):Promise.reject()).then(function(){E.style.color='#15803D';E.textContent='복사했습니다. 노트10+로 보내 크롬에서 여세요.'}).catch(function(){E.textContent='복사가 막혀 있습니다. QR을 써 주세요.'})};
+}
 </script></body></html>
