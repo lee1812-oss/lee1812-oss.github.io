@@ -7,7 +7,7 @@
 .sel{display:flex;gap:6px;background:#E5E7EB;border-radius:14px;padding:5px;margin-bottom:12px}
 .sel button{flex:1 1 0;min-height:54px;border:0;border-radius:10px;background:transparent;color:#22396F;font-size:18px;padding:0 8px}
 .sel button.on{background:#22396F;color:#fff}
-.grid{display:grid;gap:14px}.grid.two{grid-template-columns:1fr 1fr}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:1fr 1fr}#devsel button.on{background:#0D1C42;color:#fff;border-color:#0D1C42}
 @media (max-width:760px){.grid.two{grid-template-columns:1fr}}
 .cam h2{font-size:19px;margin:0 0 4px}
 .st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin:2px 0 8px}
@@ -27,7 +27,7 @@ label{display:block;font-weight:700;margin:8px 0 4px}input{width:100%;font:inher
 #qr img,#qr svg{width:220px;height:220px}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v005 · 2026.12.14 16:32</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v006 · 2026.12.14 16:42</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -36,15 +36,15 @@ details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-
 <label for="u">카메라 계정 아이디</label><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label for="p">카메라 계정 비밀번호</label><input id="p" type="password" autocomplete="new-password">
 <div class="btns"><button class="pri" id="save">저장하고 연결</button></div><div class="err" id="aerr"></div></div>
-<details class="card" id="add"><summary>휴대폰을 CCTV 카메라로 연결하기 (노트10+)</summary>
+<details class="card" id="add"><summary>휴대폰·태블릿을 CCTV 카메라로 연결하기 (노트10+ · 탭 A9)</summary><div class="btns" id="devsel"></div>
 <div class="qrrow"><div id="qr"></div><div style="flex:1 1 260px">
 <ol>
-<li>노트10+를 와이파이에 연결하고 충전기를 꽂습니다.</li>
-<li>노트10+ <b>카메라 앱</b>으로 왼쪽 QR을 비춥니다. 위에 뜨는 주소를 눌러 <b>크롬</b>으로 엽니다.</li>
+<li><span class="dn">노트10+</span>를 와이파이에 연결하고 충전기를 꽂습니다.</li>
+<li><span class="dn">노트10+</span> <b>카메라 앱</b>으로 왼쪽 QR을 비춥니다. 위에 뜨는 주소를 눌러 <b>크롬</b>으로 엽니다.</li>
 <li>「카메라 시작」을 누르고 카메라 사용을 <b>허용</b>합니다.</li>
-<li>노트10+를 원하는 곳에 세워 두고 그 화면을 켠 채로 둡니다. 이 화면 「노트10+」에 영상이 나옵니다.</li>
+<li><span class="dn">노트10+</span>를 원하는 곳에 세워 두고 그 화면을 켠 채로 둡니다. 이 화면 「<span class="dn">노트10+</span>」에 영상이 나옵니다.</li>
 </ol>
-<p class="note">QR을 찍기 어려우면 아래 단추로 주소를 복사해 노트10+로 보내 여세요. 이 주소는 이 카메라 전용 열쇠라 다른 사람에게 보내지 마세요.</p>
+<p class="note">QR을 찍기 어려우면 아래 단추로 주소를 복사해 <span class="dn">노트10+</span>로 보내 여세요. 이 주소는 이 카메라 전용 열쇠라 다른 사람에게 보내지 마세요.</p>
 <div class="btns"><button id="cp">카메라 주소 복사</button></div><div class="err" id="cperr"></div>
 </div></div></details>
 <div class="note">영상은 카메라에서 이 화면으로 바로 옵니다(서버 저장 없음). 타포는 그 카메라가 있는 곳의 PC(사무실 또는 공장 복도)가, 노트10+는 그 휴대폰 화면이 켜져 있어야 보입니다.</div>
@@ -55,7 +55,7 @@ details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-
 var H=location.hash;
 function hk(n){return (H.match(new RegExp('[#&]'+n+'=([\\w-]+)'))||[])[1]||''}
 var LOC=['사무실','공장 복도'];
-var CAMS=[{id:'o',key:hk('k'),alt:hk('f'),name:'타포',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false,via:hk('k')||null,via0:hk('k')||null,miss:0}].filter(function(c){return c.key});
+var CAMS=[{id:'o',key:hk('k'),alt:hk('f'),name:'타포',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false,via:hk('k')||null,via0:hk('k')||null,miss:0},{id:'t',key:hk('t'),name:'탭 A9',relay:false,via:null,via0:null,miss:0}].filter(function(c){return c.key});
 var PH=CAMS.find(function(c){return c.id==='n'});
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
 function Cam(c){
@@ -106,7 +106,7 @@ function Cam(c){
 }
 CAMS.forEach(Cam);
 var SEL=document.getElementById('sel'),GRID=document.getElementById('grid');
-var modes=CAMS.map(function(c){return{id:c.id,name:c.name}});if(CAMS.length>1)modes.push({id:'all',name:'둘 다'});
+var modes=CAMS.map(function(c){return{id:c.id,name:c.name}});if(CAMS.length>1)modes.push({id:'all',name:CAMS.length>2?'모두':'둘 다'});
 var mode;try{mode=localStorage.getItem('cctvMode')}catch(e){}
 if(!modes.some(function(m){return m.id===mode}))mode=modes.length?modes[0].id:'';
 function show(m){mode=m;try{localStorage.setItem('cctvMode',m)}catch(e){}
@@ -120,10 +120,12 @@ if(!CAMS.length)GRID.innerHTML='<div class="err">주소에 열쇠가 없습니�
 document.getElementById('save').onclick=function(){var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,A=document.getElementById('aerr');var o=CAMS.find(function(c){return c.id==='o'});if(!u||!p){A.textContent='아이디와 비밀번호를 모두 넣어 주세요.';return}
   if(!o||!o.send({t:'account',u:u,p:p})){A.textContent='중계 PC와 아직 연결되지 않았습니다.';return}
   A.textContent='보내는 중...';o.onAcc(function(d){A.textContent=d.ok?'저장했습니다. 10초쯤 뒤 영상이 나옵니다.':'저장하지 못했습니다. 다시 시도해 주세요.';if(d.ok)document.getElementById('p').value=''})};
-var ADD=document.getElementById('add');
-if(!PH)ADD.style.display='none';
-else{var purl='https://lee1812-oss.github.io/cctv/phone.html#k='+PH.key;
-  ADD.addEventListener('toggle',function(){if(ADD.open&&!document.getElementById('qr').firstChild){try{var q=qrcode(0,'M');q.addData(purl);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){document.getElementById('qr').textContent='QR을 만들지 못했습니다. 주소 복사를 써 주세요.'}}});
-  document.getElementById('cp').onclick=function(){var E=document.getElementById('cperr');(navigator.clipboard?navigator.clipboard.writeText(purl):Promise.reject()).then(function(){E.style.color='#15803D';E.textContent='복사했습니다. 노트10+로 보내 크롬에서 여세요.'}).catch(function(){E.textContent='복사가 막혀 있습니다. QR을 써 주세요.'})};
-}
-</script></body></html>
+var ADD=document.getElementById('add'),PHS=CAMS.filter(function(c){return !c.relay}),CUR=null,DS=document.getElementById('devsel');
+function purl(){return 'https://lee1812-oss.github.io/cctv/phone.html#k='+CUR.key}
+function mkQr(){var Q=document.getElementById('qr');if(Q.firstChild)return;try{var q=qrcode(0,'M');q.addData(purl());q.make();Q.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){Q.textContent='QR을 만들지 못했습니다. 주소 복사를 써 주세요.'}}
+function setDev(c){CUR=c;[].forEach.call(ADD.querySelectorAll('.dn'),function(s){s.textContent=c.name});[].forEach.call(DS.children,function(b){b.classList.toggle('on',b.dataset.id===c.id)});document.getElementById('qr').innerHTML='';document.getElementById('cperr').textContent='';if(ADD.open)mkQr()}
+if(!PHS.length)ADD.style.display='none';
+else{PHS.forEach(function(c){var b=document.createElement('button');b.textContent=c.name;b.dataset.id=c.id;b.onclick=function(){setDev(c)};DS.appendChild(b)});if(PHS.length<2)DS.style.display='none';setDev(PHS[0]);
+  ADD.addEventListener('toggle',function(){if(ADD.open)mkQr()});
+  document.getElementById('cp').onclick=function(){var E=document.getElementById('cperr');(navigator.clipboard?navigator.clipboard.writeText(purl()):Promise.reject()).then(function(){E.style.color='#15803D';E.textContent='복사했습니다. '+CUR.name+'(으)로 보내 크롬에서 여세요.'}).catch(function(){E.textContent='복사가 막혀 있습니다. QR을 써 주세요.'})};
+}</script></body></html>
