@@ -56,7 +56,7 @@ var V=document.getElementById('v'),OUT=document.getElementById('out'),og=OUT.get
 var out=OUT.captureStream(15);
 var src=null,facing='environment',rot=0,land=true,peer=null,calls=[],conns=[],wake=null,started=false,bat=null,retryT=null,busy=false;
 var rCall=null,rConn=null,rT=null,rOk=false,lastDraw=0;
-try{facing=localStorage.getItem('jojoCamF')||'environment';rot=+(localStorage.getItem('jojoCamRot')||0)%360;land=localStorage.getItem('jojoCamLand')!=='0'}catch(e){}
+try{facing=localStorage.getItem('jojoCamF')||'environment';rot=+(localStorage.getItem('jojoCamRot')||0)%360;land=localStorage.getItem('jojoCamLand')!=='0';if(localStorage.getItem('jojoCamVer')!=='v004'){facing='environment';localStorage.setItem('jojoCamVer','v004');localStorage.setItem('jojoCamF','environment')}}catch(e){}
 function save(){try{localStorage.setItem('jojoCamF',facing);localStorage.setItem('jojoCamRot',String(rot));localStorage.setItem('jojoCamLand',land?'1':'0')}catch(e){}}
 function S(c,t){ST.className='st '+c;STX.textContent=t}
 function E(t){ERR.textContent=t||''}
