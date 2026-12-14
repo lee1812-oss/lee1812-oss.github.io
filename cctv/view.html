@@ -25,12 +25,35 @@ label{display:block;font-weight:700;margin:8px 0 4px}input{width:100%;font:inher
 .qrrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 #qr{background:#fff;padding:8px;border:2px solid #E5E7EB;border-radius:12px;line-height:0}
 #qr img,#qr svg{width:220px;height:220px}
+.mline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px;margin:0 0 8px;min-height:24px}.mline:empty{display:none}
+.now{background:#DC2626;color:#fff;border-radius:8px;padding:2px 10px;white-space:nowrap}.mline button{min-height:44px;font-size:16px;padding:0 14px}
+#motp .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.mdays{display:flex;gap:6px;flex-wrap:wrap}.mdays button{min-height:50px;font-size:17px;padding:0 16px}.mdays button.on{background:#22396F;color:#fff}
+.msum{background:#fff;border:2px solid #E5E7EB;border-radius:14px;padding:12px 16px;font-size:19px;font-weight:800;color:#0D1C42;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.msum .big{font-size:30px;color:#22396F}.msum .warn{color:#B45309;font-size:17px}.msum .bad{color:#B91C1C;font-size:17px}
+.dayh{font-size:19px;font-weight:800;margin:18px 0 8px;color:#0D1C42}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+button.mc{display:block;text-align:left;padding:0;min-height:0;border:2px solid #E5E7EB;border-radius:12px;background:#fff;overflow:hidden;color:#111;font-weight:400;cursor:pointer}
+.mc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1F2937}
+.mc .mt{padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:17px}.mc .mt b{font-size:21px;white-space:nowrap;color:#0D1C42}
+.mc.cur{border-color:#22396F;box-shadow:0 0 0 3px #22396F}
+.tag{font-size:14px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap;background:#E0E7FF;color:#22396F}.tag.p{background:#FEE2E2;color:#991B1B}.tag.n{background:#16A34A;color:#fff}
+.mplay{background:#fff;border:2px solid #22396F;border-radius:14px;padding:12px;margin:12px 0}.mpt{font-size:20px;font-weight:800;color:#0D1C42;margin-bottom:8px}
+.mplay .vbox{max-width:min(100%,calc(68vh*16/9));margin:0 auto}.mempty{background:#fff;border:2px dashed #CBD5E1;border-radius:14px;padding:22px;font-size:18px;color:#333;margin-top:12px}
+a.dl{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;color:#22396F;font-weight:800;text-decoration:none}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v007 · 2026.12.14 16:50</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v008 · 2026.12.15 05:30</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
+<div id="motp" style="display:none">
+<div class="mhead"><div class="mst st wait"><span class="dot"></span><span class="mstx">사무실 PC에 연결 중...</span></div><div class="mdays"></div></div>
+<div class="msum"></div>
+<div class="mplay" style="display:none"><div class="mpt"></div><div class="vbox"><video controls playsinline muted></video></div><div class="err"></div><div class="btns"><button class="mprev">← 이전 움직임</button><button class="mnext">다음 움직임 →</button><a class="dl" style="display:none">영상 저장</a><button class="mclose">닫기</button></div></div>
+<div class="mlist"></div>
+<div class="note">타포 카메라가 「움직임 감지」(사람 감지 포함) 신호를 보낸 장면만 모았습니다. 감지 4초 전부터 움직임이 멈춘 뒤 4초까지 저장하고 14일 동안 보관합니다. 기록은 사무실 PC에만 있고, 사무실 PC가 켜져 있어야 쌓입니다. 타포 앱에서 「동작 감지」가 켜져 있어야 합니다.</div>
+</div>
 <div class="card" id="acc" style="display:none"><h2>처음 한 번: 사무실 타포 카메라 계정 입력</h2>
 <p>타포 앱 › 카메라 › 설정(톱니) › 고급 설정 › 카메라 계정에서 만든 아이디와 비밀번호를 넣어 주세요.<br>사무실 PC로 바로 암호화되어 전달되고, 채팅·드라이브에는 남지 않습니다.</p>
 <label for="u">카메라 계정 아이디</label><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -47,7 +70,7 @@ details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-
 <p class="note">QR을 찍기 어려우면 아래 단추로 주소를 복사해 <span class="dn">노트10+</span>로 보내 여세요. 이 주소는 이 카메라 전용 열쇠라 다른 사람에게 보내지 마세요.</p>
 <div class="btns"><button id="cp">카메라 주소 복사</button></div><div class="err" id="cperr"></div>
 </div></div></details>
-<div class="note">영상은 카메라에서 이 화면으로 바로 옵니다(서버 저장 없음). 타포는 그 카메라가 있는 곳의 PC(사무실 또는 공장 복도)가, 노트10+는 그 휴대폰 화면이 켜져 있어야 보입니다.</div>
+<div class="note" id="livenote">영상은 카메라에서 이 화면으로 바로 옵니다(서버 저장 없음). 타포는 그 카메라가 있는 곳의 PC(사무실 또는 공장 복도)가, 노트10+는 그 휴대폰 화면이 켜져 있어야 보입니다.</div>
 </div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -60,7 +83,7 @@ var PH=CAMS.find(function(c){return c.id==='n'});
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
 function Cam(c){
   var el=document.createElement('div');el.className='cam';
-  el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
+  el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="mline"></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
   var st=el.querySelector('.st'),stx=el.querySelector('.stx'),v=el.querySelector('video'),er=el.querySelector('.err');
   var peer=null,conn=null,call=null,tmr=null,rt=null,live=0,on=false;
   v.addEventListener('loadeddata',function(){if(!c.relay&&on){clearTimeout(c.ft);S('ok','실시간 연결됨');try{conn&&conn.open&&conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}}});
@@ -90,6 +113,10 @@ function Cam(c){
       else S('wait',lc()+'에서 타포 영상을 찾는 중...'+(d.err?' 카메라 응답 없음':''));
       if(!d.live&&c.keys.length>1){c.bad++;if(c.bad>=4){S('wait',lc()+'에 타포 영상이 없어 '+LOC[(c.ki+1)%2]+'에서 찾습니다...');flip()}}
       er.textContent=d.acc&&!d.live&&d.err?('카메라 메시지: '+d.err):'';
+      var ml=el.querySelector('.mline'),mo=d.mot;
+      if(mo&&c.ki===0&&modes.some(function(x){return x.id==='mot'})){var stale=mo.at&&(Date.now()-new Date(mo.at).getTime()>120000);
+        ml.innerHTML=(mo.act&&!stale?'<span class="now">● 지금 움직임 감지 중</span>':'<span>'+(mo.last?'마지막 움직임 '+motWhen(mo.last):'아직 움직임 기록 없음')+'</span>')+'<button class="sm gomot">움직임만 보기</button>';
+        ml.querySelector('.gomot').onclick=function(){show('mot')}}else ml.innerHTML='';
     }else{
       var b=(d.bat!=null?(' · 배터리 '+d.bat+'%'+(d.chg?' 충전 중':'')):'')+(d.cam?(' · '+d.cam+' 카메라'+(d.rot!=null?' · '+d.rot+'°':'')+(d.land===false?' · 원래 모양':'')):'');
       if(d.live&&v.srcObject&&!(v.videoWidth>0))return;
@@ -109,12 +136,67 @@ function Cam(c){
 CAMS.forEach(Cam);
 var SEL=document.getElementById('sel'),GRID=document.getElementById('grid');
 var modes=CAMS.map(function(c){return{id:c.id,name:c.name}});if(CAMS.length>1)modes.push({id:'all',name:CAMS.length>2?'모두':'둘 다'});
+if(hk('k'))modes.push({id:'mot',name:'움직임만 보기'});
+function p2(n){return(n<10?'0':'')+n}
+function dkey(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
+function motWhen(s){var d=new Date(s);if(isNaN(d))return '';var t=p2(d.getHours())+':'+p2(d.getMinutes());var k=dkey(d),y=new Date();y.setDate(y.getDate()-1);return k===dkey(new Date())?'오늘 '+t:(k===dkey(y)?'어제 '+t:(d.getMonth()+1)+'/'+d.getDate()+' '+t)}
+var MOT=(function(){
+  var P=document.getElementById('motp'),L=P.querySelector('.mlist'),SB=P.querySelector('.mst'),SX=P.querySelector('.mstx'),SUM=P.querySelector('.msum'),DY=P.querySelector('.mdays'),PL=P.querySelector('.mplay'),PV=PL.querySelector('video'),PT=PL.querySelector('.mpt'),PE=PL.querySelector('.err'),DL=PL.querySelector('.dl');
+  var KEY=hk('k'),peer=null,conn=null,on=false,rt=null,lt=null,iv=null,days=1,items=[],shown=[],st=null,thumbs={},clips={},tq=[],tBusy=null,cur=null,seen='',ct=null;
+  try{days=+(localStorage.getItem('cctvMotDays')||1)||1;seen=localStorage.getItem('cctvMotSeen')||''}catch(e){}
+  [[1,'오늘'],[2,'어제부터'],[3,'3일'],[7,'7일'],[14,'14일']].forEach(function(o){var b=document.createElement('button');b.textContent=o[1];b.dataset.d=o[0];b.onclick=function(){days=o[0];try{localStorage.setItem('cctvMotDays',String(days))}catch(e){}mark();req()};DY.appendChild(b)});
+  function mark(){[].forEach.call(DY.children,function(b){b.classList.toggle('on',+b.dataset.d===days)})}mark();
+  function S(k,t){SB.className='mst st '+k;SX.textContent=t}
+  function stop(){clearTimeout(rt);clearTimeout(lt);clearInterval(iv);clearTimeout(ct);try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}conn=peer=null;tBusy=null;tq=[]}
+  function retry(ms){clearTimeout(rt);if(on)rt=setTimeout(go,ms)}
+  function go(){stop();if(!on)return;S('wait','사무실 PC에 연결 중...');peer=new Peer();
+    peer.on('open',function(){conn=peer.connect(KEY,{reliable:true});
+      conn.on('open',function(){S('ok','사무실 PC 연결됨');req();iv=setInterval(req,30000)});
+      conn.on('data',onD);conn.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})});
+    peer.on('error',function(e){if(e.type==='peer-unavailable'){S('bad','사무실 PC 중계가 꺼져 있어 움직임 기록을 불러올 수 없습니다. 사무실 PC가 켜져 있는지 확인해 주세요. (15초마다 다시 시도)');retry(15000)}else{S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
+  }
+  function req(){if(!conn||!conn.open)return;conn.send({t:'motion',op:'list',days:days});clearTimeout(lt);lt=setTimeout(function(){if(!items.length)S('bad','사무실 PC가 움직임 기록에 답하지 않습니다. 중계 프로그램이 옛 버전일 수 있습니다.')},12000)}
+  function onD(d){if(!d||d.t!=='motion')return;
+    if(d.op==='list'){clearTimeout(lt);if(d.err){S('bad','움직임 기록을 읽지 못했습니다.');return}S('ok','사무실 PC 연결됨 · 30초마다 새로 확인');items=d.items||[];st=d.st;render();return}
+    if(d.op==='thumb'){if(d.ok&&d.buf)thumbs[d.id]=URL.createObjectURL(new Blob([d.buf],{type:'image/jpeg'}));else thumbs[d.id]='x';var im=L.querySelector('img[data-id="'+d.id+'"]');if(im&&thumbs[d.id]!=='x')im.src=thumbs[d.id];tBusy=null;nextThumb();return}
+    if(d.op==='clip'){clearTimeout(ct);if(d.ok&&d.buf){clips[d.id]=URL.createObjectURL(new Blob([d.buf],{type:'video/mp4'}))}if(cur===d.id){if(clips[d.id])setClip(d.id);else PE.textContent='이 움직임은 영상이 없습니다(사진만 있음).'}}
+  }
+  function nextThumb(){if(tBusy||!conn||!conn.open)return;while(tq.length&&thumbs[tq[0]])tq.shift();if(!tq.length)return;tBusy=tq.shift();conn.send({t:'motion',op:'thumb',id:tBusy});setTimeout(function(){var b=tBusy;if(b&&!thumbs[b]){tBusy=null;nextThumb()}},15000)}
+  function kind(k){return k==='IsPeople'?['사람','p']:(k==='TEST'?['시험','']:['움직임',''])}
+  function fday(s){var y=+s.substr(0,4),m=+s.substr(4,2),d=+s.substr(6,2);return m+'월 '+d+'일 ('+'일월화수목금토'.charAt(new Date(y,m-1,d).getDay())+')'}
+  function ftime(id){return id.substr(9,2)+':'+id.substr(11,2)+':'+id.substr(13,2)}
+  function render(){var cut=new Date();cut.setDate(cut.getDate()-(days-1));var ck=dkey(cut),tk=dkey(new Date());
+    shown=items.filter(function(it){return it&&it.id&&it.id.substr(0,8)>=ck});
+    var todayN=items.filter(function(it){return it.id.substr(0,8)===tk}).length,last=items[0];
+    var h='<span>오늘 움직임</span><span class="big">'+todayN+'건</span>'+(last?'<span>마지막 '+motWhen(last.t)+'</span>':'');
+    if(st){var stale=st.at&&(Date.now()-new Date(st.at).getTime()>120000);if(stale)h+='<span class="bad">※ 움직임 기록 프로그램이 멈춰 있습니다('+motWhen(st.at)+'부터)</span>';else if(st.act)h+='<span class="now">● 지금 움직임 감지 중</span>';else if(!st.sub)h+='<span class="warn">※ 카메라 움직임 신호에 다시 연결하는 중입니다</span>'}else h+='<span class="bad">※ 움직임 기록 프로그램 상태를 모릅니다</span>';
+    SUM.innerHTML=h;
+    if(!shown.length){L.innerHTML='<div class="mempty">'+(days===1?'오늘은':'이 기간에는')+' 아직 움직임이 감지되지 않았습니다. 움직임이 생기면 여기에 사진과 짧은 영상이 쌓입니다.</div>';return}
+    var g={},order=[];shown.forEach(function(it){var k=it.id.substr(0,8);if(!g[k]){g[k]=[];order.push(k)}g[k].push(it)});
+    var out='';order.forEach(function(k){out+='<div class="dayh">'+fday(k)+' · '+g[k].length+'건</div><div class="mgrid">';g[k].forEach(function(it){var kk=kind(it.kind),tb=thumbs[it.id];
+      out+='<button class="mc'+(cur===it.id?' cur':'')+'" data-id="'+it.id+'"><img data-id="'+it.id+'" alt=""'+(tb&&tb!=='x'?' src="'+tb+'"':'')+'><div class="mt"><b>'+ftime(it.id)+'</b><span>'+(it.dur||0)+'초</span>'+(seen&&it.id>seen?'<span class="tag n">새로</span>':'')+'<span class="tag '+kk[1]+'">'+kk[0]+'</span></div></button>'});out+='</div>'});
+    L.innerHTML=out;[].forEach.call(L.querySelectorAll('.mc'),function(b){b.onclick=function(){play(b.dataset.id)}});
+    tq=shown.slice(0,80).map(function(it){return it.id}).filter(function(id){return !thumbs[id]});nextThumb();
+    if(items[0]&&items[0].id>seen){var nw=items[0].id;setTimeout(function(){seen=nw;try{localStorage.setItem('cctvMotSeen',nw)}catch(e){}},20000)}
+  }
+  function setClip(id){PE.textContent='';PV.src=clips[id];PV.play().catch(function(){});DL.href=clips[id];DL.download='CCTV_움직임_'+id+'.mp4';DL.style.display=''}
+  function play(id){var it=items.find(function(x){return x.id===id});if(!it)return;cur=id;PL.style.display='';
+    PT.textContent=fday(id.substr(0,8))+' '+ftime(id)+' · '+(it.dur||0)+'초 · '+kind(it.kind)[0];
+    [].forEach.call(L.querySelectorAll('.mc'),function(b){b.classList.toggle('cur',b.dataset.id===id)});
+    PV.removeAttribute('src');PV.poster=thumbs[id]&&thumbs[id]!=='x'?thumbs[id]:'';DL.style.display='none';
+    if(clips[id])setClip(id);else if(it.clip===false)PE.textContent='이 움직임은 영상이 없습니다(사진만 있음).';else if(conn&&conn.open){PE.textContent='영상을 불러오는 중입니다...';conn.send({t:'motion',op:'clip',id:id});clearTimeout(ct);ct=setTimeout(function(){if(cur===id&&!clips[id])PE.textContent='영상을 불러오지 못했습니다. 다시 눌러 주세요.'},40000)}else PE.textContent='사무실 PC와 연결되지 않았습니다.';
+    PL.scrollIntoView({behavior:'smooth',block:'start'})}
+  function step(n){var i=shown.findIndex(function(x){return x.id===cur});var j=i+n;if(i<0||j<0||j>=shown.length)return;play(shown[j].id)}
+  PL.querySelector('.mprev').onclick=function(){step(1)};PL.querySelector('.mnext').onclick=function(){step(-1)};PL.querySelector('.mclose').onclick=function(){cur=null;PV.pause();PL.style.display='none';[].forEach.call(L.querySelectorAll('.mc.cur'),function(b){b.classList.remove('cur')})};
+  return{start:function(){P.style.display='';if(on)return;on=true;go()},stop:function(){P.style.display='none';on=false;stop();try{PV.pause()}catch(e){}}};
+})();
 var mode;try{mode=localStorage.getItem('cctvMode')}catch(e){}
 if(!modes.some(function(m){return m.id===mode}))mode=modes.length?modes[0].id:'';
 function show(m){mode=m;try{localStorage.setItem('cctvMode',m)}catch(e){}
   [].forEach.call(SEL.children,function(b){b.classList.toggle('on',b.dataset.m===m)});
   GRID.innerHTML='';GRID.className='grid'+(m==='all'?' two':'');
   CAMS.forEach(function(c){var vis=m==='all'||m===c.id;if(vis){GRID.appendChild(c.el);c.start()}else c.stop()});
+  if(m==='mot')MOT.start();else MOT.stop();document.getElementById('livenote').style.display=m==='mot'?'none':'';document.getElementById('add').style.display=m==='mot'||!CAMS.some(function(c){return !c.relay})?'none':'';
   if(m!=='all'&&m!=='o')document.getElementById('acc').style.display='none';
 }
 if(modes.length>1)modes.forEach(function(m){var b=document.createElement('button');b.textContent=m.name;b.dataset.m=m.id;b.onclick=function(){show(m.id)};SEL.appendChild(b)});else SEL.style.display='none';
