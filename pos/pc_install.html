@@ -1,19 +1,78 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>빵을그리다 방송실 받기 · 사무실 PC 설치 v004</title>
-<style>body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#F6F1EA;color:#2A1A10;word-break:keep-all}
-.w{max-width:760px;margin:0 auto;padding:24px 22px}h1{font-size:30px;margin:0 0 6px;color:#3B2416}h1 small{font-size:.55em;color:#5A4030}
-p.s{font-size:19px;margin:0 0 18px;color:#3B2416;line-height:1.6}
-a.b{display:block;text-align:center;background:#7A4A26;color:#fff;font-size:26px;font-weight:800;padding:20px;border-radius:14px;text-decoration:none;margin:18px 0;min-height:54px}
-ol{font-size:20px;line-height:1.7;padding-left:28px}li{margin:6px 0}
-.n{background:#fff;border:2px solid #C9B49A;border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.6}</style><script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
-</head><body><div class="w">
-<h1>📢 빵을그리다 방송실 받기 · 사무실 PC 설치 <small>v004 · 11/12 16:34</small></h1>
-<p class="s">1. 방송실 전달이 오면 이 PC 화면 맨 앞에 크게 뜨고, 3번 읽은 뒤 저절로 닫힙니다.<br>2. 「닫기」를 누르면 이 PC에서만 닫히고, 생산실 「확인」에는 영향이 없습니다.</p>
-<a class="b" href="bang_pc_install.cmd" download="bang_pc_install.cmd">① 설치 파일 받기</a>
-<ol><li>아래쪽에 「위험할 수 있는 파일」 경고가 나오면 <b>「계속」</b> 또는 <b>「유지」</b>를 누릅니다.</li>
-<li>받은 파일(bang_pc_install.cmd)을 누르고, 파란 경고 창이 나오면 <b>「추가 정보 → 실행」</b>을 누릅니다.</li>
-<li>방송 창이 뜨면 <b>받는 번호</b>를 한 번만 넣습니다. (번호는 이혜영 상무님께 따로 받기)</li>
-<li>이어서 <b>「이 화면 이름」</b>을 정합니다. 본인 이름(예: 서재우)을 넣거나 아래 단추를 누르고, 그룹은 <b>「사무실」</b> 그대로 두고 <b>「등록하기」</b>를 누릅니다.</li>
-<li>「설치 완료」 창을 닫고, 방송 창은 <b>아래로 내려 두기</b>만 하면 끝입니다. (창을 닫지 마세요)</li></ol>
-<div class="n">끄고 싶을 때: 상무님께 「내 PC 방송 꺼 줘」라고 말해 주세요.</div>
-</div></body></html>
+<title>빵을그리다 방송실 받기 · 내 PC 설치 v005</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Malgun Gothic",sans-serif;background:#F4EEE6;color:#24170E;word-break:keep-all;overflow-wrap:break-word;font-size:18px;line-height:1.6}
+.top{background:#5A3A22;color:#fff}
+.top .in{max-width:820px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:27px;margin:0;line-height:1.3;flex:1;min-width:260px;text-wrap:balance}
+.ver{background:#FCF1D0;color:#5A3A22;font-weight:800;font-size:15px;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.w{max-width:820px;margin:0 auto;padding:18px 22px 40px}
+.lead{background:#fff;border:2px solid #D9C7B2;border-radius:14px;padding:14px 18px;font-size:19px}
+h2{font-size:22px;color:#5A3A22;margin:26px 0 10px;border-bottom:3px solid #D9C7B2;padding-bottom:4px}
+.chk{background:#E8F5EC;border:2px solid #9CCBAE;border-radius:14px;padding:12px 18px}
+.lab{display:inline-block;font-size:14px;font-weight:800;padding:2px 10px;border-radius:12px;color:#fff;margin-right:6px;white-space:nowrap;vertical-align:2px}
+.g{background:#1E7B45}.o{background:#B86A00}.r{background:#B42318}.b{background:#2F5E9E}.br{background:#7A4A26}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:#fff;border:2px solid #E2D4C3;border-radius:14px;padding:12px 16px 12px 64px;margin:10px 0;position:relative;font-size:19px}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:38px;height:38px;border-radius:50%;background:#7A4A26;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.k{display:inline-block;border:2px solid #5A3A22;border-bottom-width:4px;border-radius:7px;padding:0 9px;font-weight:800;background:#FFFBF4;white-space:nowrap;font-size:17px;line-height:1.5}
+.cmd{display:block;margin:10px 0 4px;background:#24170E;color:#FCF1D0;font-family:Consolas,monospace;font-size:15px;padding:10px 12px;border-radius:9px;word-break:keep-all;overflow-wrap:anywhere;user-select:all}
+button.copy,a.btn{display:block;width:100%;text-align:center;background:#7A4A26;color:#fff;font:800 22px Pretendard,"Malgun Gothic",sans-serif;padding:15px;border:0;border-radius:12px;text-decoration:none;min-height:58px;cursor:pointer;margin-top:8px}
+button.copy.done{background:#1E7B45}
+a.btn.sub{background:#fff;color:#5A3A22;border:3px solid #7A4A26}
+.note{border-radius:14px;padding:12px 18px;margin:10px 0}
+.warn{background:#FDECEA;border:2px solid #E7A39B}.info{background:#EEF3FA;border:2px solid #A9BFDF}.cau{background:#FFF4E2;border:2px solid #E8C083}
+ul.plain{margin:4px 0;padding-left:22px}
+.nw{white-space:nowrap}
+.foot{font-size:15px;color:#4A3A2C;text-align:right;margin-top:24px}
+@media(max-width:560px){.top h1{font-size:23px}ol.steps>li{padding-left:58px;font-size:18px}}
+</style></head><body>
+<div class="top"><div class="in"><h1>📢 빵을그리다 방송실 받기<br>내 PC 설치 안내</h1><span class="ver">v005 · 2026.12.15 08:50</span></div></div>
+<div class="w">
+<div class="lead">슬랙 <b>#빵을그리다-사내방송</b>에 올라온 방송이 <b>내 PC 화면 맨 앞에 크게</b> 뜨고 소리로 읽어 줍니다.<br>한 번만 설치하면 PC를 켤 때마다 <b>저절로</b> 켜집니다. 걸리는 시간은 <b class="nw">2분</b>입니다.</div>
+
+<h2>먼저 확인: 이미 설치돼 있나요?</h2>
+<div class="chk"><span class="lab g">설치됨</span>바탕화면에 <b>「빵을그리다 방송실 받기」</b> 아이콘이 있고, 작업표시줄에 방송 창이 내려가 있으면 이미 설치된 것입니다. <b>아무것도 안 하셔도 됩니다.</b></div>
+<div class="note cau"><span class="lab o">설치 필요</span>아이콘이 없거나, 예전에 <b>크롬 탭으로만</b> 방송 화면을 열어 두셨던 분은 아래 순서대로 설치해 주세요. 헷갈리면 다시 설치해도 괜찮습니다(덮어쓰기).</div>
+
+<h2>설치 순서 <span class="lab br">추천 · 2분</span></h2>
+<ol class="steps">
+<li>아래 <b>「설치 명령 복사」</b> 단추를 누릅니다.
+<button class="copy" id="cp">설치 명령 복사</button>
+<code class="cmd" id="cmd">powershell -ep bypass -c "irm <wbr><span class="nw">https://lee1812-oss.github.io/pos/bang_pc/i.ps1|iex"</span></code></li>
+<li>키보드에서 <span class="k">⊞ 윈도우</span> + <span class="k">R</span> 을 같이 누릅니다. 왼쪽 아래에 <b>「실행」</b> 창이 뜹니다.</li>
+<li>「실행」 창 글칸에 <span class="k">Ctrl</span> + <span class="k">V</span> 로 붙여 넣고 <span class="k">Enter</span> 를 누릅니다.</li>
+<li>검은 창이 잠깐 떴다 사라집니다. <b>「설치 완료!」</b> 창이 뜰 때까지 <span class="nw">20초쯤</span> 기다린 뒤 「확인」을 누릅니다.</li>
+<li>함께 뜬 방송 창에 <b>받는 번호</b>를 한 번만 넣습니다.<br><span class="lab b">번호</span>이혜영 상무님께 <b>1:1로</b> 받아 주세요. 단체방·슬랙에는 쓰지 않습니다.</li>
+<li><b>「이 화면 이름」</b>에 본인 이름(예: 이정현)을 넣고, 그룹은 <b>「사무실」</b> 그대로 둔 채 <b>「등록하기」</b>를 누릅니다.</li>
+<li>방송 창은 <b>닫지 말고</b> 오른쪽 위 <span class="k">─</span> (아래로 내리기)만 누릅니다. 끝입니다.</li>
+</ol>
+
+<h2>위 방법이 안 될 때 (설치 파일로)</h2>
+<a class="btn sub" href="bang_pc_install.cmd" download="bang_pc_install.cmd">설치 파일 받기</a>
+<ol class="steps">
+<li>크롬 아래·오른쪽 위에 「위험할 수 있는 파일」 경고가 나오면 <b>「유지」</b> 또는 <b>「계속」</b>을 누릅니다.</li>
+<li>받은 파일 <b>bang_pc_install.cmd</b>를 누르고, 파란 창이 나오면 <b>「추가 정보 → 실행」</b>을 누릅니다.</li>
+<li>그다음은 위 4번~7번과 같습니다.</li>
+</ol>
+
+<h2>설치 뒤에는 이렇게 됩니다</h2>
+<div class="note info"><ul class="plain">
+<li>평소에는 작업표시줄에 <b>조용히</b> 내려가 있습니다.</li>
+<li>방송이 오면 <b>맨 앞에 크게</b> 뜨고 소리로 읽어 줍니다.</li>
+<li>3번 읽은 뒤 <b>저절로 내려가고</b>, 쓰던 창으로 돌아갑니다.</li>
+<li>「닫기」를 누르면 <b>내 PC에서만</b> 닫히고, 다른 화면에는 영향이 없습니다.</li>
+</ul></div>
+<div class="note warn"><span class="lab r">주의</span><b>크롬</b>이 깔려 있어야 설치됩니다. 크롬이 없다는 창이 뜨면 크롬을 먼저 설치해 주세요. 회사 업무용 PC에만 설치합니다.</div>
+<div class="note cau"><span class="lab o">막히면</span>막힌 화면을 휴대폰으로 찍어 <b>이혜영 상무님</b>께 보내 주세요. 끄고 싶을 때도 상무님께 말씀해 주세요.</div>
+<div class="foot">빵을그리다 방송실 받기 · 내 PC 설치 안내 v005 · 2026.12.15 08:50</div>
+</div>
+<script>
+document.getElementById('cp').onclick=async function(){var t=document.getElementById('cmd').textContent,b=this;
+try{await navigator.clipboard.writeText(t)}catch(e){var r=document.createRange();r.selectNodeContents(document.getElementById('cmd'));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}
+b.textContent='✓ 복사됨 · 이제 윈도우 키 + R';b.classList.add('done');setTimeout(function(){b.textContent='설치 명령 복사';b.classList.remove('done')},6000)};
+</script>
+</body></html>
