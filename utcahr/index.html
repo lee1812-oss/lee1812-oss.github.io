@@ -122,7 +122,7 @@ textarea{min-height:84px;resize:vertical}
 <body>
 <div class="top">
   <h1>UTCA 인사기록카드</h1>
-  <span class="ver" id="ver">v002 · 2026.12.15 07:10</span>
+  <span class="ver" id="ver">v002 · 2026.12.15 07:00</span>
   <span class="sp"></span>
   <span class="who" id="who"></span>
   <button class="tbtn" id="btnAdmin" style="display:none" onclick="openAdmin()">관리</button>
@@ -137,7 +137,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="viewer" id="viewer" onclick="this.classList.remove('show')"><img id="vimg" alt="서류 사진"><button class="x" style="min-width:120px">닫기</button></div>
 
 <script>
-var APP_VER='v002', APP_BUILT='2026.12.15 07:10';
+var APP_VER='v002', APP_BUILT='2026.12.15 07:00';
 var TK='utca_hrcard_token';
 var S={token:localStorage.getItem(TK)||'',me:null,d:null,view:'all',q:''};
 var DOCK=['여권','비자·I-94','신분증','항공권','사직서','기타'];
