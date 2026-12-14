@@ -27,7 +27,7 @@ label{display:block;font-weight:700;margin:8px 0 4px}input{width:100%;font:inher
 #qr img,#qr svg{width:220px;height:220px}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v006 · 2026.12.14 16:42</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v007 · 2026.12.14 16:50</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -63,6 +63,7 @@ function Cam(c){
   el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
   var st=el.querySelector('.st'),stx=el.querySelector('.stx'),v=el.querySelector('video'),er=el.querySelector('.err');
   var peer=null,conn=null,call=null,tmr=null,rt=null,live=0,on=false;
+  v.addEventListener('loadeddata',function(){if(!c.relay&&on){clearTimeout(c.ft);S('ok','실시간 연결됨');try{conn&&conn.open&&conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}}});
   if(c.relay){c.keys=[c.key].concat(c.alt?[c.alt]:[]);c.ki=0;try{c.ki=Math.min(+(localStorage.getItem('cctvTapoLoc')||0),c.keys.length-1)}catch(e){};c.bad=0;c.flipN=0}
   function lc(){return c.keys.length>1?LOC[c.ki]:'사무실'}
   function flip(){c.bad=0;c.ki=(c.ki+1)%c.keys.length;c.flipN++;retry(c.flipN%c.keys.length?500:15000)}
@@ -77,7 +78,7 @@ function Cam(c){
       var q=c.via?{t:'status',cam:'n'}:{t:'status'};conn.on('open',function(){conn.send(q);tmr=setInterval(function(){try{conn.send(q)}catch(e){}},5000)});
       conn.on('data',onData);
       call=c.via?peer.call(tgt,dummy(),{metadata:{cam:'n'}}):peer.call(tgt,dummy());
-      if(call){call.on('stream',function(s){v.srcObject=s;v.play().catch(function(){});live=Date.now();if(!c.relay)S('ok','실시간 연결됨')});call.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})}
+      if(call){call.on('stream',function(s){v.srcObject=s;v.play().catch(function(){});live=Date.now();if(!c.relay){S('wait',c.name+' 영상을 기다리는 중...');clearTimeout(c.ft);c.ft=setTimeout(function(){if(on&&!(v.videoWidth>0)){S('bad',c.name+'와 연결은 됐지만 영상이 넘어오지 않습니다. '+c.name+'가 다른 공유기(와이파이)에 있으면 이렇게 막힐 수 있습니다. '+c.name+'를 노트10+와 같은 와이파이에 연결해 주세요. (20초마다 다시 시도)');retry(20000)}},12000)}});call.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})}
     });
     peer.on('error',function(e){if(e.type==='peer-unavailable'&&c.relay&&c.keys.length>1){S('wait',lc()+' PC 중계가 꺼져 있어 다른 곳에서 타포를 찾습니다...');flip();return}if(e.type==='peer-unavailable'&&c.via){c.via=null;S('wait','사무실 PC 중계가 꺼져 있어 '+c.name+'에 바로 연결합니다...');retry(1000);return}if(e.type==='peer-unavailable'){if(!c.relay&&c.via0&&!c.via){setTimeout(function(){c.via=c.via0;c.miss=0},14000)}S('bad',c.relay?(c.keys&&c.keys.length>1?'사무실·공장 복도 PC 중계가 모두 꺼져 있습니다. PC가 켜져 있는지 확인해 주세요.':'사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.'):c.name+' 카메라 화면이 꺼져 있습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜 주세요. (15초마다 다시 찾음)');retry(15000)}else{S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
   }
@@ -91,6 +92,7 @@ function Cam(c){
       er.textContent=d.acc&&!d.live&&d.err?('카메라 메시지: '+d.err):'';
     }else{
       var b=(d.bat!=null?(' · 배터리 '+d.bat+'%'+(d.chg?' 충전 중':'')):'')+(d.cam?(' · '+d.cam+' 카메라'+(d.rot!=null?' · '+d.rot+'°':'')+(d.land===false?' · 원래 모양':'')):'');
+      if(d.live&&v.srcObject&&!(v.videoWidth>0))return;
       if(d.live)S(d.bat!=null&&d.bat<20&&!d.chg?'wait':'ok','실시간 연결됨'+b+(d.bat!=null&&d.bat<20&&!d.chg?' (충전기를 꽂아 주세요)':''));
       else S('wait',c.name+(d.via==='relay'?(d.hbAge>=0&&d.hbAge<60?' 영상을 받는 중입니다...':' 카메라 신호가 없습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜고 「카메라 시작」을 눌러 주세요'):' 카메라가 꺼져 있습니다. 「카메라 시작」을 눌러 주세요')+b);if(d.via==='relay'&&d.live&&!v.srcObject)retry(1500);if(d.via==='relay'&&!d.live){c.miss++;if(c.miss>=2){c.via=null;c.miss=0;retry(300)}}else c.miss=0;
     }
