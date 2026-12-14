@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>키오스크 설정 옮기기</title><meta name="robots" content="noindex">
+<style>body{font:20px/1.5 'Pretendard','Malgun Gothic',sans-serif;margin:0;padding:24px;background:#f4f5f7;color:#111}h1{font-size:28px;margin:0 0 8px}p{margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #ccd;padding:6px 10px;font-size:18px;text-align:left}th{background:#32415C;color:#fff}
+button{font-size:22px;min-height:60px;padding:0 28px;margin:8px 8px 8px 0;border:0;border-radius:10px;background:#2F72D6;color:#fff;font-weight:700}
+#msg{font-size:24px;font-weight:700;color:#0a6b2d;margin:12px 0}textarea{width:100%;height:90px;font-size:14px}.k{font-family:Consolas,monospace}</style></head><body>
+<h1 id="t"></h1><p id="d"></p><div id="b"></div><div id="msg"></div><table id="tb"></table><textarea id="ta" placeholder="여기에 붙여넣기(Ctrl+V)"></textarea>
+<script>
+var IN=location.hash.indexOf('#in')===0,ADM=/admin|adm_|master|owner|관리자|_mk$|token|secret/i;
+function $(i){return document.getElementById(i)}function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function row(k,info,ck){return '<tr><td><input type="checkbox" data-k="'+esc(k)+'"'+(ck?' checked':'')+' style="width:26px;height:26px"></td><td class="k">'+esc(k)+'</td><td>'+info+'</td></tr>'}
+function sel(){return [].slice.call(document.querySelectorAll('input[data-k]')).filter(function(c){return c.checked}).map(function(c){return c.getAttribute('data-k')})}
+if(!IN){$('t').textContent='1단계: 지금 프로필 설정 복사';$('d').textContent='값은 화면에 보이지 않고 이 PC 안(클립보드)에서만 옮겨집니다. 관리자용으로 보이는 항목은 빼 두었습니다.';$('ta').style.display='none';
+ var ks=Object.keys(localStorage).sort(),h='<tr><th>옮김</th><th>항목 이름</th><th>크기</th></tr>';ks.forEach(function(k){h+=row(k,(localStorage.getItem(k)||'').length+'자'+(ADM.test(k)?' (관리자로 보여 뺌)':''),!ADM.test(k))});$('tb').innerHTML=h;
+ $('b').innerHTML='<button id="cp">선택한 항목 복사</button>';$('cp').onclick=function(){var o={};sel().forEach(function(k){o[k]=localStorage.getItem(k)});var s=JSON.stringify({v:1,at:Date.now(),d:o});
+  var done=function(){$('msg').textContent='복사됨: '+Object.keys(o).length+'개 항목'};if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,function(){$('ta').style.display='';$('ta').value=s;$('ta').select();document.execCommand('copy');done()});else{$('ta').style.display='';$('ta').value=s;$('ta').select();document.execCommand('copy');done()}};
+}else{$('t').textContent='2단계: Draw Bread 프로필에 넣기';$('d').textContent='붙여넣은 뒤 「저장」을 누르세요. 이미 있는 값과 다르면 체크가 꺼져 있습니다.';
+ var data=null;function show(s){try{data=JSON.parse(s).d}catch(e){$('msg').textContent='읽을 수 없는 내용';return}var h='<tr><th>넣기</th><th>항목 이름</th><th>상태</th></tr>';Object.keys(data).sort().forEach(function(k){var cur=localStorage.getItem(k),st=cur===null?'새로':(cur===data[k]?'같음':'다름(지금 값 유지)');h+=row(k,st,cur===null)});$('tb').innerHTML=h;$('msg').textContent=Object.keys(data).length+'개 항목 읽음'}
+ $('ta').addEventListener('paste',function(){setTimeout(function(){show($('ta').value)},50)});
+ $('b').innerHTML='<button id="rd">클립보드에서 가져오기</button><button id="sv">저장</button>';
+ $('rd').onclick=function(){navigator.clipboard.readText().then(show,function(){$('msg').textContent='붙여넣기 칸을 누르고 Ctrl+V 해 주세요'})};
+ $('sv').onclick=function(){if(!data)return;var n=0;sel().forEach(function(k){localStorage.setItem(k,data[k]);n++});$('ta').value='';try{navigator.clipboard.writeText('')}catch(e){}$('msg').textContent='저장 완료: '+n+'개 항목 (클립보드 비움)';data=null};
+}
+</script></body></html>
