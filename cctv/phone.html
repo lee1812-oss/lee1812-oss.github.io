@@ -1,72 +1,112 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0D1C42">
 <title>조조 CCTV 카메라 · 휴대폰</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:#0D1C42;color:#FCF1D0;font:18px/1.5 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#010736}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#010736}
 .top h1{font-size:21px;margin:0}.ver{font-size:13px;background:#BF913C;color:#fff;border-radius:8px;padding:3px 9px;white-space:nowrap}
-.wrap{padding:12px 14px}
-.st{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin:2px 0 10px}
+.wrap{padding:10px 14px}
+.st{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:2px 0 8px}
 .dot{width:18px;height:18px;border-radius:50%;background:#9CA3AF;flex:none}.ok .dot{background:#22C55E}.wait .dot{background:#F59E0B}.bad .dot{background:#EF4444}
-.vbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;position:relative}
-video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vbox{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center}
+#out{max-width:100%;max-height:100%;display:block}
+#v{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.mode{font-size:16px;color:#E5E7EB;margin:8px 0 0}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.info div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:16px}
-.info b{display:block;font-size:22px;color:#fff}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-button{font:inherit;font-weight:800;min-height:56px;padding:0 18px;border-radius:12px;border:2px solid #FCF1D0;background:transparent;color:#FCF1D0;flex:1 1 auto}
-button.pri{background:#FCF1D0;color:#0D1C42}
+.info div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;font-size:16px}
+.info b{display:block;font-size:21px;color:#fff}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+button{font:inherit;font-weight:800;min-height:56px;padding:0 12px;border-radius:12px;border:2px solid #FCF1D0;background:transparent;color:#FCF1D0}
+button.pri{background:#FCF1D0;color:#0D1C42;grid-column:1/-1}
+button.on{background:#BF913C;border-color:#BF913C;color:#fff}
 .note{font-size:16px;color:#E5E7EB;background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-top:6px}
 .note ol{margin:4px 0 0;padding-left:22px}.note li{margin:3px 0}
 .err{color:#FCA5A5;font-size:15px;white-space:pre-wrap;margin-top:8px}
 #dim{position:fixed;inset:0;background:#000;display:none;z-index:9;color:#555;font-size:16px;align-items:flex-end;justify-content:center;padding-bottom:40px}
 #dim.on{display:flex}
+@media (orientation:landscape) and (max-height:520px){.wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.note{grid-column:1/-1}}
 </style></head><body>
-<div class="top"><h1>조조 CCTV 카메라</h1><span class="ver">v003 · 2026.12.14 16:05</span></div>
+<div class="top"><h1>조조 CCTV 카메라</h1><span class="ver">v004 · 2026.12.14 16:30</span></div>
 <div class="wrap">
+<div>
 <div class="st wait" id="st"><span class="dot"></span><span id="stx">준비 중...</span></div>
-<div class="vbox"><video id="v" autoplay muted playsinline></video></div>
+<div class="vbox"><canvas id="out" width="1280" height="720"></canvas><video id="v" autoplay muted playsinline></video></div>
+<div class="mode" id="mode"></div>
+</div>
+<div>
 <div class="info"><div>보는 화면<b id="viewers">0</b></div><div>배터리<b id="bat">-</b></div></div>
-<div class="btns"><button class="pri" id="go">카메라 시작</button><button id="flip">앞/뒤 카메라</button><button id="dimB">화면 어둡게</button></div>
+<div class="btns"><button class="pri" id="go">카메라 시작</button><button id="flip">앞/뒤 카메라</button><button id="rot">화면 돌리기 ↻</button><button id="land">가로 꽉 채우기</button><button id="dimB">화면 어둡게</button></div>
+</div>
 <div class="note"><b>이 휴대폰을 CCTV로 쓰는 동안</b><ol>
+<li>휴대폰을 <b>가로로 눕혀</b> 세우면 화면 전체가 넓게 찍힙니다. 세로로 세우면 가운데 부분만 크게 보입니다.</li>
+<li>영상이 옆으로 누워 보이면 「화면 돌리기 ↻」를 눌러 바로 세우세요.</li>
 <li>이 화면을 켠 채로 두세요. 다른 앱으로 넘어가면 영상이 끊깁니다.</li>
-<li>충전기를 꽂아 두세요.</li>
-<li>와이파이에 연결해 두세요(데이터 요금 방지).</li>
+<li>충전기를 꽂고 와이파이에 연결해 두세요.</li>
 <li>「화면 어둡게」를 누르면 화면만 까맣게 되고 촬영은 계속됩니다. 화면을 한 번 누르면 돌아옵니다.</li>
-</ol>보는 곳: 조조 상황실 › CCTV 탭. 소리는 보내지 않습니다.</div>
+</ol>상황실 CCTV 탭에서도 앞/뒤·돌리기·가로 채우기를 바꿀 수 있습니다. 소리는 보내지 않습니다.</div>
 <div class="err" id="err"></div>
 </div>
 <div id="dim">촬영 중 · 화면을 누르면 돌아옵니다</div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-var VER='v003';
+var VER='v004';
 var K=(location.hash.match(/k=([\w-]+)/)||[])[1]||'';
 try{if(K)localStorage.setItem('jojoCamK',K);else K=localStorage.getItem('jojoCamK')||''}catch(e){}
-var V=document.getElementById('v'),ST=document.getElementById('st'),STX=document.getElementById('stx'),ERR=document.getElementById('err');
-var rCall=null,rConn=null,rT=null,rOk=false;
-var stream=null,facing='environment',peer=null,calls=[],conns=[],wake=null,started=false,bat=null,retryT=null;
+var V=document.getElementById('v'),OUT=document.getElementById('out'),og=OUT.getContext('2d'),ST=document.getElementById('st'),STX=document.getElementById('stx'),ERR=document.getElementById('err');
+var out=OUT.captureStream(15);
+var src=null,facing='environment',rot=0,land=true,peer=null,calls=[],conns=[],wake=null,started=false,bat=null,retryT=null,busy=false;
+var rCall=null,rConn=null,rT=null,rOk=false,lastDraw=0;
+try{facing=localStorage.getItem('jojoCamF')||'environment';rot=+(localStorage.getItem('jojoCamRot')||0)%360;land=localStorage.getItem('jojoCamLand')!=='0'}catch(e){}
+function save(){try{localStorage.setItem('jojoCamF',facing);localStorage.setItem('jojoCamRot',String(rot));localStorage.setItem('jojoCamLand',land?'1':'0')}catch(e){}}
 function S(c,t){ST.className='st '+c;STX.textContent=t}
 function E(t){ERR.textContent=t||''}
-function upd(){calls=calls.filter(function(c){return c.open!==false});document.getElementById('viewers').textContent=calls.length;
-  if(started&&peer&&peer.open&&stream)S(rOk?'ok':'wait','촬영 중 · '+(rOk?'사무실 PC 연결됨 · 상황실에서 볼 수 있습니다':'사무실 PC에 연결하는 중...'));else if(!started&&peer&&peer.open)S('wait','상황실과 연결됨 · 「카메라 시작」을 눌러 주세요');}
+function modeTxt(){document.getElementById('mode').textContent=(facing==='user'?'앞 카메라':'뒤 카메라')+' · 돌리기 '+rot+'° · '+(land?'가로 꽉 채움':'원래 모양');document.getElementById('land').classList.toggle('on',land)}
+function draw(){
+  var vw=V.videoWidth,vh=V.videoHeight;if(!src||!vw||!vh||V.readyState<2)return;
+  var r90=rot%180!==0,sw=r90?vh:vw,sh=r90?vw:vh,W,H;
+  if(land){W=1280;H=720}else{var sc=Math.min(1,1280/Math.max(sw,sh));W=Math.round(sw*sc/2)*2;H=Math.round(sh*sc/2)*2}
+  if(OUT.width!==W||OUT.height!==H){OUT.width=W;OUT.height=H}
+  var bw=r90?H:W,bh=r90?W:H,s=land?Math.max(bw/vw,bh/vh):Math.min(bw/vw,bh/vh);
+  og.save();og.fillStyle='#000';og.fillRect(0,0,W,H);og.translate(W/2,H/2);og.rotate(rot*Math.PI/180);og.drawImage(V,-vw*s/2,-vh*s/2,vw*s,vh*s);og.restore();lastDraw=Date.now();
+}
+setInterval(draw,66);
+function gum(v){return navigator.mediaDevices.getUserMedia({video:v,audio:false})}
+async function openCam(){
+  if(src){src.getTracks().forEach(function(t){t.onended=null;t.stop()});src=null}
+  var base={width:{ideal:1280},height:{ideal:720},frameRate:{ideal:15,max:20}};
+  try{return await gum(Object.assign({facingMode:{exact:facing}},base))}catch(e){
+    if(e&&e.name==='NotAllowedError')throw e;
+    var ds=(await navigator.mediaDevices.enumerateDevices()).filter(function(d){return d.kind==='videoinput'});
+    var re=facing==='user'?/front|전면|user|selfie/i:/back|후면|rear|environment/i;
+    var want=ds.find(function(d){return re.test(d.label)})||(facing==='user'?ds[ds.length-1]:ds[0]);
+    if(want)return await gum(Object.assign({deviceId:{exact:want.deviceId}},base));
+    return await gum(base);
+  }
+}
 async function cam(){
-  var c={video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:15,max:20}},audio:false};
-  var s=await navigator.mediaDevices.getUserMedia(c);
-  var old=stream;stream=s;V.srcObject=s;V.play().catch(function(){});
-  var tr=s.getVideoTracks()[0];
-  tr.onended=function(){S('wait','카메라가 꺼졌습니다. 다시 켜는 중...');setTimeout(function(){cam().catch(camErr)},3000)};
-  calls.concat(rCall?[rCall]:[]).forEach(function(c){try{var sn=c.peerConnection&&c.peerConnection.getSenders().find(function(x){return x.track&&x.track.kind==='video'});if(sn)sn.replaceTrack(tr)}catch(e){}});
-  if(old)old.getTracks().forEach(function(t){t.stop()});
+  if(busy)return;busy=true;
+  try{var s=await openCam();src=s;V.srcObject=s;V.play().catch(function(){});
+    s.getVideoTracks()[0].onended=function(){if(src!==s)return;S('wait','카메라가 꺼졌습니다. 다시 켜는 중...');setTimeout(function(){cam().catch(camErr)},3000)};
+    var st=s.getVideoTracks()[0].getSettings?s.getVideoTracks()[0].getSettings():{};if(st.facingMode)facing=st.facingMode==='user'?'user':'environment';
+    modeTxt();upd();
+  }finally{busy=false}
 }
 function camErr(e){var n=e&&e.name;S('bad',n==='NotAllowedError'?'카메라 사용이 막혀 있습니다. 주소창 왼쪽 자물쇠 › 권한 › 카메라 「허용」으로 바꿔 주세요.':'카메라를 켜지 못했습니다 ('+(n||e)+'). 다른 카메라 앱을 닫고 「카메라 시작」을 다시 눌러 주세요.')}
+function stat(){return{t:'status',live:!!(src&&src.active),bat:bat?Math.round(bat.level*100):null,chg:bat?bat.charging:null,cam:facing==='user'?'앞':'뒤',rot:rot,land:land,ver:VER}}
+function cmd(d){if(!d||d.t!=='cmd')return;if(d.c==='flip')doFlip();else if(d.c==='rot')doRot();else if(d.c==='land')doLand()}
+function doFlip(){facing=facing==='environment'?'user':'environment';save();modeTxt();if(started)cam().catch(camErr)}
+function doRot(){rot=(rot+90)%360;save();modeTxt()}
+function doLand(){land=!land;save();modeTxt()}
+function upd(){calls=calls.filter(function(c){return c.open!==false});document.getElementById('viewers').textContent=calls.length;
+  if(started&&peer&&peer.open&&src)S(rOk?'ok':'wait','촬영 중 · '+(rOk?'사무실 PC 연결됨 · 상황실에서 볼 수 있습니다':'상황실에서 볼 수 있습니다'));else if(!started&&peer&&peer.open)S('wait','상황실과 연결됨 · 「카메라 시작」을 눌러 주세요');}
 function mkPeer(){
   clearTimeout(retryT);try{peer&&peer.destroy()}catch(e){}
   S('wait','상황실과 연결 준비 중...');
   peer=new Peer(K,{debug:0});
   peer.on('open',function(){E('');upd();relayGo()});
-  peer.on('call',function(c){if(!stream){c.close();return}c.answer(stream);calls.push(c);upd();
+  peer.on('call',function(c){if(!started){c.close();return}c.answer(out);calls.push(c);upd();
     c.on('close',function(){c.open=false;upd()});c.on('error',function(){c.open=false;upd()})});
-  peer.on('connection',function(cn){conns.push(cn);cn.on('data',function(d){if(d&&d.t==='status'){try{cn.send({t:'status',live:!!(stream&&stream.active),bat:bat?Math.round(bat.level*100):null,chg:bat?bat.charging:null,cam:facing==='user'?'앞':'뒤',ver:VER})}catch(e){}}});
+  peer.on('connection',function(cn){conns.push(cn);cn.on('data',function(d){if(!d)return;if(d.t==='status'){try{cn.send(stat())}catch(e){}}else if(d.t==='cmd'){cmd(d);setTimeout(function(){try{cn.send(stat())}catch(e){}},400)}});
     cn.on('close',function(){conns=conns.filter(function(x){return x!==cn})})});
   peer.on('disconnected',function(){S('wait','인터넷 연결이 잠깐 끊겼습니다. 다시 연결 중...');setTimeout(function(){try{peer.reconnect()}catch(e){mkPeer()}},3000)});
   peer.on('error',function(e){var t=e&&e.type;
@@ -74,13 +114,14 @@ function mkPeer(){
     if(t==='peer-unavailable'){rOk=false;upd();clearTimeout(rT);rT=setTimeout(relayGo,15000);return}
     S('wait','연결 오류('+t+'). 다시 연결 중...');retryT=setTimeout(mkPeer,6000)});
 }
-function hb(){if(rConn&&rConn.open){try{rConn.send({t:'hb',bat:bat?Math.round(bat.level*100):null,chg:bat?bat.charging:null,ver:VER,live:!!(stream&&stream.active)})}catch(e){}}}
-function relayGo(){clearTimeout(rT);if(!started||!stream||!peer||!peer.open)return;
+function hb(){if(rConn&&rConn.open){try{var s=stat();s.t='hb';rConn.send(s)}catch(e){}}}
+function relayGo(){clearTimeout(rT);if(!started||!peer||!peer.open)return;
   try{rCall&&rCall.close()}catch(e){}try{rConn&&rConn.close()}catch(e){}
   var me=rConn=peer.connect(K+'-r',{reliable:true});
   me.on('open',function(){rOk=true;hb();upd()});
+  me.on('data',function(d){cmd(d);setTimeout(hb,400)});
   me.on('close',function(){if(rConn!==me)return;rOk=false;upd();clearTimeout(rT);rT=setTimeout(relayGo,8000)});
-  var mc=rCall=peer.call(K+'-r',stream);
+  var mc=rCall=peer.call(K+'-r',out);
   if(mc)mc.on('close',function(){if(rCall!==mc)return;rOk=false;upd();clearTimeout(rT);rT=setTimeout(relayGo,8000)});
 }
 setInterval(hb,5000);
@@ -92,13 +133,16 @@ async function start(){
   lock();if(!peer||peer.destroyed)mkPeer();else{upd();relayGo()}
 }
 document.getElementById('go').onclick=function(){start()};
-document.getElementById('flip').onclick=function(){facing=facing==='environment'?'user':'environment';try{localStorage.setItem('jojoCamF',facing)}catch(e){}if(started)cam().catch(camErr)};
+document.getElementById('flip').onclick=doFlip;
+document.getElementById('rot').onclick=doRot;
+document.getElementById('land').onclick=doLand;
 document.getElementById('dimB').onclick=function(){document.getElementById('dim').classList.add('on')};
 document.getElementById('dim').onclick=function(){this.classList.remove('on')};
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){lock();if(started&&(!stream||!stream.active))cam().catch(camErr)}});
-try{facing=localStorage.getItem('jojoCamF')||'environment'}catch(e){}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){lock();if(started&&(!src||!src.active))cam().catch(camErr)}});
+setInterval(function(){if(started&&src&&Date.now()-lastDraw>8000&&!busy){cam().catch(camErr)}},10000);
 if(navigator.getBattery)navigator.getBattery().then(function(b){bat=b;function f(){document.getElementById('bat').textContent=Math.round(b.level*100)+'%'+(b.charging?' 충전 중':'')}f();b.onlevelchange=f;b.onchargingchange=f});
 setInterval(function(){if(started&&peer&&peer.disconnected&&!peer.destroyed){try{peer.reconnect()}catch(e){}}},20000);
+modeTxt();
 if(!K)S('bad','주소에 카메라 열쇠가 없습니다. 조조 상황실 CCTV 탭의 QR로 다시 열어 주세요.');
 else{S('wait','「카메라 시작」을 눌러 주세요');mkPeer();
   if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'camera'}).then(function(p){if(p.state==='granted')start()}).catch(function(){})}}
