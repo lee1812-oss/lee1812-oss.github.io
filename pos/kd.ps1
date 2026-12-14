@@ -1,4 +1,4 @@
-# 키오스크 점검(읽기만) v001 · 2026-12-14 조조 — 바로가기·Startup·예약작업·ChromeProfiles 목록을 메모장에 띄움
+# kiosk diag v002 read-only (2026-12-14)
 $ErrorActionPreference = 'SilentlyContinue'
 $o = New-Object System.Collections.Generic.List[string]
 function A($s) { $o.Add([string]$s) }
