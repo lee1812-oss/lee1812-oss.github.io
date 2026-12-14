@@ -1,0 +1,2 @@
+/* 조조 CCTV 카메라 v005: 홈 화면 앱용(저장 없음, 항상 새로 받음) */
+self.addEventListener('install',function(){self.skipWaiting()});self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});self.addEventListener('fetch',function(e){});

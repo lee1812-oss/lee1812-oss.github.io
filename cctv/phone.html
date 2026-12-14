@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0D1C42">
-<title>조조 CCTV 카메라 · 휴대폰</title>
+<title>조조 CCTV 카메라 · 휴대폰</title><link rel="manifest" href="phone.webmanifest"><link rel="icon" href="cam192.png"><link rel="apple-touch-icon" href="cam192.png">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:#0D1C42;color:#FCF1D0;font:18px/1.5 'Pretendard','Malgun Gothic',sans-serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -26,7 +26,7 @@ button.on{background:#BF913C;border-color:#BF913C;color:#fff}
 #dim.on{display:flex}
 @media (orientation:landscape) and (max-height:520px){.wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.note{grid-column:1/-1}}
 </style></head><body>
-<div class="top"><h1>조조 CCTV 카메라</h1><span class="ver">v004 · 2026.12.14 16:30</span></div>
+<div class="top"><h1>조조 CCTV 카메라</h1><span class="ver">v005 · 2026.12.14 17:20</span></div>
 <div class="wrap">
 <div>
 <div class="st wait" id="st"><span class="dot"></span><span id="stx">준비 중...</span></div>
@@ -35,12 +35,12 @@ button.on{background:#BF913C;border-color:#BF913C;color:#fff}
 </div>
 <div>
 <div class="info"><div>보는 화면<b id="viewers">0</b></div><div>배터리<b id="bat">-</b></div></div>
-<div class="btns"><button class="pri" id="go">카메라 시작</button><button id="flip">앞/뒤 카메라</button><button id="rot">화면 돌리기 ↻</button><button id="land">가로 꽉 채우기</button><button id="dimB">화면 어둡게</button></div>
+<div class="btns"><button class="pri" id="go">카메라 시작</button><button id="flip">앞/뒤 카메라</button><button id="rot">화면 돌리기 ↻</button><button id="land">가로 꽉 채우기</button><button id="dimB">화면 어둡게</button><button class="pri" id="inst" style="display:none">홈 화면에 아이콘 만들기</button></div><div class="note" id="instN" style="display:none;margin-bottom:10px"><b>다음부터 QR 없이 켜기</b><br>이 휴대폰에 카메라 열쇠를 기억해 두었습니다. 크롬 오른쪽 위 ⋮ › 「홈 화면에 추가」(또는 「앱 설치」)를 누르면 홈 화면에 「조조 CCTV」 아이콘이 생깁니다. 다음부터는 그 아이콘만 누르면 바로 촬영이 시작됩니다.</div>
 </div>
 <div class="note"><b>이 휴대폰을 CCTV로 쓰는 동안</b><ol>
 <li>휴대폰을 <b>가로로 눕혀</b> 세우면 화면 전체가 넓게 찍힙니다. 세로로 세우면 가운데 부분만 크게 보입니다.</li>
 <li>영상이 옆으로 누워 보이면 「화면 돌리기 ↻」를 눌러 바로 세우세요.</li>
-<li>이 화면을 켠 채로 두세요. 다른 앱으로 넘어가면 영상이 끊깁니다.</li>
+<li>이 화면을 켠 채로 두세요. 다른 앱으로 넘어가면 영상이 끊깁니다. 화면을 껐다 켜거나 다시 돌아오면 저절로 다시 연결됩니다.</li>
 <li>충전기를 꽂고 와이파이에 연결해 두세요.</li>
 <li>「화면 어둡게」를 누르면 화면만 까맣게 되고 촬영은 계속됩니다. 화면을 한 번 누르면 돌아옵니다.</li>
 </ol>상황실 CCTV 탭에서도 앞/뒤·돌리기·가로 채우기를 바꿀 수 있습니다. 소리는 보내지 않습니다.</div>
@@ -49,13 +49,14 @@ button.on{background:#BF913C;border-color:#BF913C;color:#fff}
 <div id="dim">촬영 중 · 화면을 누르면 돌아옵니다</div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-var VER='v004';
+var VER='v005';
 var K=(location.hash.match(/k=([\w-]+)/)||[])[1]||'';
 try{if(K)localStorage.setItem('jojoCamK',K);else K=localStorage.getItem('jojoCamK')||''}catch(e){}
 var V=document.getElementById('v'),OUT=document.getElementById('out'),og=OUT.getContext('2d'),ST=document.getElementById('st'),STX=document.getElementById('stx'),ERR=document.getElementById('err');
 var out=OUT.captureStream(15);
 var src=null,facing='environment',rot=0,land=true,peer=null,calls=[],conns=[],wake=null,started=false,bat=null,retryT=null,busy=false;
 var rCall=null,rConn=null,rT=null,rOk=false,lastDraw=0;
+if(K&&location.hash){try{history.replaceState(null,'',location.pathname)}catch(e){}}
 try{facing=localStorage.getItem('jojoCamF')||'environment';rot=+(localStorage.getItem('jojoCamRot')||0)%360;land=localStorage.getItem('jojoCamLand')!=='0';if(localStorage.getItem('jojoCamVer')!=='v004'){facing='environment';localStorage.setItem('jojoCamVer','v004');localStorage.setItem('jojoCamF','environment')}}catch(e){}
 function save(){try{localStorage.setItem('jojoCamF',facing);localStorage.setItem('jojoCamRot',String(rot));localStorage.setItem('jojoCamLand',land?'1':'0')}catch(e){}}
 function S(c,t){ST.className='st '+c;STX.textContent=t}
@@ -138,7 +139,17 @@ document.getElementById('rot').onclick=doRot;
 document.getElementById('land').onclick=doLand;
 document.getElementById('dimB').onclick=function(){document.getElementById('dim').classList.add('on')};
 document.getElementById('dim').onclick=function(){this.classList.remove('on')};
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){lock();if(started&&(!src||!src.active))cam().catch(camErr)}});
+function wakeUp(){if(document.visibilityState!=='visible')return;lock();if(!K)return;
+  if(!started){if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'camera'}).then(function(p){if(p.state==='granted')start()}).catch(function(){})}return}
+  if(!src||!src.active)cam().catch(camErr);
+  if(!peer||peer.destroyed)mkPeer();else if(peer.disconnected){try{peer.reconnect()}catch(e){mkPeer()}}else if(!rOk)relayGo();}
+document.addEventListener('visibilitychange',wakeUp);window.addEventListener('pageshow',wakeUp);window.addEventListener('focus',wakeUp);window.addEventListener('online',function(){setTimeout(wakeUp,1500)});
+var dip=null,standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;if(!standalone)document.getElementById('inst').style.display='block'});
+document.getElementById('inst').onclick=function(){if(dip){dip.prompt();dip.userChoice.then(function(){dip=null;document.getElementById('inst').style.display='none'})}};
+if(!standalone&&K)document.getElementById('instN').style.display='block';
+window.addEventListener('appinstalled',function(){document.getElementById('instN').style.display='none';document.getElementById('inst').style.display='none'});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 setInterval(function(){if(started&&src&&Date.now()-lastDraw>8000&&!busy){cam().catch(camErr)}},10000);
 if(navigator.getBattery)navigator.getBattery().then(function(b){bat=b;function f(){document.getElementById('bat').textContent=Math.round(b.level*100)+'%'+(b.charging?' 충전 중':'')}f();b.onlevelchange=f;b.onchargingchange=f});
 setInterval(function(){if(started&&peer&&peer.disconnected&&!peer.destroyed){try{peer.reconnect()}catch(e){}}},20000);
