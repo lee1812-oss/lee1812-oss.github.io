@@ -43,7 +43,7 @@ button.mc{display:block;text-align:left;padding:0;min-height:0;border:2px solid 
 a.dl{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;color:#22396F;font-weight:800;text-decoration:none}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v008 · 2026.12.15 05:30</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v009 · 2026.12.15 19:44</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -72,9 +72,35 @@ details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-
 </div></div></details>
 <div class="note" id="livenote">영상은 카메라에서 이 화면으로 바로 옵니다(서버 저장 없음). 타포는 그 카메라가 있는 곳의 PC(사무실 또는 공장 복도)가, 노트10+는 그 휴대폰 화면이 켜져 있어야 보입니다.</div>
 </div>
+<script>window.PC_GUARD_LIMIT=150;window.PC_GUARD_BUSY=function(){var v=document.querySelector('.mplay video');return !!(v&&!v.paused&&v.offsetParent)};</script>
+<script>
+/* PC_GUARD v1 · 2026-12-15 조조 (공카 반복 고장 방지)
+   크롬은 한 화면 묶음에서 WebRTC 연결을 500개까지만 만든다. 카메라 화면이 꺼진 휴대폰·PC를 몇 시간 다시 찾다 보면
+   닫힌 연결이 쌓여 500개를 넘고, 그때부터 PeerJS가 「browser-incompatible」을 내며 모든 카메라가 막힌다(12/15 상황실 사고).
+   이 조각은 이 화면이 만든 연결 수를 세다가 한도(PC_GUARD_LIMIT)에 닿으면 화면을 조용히 새로 고쳐 비운다.
+   연결 만들기가 실패하면(칸이 가득 참) 칸이 빌 때까지 5초마다 시험하다가 비면 새로 고친다.
+   크게 보기·영상 재생·숫자 칸 맞추는 중(PC_GUARD_BUSY)에는 최대 20분 기다린다. 연속 새로고침은 30초→1분→…→10분 간격으로 늦춘다.
+   쓰는 곳: cctv/view.html·relay.html·phone.html, freezer/live.html·cam.html (PeerJS 스크립트보다 먼저 넣는다) */
+(function(){var R=window.RTCPeerConnection;if(!R||R.__pcg)return;
+var L=+(window.PC_GUARD_LIMIT||150),n=0,tripped=0,K='pcg_'+location.pathname,S=window.sessionStorage;
+function gs(k){try{return +S.getItem(K+k)||0}catch(e){return 0}}function ss(k,v){try{S.setItem(K+k,String(v))}catch(e){}}
+function busy(){try{return !!document.fullscreenElement||(typeof window.PC_GUARD_BUSY==='function'&&!!window.PC_GUARD_BUSY())}catch(e){return false}}
+function free(){try{var p=new R();p.close();return true}catch(e){return false}}
+function go(hard,t0){var k=gs('k'),gap=Math.min(600000,30000*Math.pow(2,k)),w=gap-(Date.now()-gs('t'));
+  if(w>0){setTimeout(function(){go(hard,t0)},Math.min(w,5000));return}
+  if(hard&&n<50&&!free()&&Date.now()-t0<300000){setTimeout(function(){go(hard,t0)},5000);return}
+  ss('t',Date.now());ss('k',k+1);try{console.warn('[PC_GUARD] 새로고침 · 만든 연결 '+n+(hard?' · 연결 칸 가득 참':''))}catch(e){}
+  try{window.PC_GUARD_NOTE&&window.PC_GUARD_NOTE(hard)}catch(e){}setTimeout(function(){location.reload()},300)}
+function trip(hard){if(tripped)return;tripped=1;var t0=Date.now();(function w(){if(!hard&&busy()&&Date.now()-t0<1200000){setTimeout(w,30000);return}go(hard,Date.now())})()}
+class G extends R{constructor(a,b){try{super(a,b)}catch(e){trip(1);throw e}n++;if(n>=L)trip(0)}}
+G.__pcg=1;window.RTCPeerConnection=G;if(window.webkitRTCPeerConnection)window.webkitRTCPeerConnection=G;
+setTimeout(function(){if(!tripped)ss('k',0)},600000);
+window.PC_GUARD={made:function(){return n},limit:L,trip:trip};})();
+</script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
+/* v009 2026-12-15 조조: 상무님 「공카」 요청. 상황실을 오래 켜 두면 꺼진 휴대폰 카메라를 다시 찾느라 WebRTC 연결이 500개까지 쌓여 browser-incompatible로 모든 칸이 막힘 → PC_GUARD(연결 수 세다가 자동 새로고침) + 꺼진 카메라 재시도 간격 15초→최대 3분 */
 var H=location.hash;
 function hk(n){return (H.match(new RegExp('[#&]'+n+'=([\\w-]+)'))||[])[1]||''}
 var LOC=['사무실','공장 복도'];
@@ -86,7 +112,7 @@ function Cam(c){
   el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="mline"></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
   var st=el.querySelector('.st'),stx=el.querySelector('.stx'),v=el.querySelector('video'),er=el.querySelector('.err');
   var peer=null,conn=null,call=null,tmr=null,rt=null,live=0,on=false;
-  v.addEventListener('loadeddata',function(){if(!c.relay&&on){clearTimeout(c.ft);S('ok','실시간 연결됨');try{conn&&conn.open&&conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}}});
+  v.addEventListener('loadeddata',function(){c.fail=0;if(!c.relay&&on){clearTimeout(c.ft);S('ok','실시간 연결됨');try{conn&&conn.open&&conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}}});
   if(c.relay){c.keys=[c.key].concat(c.alt?[c.alt]:[]);c.ki=0;try{c.ki=Math.min(+(localStorage.getItem('cctvTapoLoc')||0),c.keys.length-1)}catch(e){};c.bad=0;c.flipN=0}
   function lc(){return c.keys.length>1?LOC[c.ki]:'사무실'}
   function flip(){c.bad=0;c.ki=(c.ki+1)%c.keys.length;c.flipN++;retry(c.flipN%c.keys.length?500:15000)}
@@ -103,7 +129,7 @@ function Cam(c){
       call=c.via?peer.call(tgt,dummy(),{metadata:{cam:'n'}}):peer.call(tgt,dummy());
       if(call){call.on('stream',function(s){v.srcObject=s;v.play().catch(function(){});live=Date.now();if(!c.relay){S('wait',c.name+' 영상을 기다리는 중...');clearTimeout(c.ft);c.ft=setTimeout(function(){if(on&&!(v.videoWidth>0)){S('bad',c.name+'와 연결은 됐지만 영상이 넘어오지 않습니다. '+c.name+'가 다른 공유기(와이파이)에 있으면 이렇게 막힐 수 있습니다. '+c.name+'를 노트10+와 같은 와이파이에 연결해 주세요. (20초마다 다시 시도)');retry(20000)}},12000)}});call.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})}
     });
-    peer.on('error',function(e){if(e.type==='peer-unavailable'&&c.relay&&c.keys.length>1){S('wait',lc()+' PC 중계가 꺼져 있어 다른 곳에서 타포를 찾습니다...');flip();return}if(e.type==='peer-unavailable'&&c.via){c.via=null;S('wait','사무실 PC 중계가 꺼져 있어 '+c.name+'에 바로 연결합니다...');retry(1000);return}if(e.type==='peer-unavailable'){if(!c.relay&&c.via0&&!c.via){setTimeout(function(){c.via=c.via0;c.miss=0},14000)}S('bad',c.relay?(c.keys&&c.keys.length>1?'사무실·공장 복도 PC 중계가 모두 꺼져 있습니다. PC가 켜져 있는지 확인해 주세요.':'사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.'):c.name+' 카메라 화면이 꺼져 있습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜 주세요. (15초마다 다시 찾음)');retry(15000)}else{S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
+    peer.on('error',function(e){if(e.type==='peer-unavailable'&&c.relay&&c.keys.length>1){S('wait',lc()+' PC 중계가 꺼져 있어 다른 곳에서 타포를 찾습니다...');flip();return}if(e.type==='peer-unavailable'&&c.via){c.via=null;S('wait','사무실 PC 중계가 꺼져 있어 '+c.name+'에 바로 연결합니다...');retry(1000);return}if(e.type==='peer-unavailable'){if(!c.relay&&c.via0&&!c.via){setTimeout(function(){c.via=c.via0;c.miss=0},14000)}S('bad',c.relay?(c.keys&&c.keys.length>1?'사무실·공장 복도 PC 중계가 모두 꺼져 있습니다. PC가 켜져 있는지 확인해 주세요.':'사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.'):c.name+' 카메라 화면이 꺼져 있습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜 주세요. (자동으로 다시 찾음)');c.fail=(c.fail||0)+1;retry(Math.min(c.relay?60000:180000,15000*Math.pow(2,c.fail-1)))}else{if(e.type==='browser-incompatible'){S('wait','연결 칸을 정리하고 있습니다. 잠시 뒤 자동으로 다시 연결합니다.');window.PC_GUARD&&PC_GUARD.trip(1);return}S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
   }
   function onData(d){if(!d||d.t!=='status')return;
     if(c.relay){
@@ -153,7 +179,7 @@ var MOT=(function(){
     peer.on('open',function(){conn=peer.connect(KEY,{reliable:true});
       conn.on('open',function(){S('ok','사무실 PC 연결됨');req();iv=setInterval(req,30000)});
       conn.on('data',onD);conn.on('close',function(){if(on){S('wait','연결이 끊겼습니다. 다시 연결 중...');retry(5000)}})});
-    peer.on('error',function(e){if(e.type==='peer-unavailable'){S('bad','사무실 PC 중계가 꺼져 있어 움직임 기록을 불러올 수 없습니다. 사무실 PC가 켜져 있는지 확인해 주세요. (15초마다 다시 시도)');retry(15000)}else{S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
+    peer.on('error',function(e){if(e.type==='peer-unavailable'){S('bad','사무실 PC 중계가 꺼져 있어 움직임 기록을 불러올 수 없습니다. 사무실 PC가 켜져 있는지 확인해 주세요. (15초마다 다시 시도)');retry(15000)}else{if(e.type==='browser-incompatible'){S('wait','연결 칸을 정리하고 있습니다. 잠시 뒤 자동으로 다시 연결합니다.');window.PC_GUARD&&PC_GUARD.trip(1);return}S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
   }
   function req(){if(!conn||!conn.open)return;conn.send({t:'motion',op:'list',days:days});clearTimeout(lt);lt=setTimeout(function(){if(!items.length)S('bad','사무실 PC가 움직임 기록에 답하지 않습니다. 중계 프로그램이 옛 버전일 수 있습니다.')},12000)}
   function onD(d){if(!d||d.t!=='motion')return;
