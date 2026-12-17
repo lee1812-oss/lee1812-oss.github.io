@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="v001"><!-- 요디아 TV v001 · 2026-12-17 15:50 -->
+<meta name="version" content="v002"><!-- 요디아 TV v002 · 2026-12-18 08:36 유튜브 재생기 소리 최대 -->
 <title>요디아 TV</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A1230">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -151,7 +151,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="dlg"><div id="dlgB"></div></div>
 <div id="tst"></div>
 <script>
-var VER='v001', UPD='2026-12-17 15:50';
+var VER='v002', UPD='2026-12-18 08:36';
 var API='https://script.google.com/macros/s/AKfycby3X7q8busypLQJGRwRitG2vOF_9JDcmWNOi2MoW1AZsxns-7c79O4fujdpMl4WBdOLKw/exec';
 var TKEY='ytfav-tok', DKEY='ytv-data', PKEY='ytv-pref', FKEY='ytv-feed', HKEY='ytv-hist', SKEY='ytv-sq';
 function $(i){return document.getElementById(i)}
@@ -385,11 +385,12 @@ function play(list,i){PQ=list.slice();PI=i;$('pv').className='show';history.push
 function curV(){return PQ[PI]}
 function loadCur(){var v=curV();if(!v)return;$('pvTip').style.display='none';var h=hist(v.id);var st=(h&&h.pos>30&&(!v.sec||h.pos<v.sec-30))?h.pos:0;histPut(v,st);
  if(!ytReady||!window.YT||!YT.Player){setTimeout(loadCur,500);return}
- if(!YP){YP=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v.id,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,fs:1,start:st,hl:'ko'},events:{onReady:function(e){e.target.setPlaybackRate(SPEEDS[speedI]);e.target.playVideo()},onStateChange:onSt,onError:onErr}})}
- else{YP.loadVideoById({videoId:v.id,startSeconds:st});setTimeout(function(){try{YP.setPlaybackRate(SPEEDS[speedI])}catch(e){}},800)}
+ if(!YP){YP=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v.id,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,fs:1,start:st,hl:'ko'},events:{onReady:function(e){volMax();e.target.setPlaybackRate(SPEEDS[speedI]);e.target.playVideo()},onStateChange:onSt,onError:onErr}})}
+ else{YP.loadVideoById({videoId:v.id,startSeconds:st});setTimeout(function(){try{YP.setPlaybackRate(SPEEDS[speedI]);volMax()}catch(e){}},800)}
  clearTimeout(startT);startT=setTimeout(function(){try{if(YP.getPlayerState()!==1&&YP.getPlayerState()!==3){tip('▶ 화면 가운데를 한 번 눌러 주세요','',false)}}catch(e){}},9000);
  if(st)toast('▶ 이어서 볼게요',dur(st)+'부터',1800)}
-function onSt(e){if(e.data===1){$('pvTip').style.display='none';clearTimeout(startT)}
+function volMax(){try{if(YP.isMuted())YP.unMute();if(YP.getVolume()<100)YP.setVolume(100)}catch(e){}}
+function onSt(e){if(e.data===1){$('pvTip').style.display='none';clearTimeout(startT);volMax()}
  if(e.data===0){var v=curV();if(v)histPut(v,0.0001);if(pf('autoNext',true)&&PI<PQ.length-1){PI++;loadCur();drawPv()}}}
 function onErr(e){var v=curV();tip('이 영상은 여기서 틀 수 없어요',v?'유튜브에서만 볼 수 있는 영상이에요':'',true)}
 function tip(a,b,yt){var v=curV();$('pvTip').innerHTML=esc(a)+(b?'<br><small style="font-size:17px;color:#C9D2EA">'+esc(b)+'</small>':'')+(yt&&v?'<br><button onclick="openYT()">유튜브에서 보기 ↗</button> <button onclick="nextV()" style="background:#22396F">다음 영상 ▶</button>':'');$('pvTip').style.display='block'}

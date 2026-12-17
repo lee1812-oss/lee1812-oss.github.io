@@ -1,5 +1,5 @@
-// 요디아 TV v001 - 화면은 늘 새 판 먼저(인터넷 없을 때만 보관본)
-const C = 'ytv-v001';
+// 요디아 TV v002 - 화면은 늘 새 판 먼저(인터넷 없을 때만 보관본)
+const C = 'ytv-v002';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
