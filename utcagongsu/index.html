@@ -150,9 +150,11 @@ table.g thead th.l{z-index:3;background:#F7F8FA}
 .modesw button{border:0;background:transparent;color:#C9D3EA;font-weight:800;padding:8px 14px;border-radius:999px;font-size:.92rem;min-height:42px;cursor:pointer}
 .modesw button.on{background:var(--gold);color:#1b1305}
 .modetag{background:var(--gold);color:#1b1305;font-weight:800;border-radius:999px;padding:6px 12px;font-size:.9rem}
-.fmbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#E6EAF1;border-radius:16px;padding:5px;margin-top:10px}
+.fmbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#E6EAF1;border-radius:16px;padding:5px;margin-top:10px}
 .card.fc{padding:12px}.fc .daybar{margin-top:8px!important}.fc .fmeta .btn.sm{min-height:44px}
 .fmbar button{border:0;background:transparent;border-radius:12px;min-height:56px;font-weight:800;font-size:1.02rem;color:#334155;cursor:pointer;line-height:1.2}
+@media(max-width:560px){.fmbar{grid-template-columns:repeat(2,1fr)}}
+.fc .row select{min-width:0;flex:1 1 0;width:auto;max-width:100%;text-overflow:ellipsis}
 .fmbar button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.14)}
 .fhint{margin:8px 2px 0;font-size:.98rem;color:var(--sub);font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin-top:10px;padding-bottom:8px}
@@ -160,7 +162,7 @@ table.g thead th.l{z-index:3;background:#F7F8FA}
 .chip:active{transform:scale(.97)}
 .chip .n{display:block;font-weight:800;font-size:1.04rem;color:var(--ink);line-height:1.22;word-break:keep-all;overflow-wrap:break-word}
 .chip .s{display:block;margin-top:3px;font-weight:800;font-size:.9rem}
-.chip .lc{font-weight:800;color:#8A6420}
+.chip .lcl{font-weight:800;color:#8A6420}
 .chip .nw{display:inline-block;font-size:.74rem;font-weight:800;color:#1D4ED8;background:#EAF0FE;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
 .chip.W{border-color:#86C99A;background:#EFFAF2}.chip.W .s{color:#15803D}
 .chip.O{border-color:#CBD2DC;background:#F1F3F6}.chip.O .n{color:#6B7280;text-decoration:line-through}.chip.O .s{color:#4B5563}
@@ -178,7 +180,7 @@ table.g thead th.l{z-index:3;background:#F7F8FA}
 <body>
 <div id="app"></div>
 <script>
-var APP_VER='v003', APP_BUILT='2026.12.18 02:23';
+var APP_VER='v003', APP_BUILT='2026.12.18 02:25';
 var EXEC='https://script.google.com/macros/s/AKfycby6owjJ7OUKkIKkeHuvC5z57lJu00dupZ0hC505XeNroLniJ1VmdscU1jaZpeMhjbAvgA/exec';
 var TK='ugs_token', $=function(id){return document.getElementById(id)};
 var S={token:localStorage.getItem(TK)||'',me:null,d:null,view:'',fs:+(localStorage.getItem('ugs_fs')||17)};
@@ -535,7 +537,7 @@ function vFCheck(){
   if(!S.chk.rows.length)h+='<div class="alert info">최근 14일 보고가 없어 명단이 비어 있습니다. 「+ 사람 추가」로 넣어 주세요.</div>';
   $('main').innerHTML=h;if(!ro)fDock()}
 function fchip(r,i,ro){var n=canon(r.p),st=r.st||'W',tm=(r['in']||r.out)?' · '+(r['in']||'')+'~'+(r.out||''):'';
-  return '<button class="chip '+st+(r.ot?' hot':'')+'" '+(ro?'disabled':'')+' onclick="fTap('+i+')"><span class="n">'+esc(n)+'</span><span class="s">'+STL[st]+(st==='M'?(r.mv?' <span class="mv">→ '+esc(siteName(r.mv))+'</span>':' <span class="mv">(현장 고르기)</span>'):'')+esc(tm)+(r.ot?'<span class="ot">+'+fmtH(r.ot)+'</span>':'')+(isLocal(n)?' <span class="lc">로컬</span>':'')+(person(n)?'':' <span class="nw">새 이름</span>')+'</span></button>'}
+  return '<button class="chip '+st+(r.ot?' hot':'')+'" '+(ro?'disabled':'')+' onclick="fTap('+i+')"><span class="n">'+esc(n)+'</span><span class="s">'+STL[st]+(st==='M'?(r.mv?' <span class="mv">→ '+esc(siteName(r.mv))+'</span>':' <span class="mv">(현장 고르기)</span>'):'')+esc(tm)+(r.ot?'<span class="ot">+'+fmtH(r.ot)+'</span>':'')+(isLocal(n)?' <span class="lcl">로컬</span>':'')+(person(n)?'':' <span class="nw">새 이름</span>')+'</span></button>'}
 function fTap(i){var r=S.chk.rows[i];if(!r)return;
   if(S.fm==='etc')return fEtc(i);
   if(S.fm==='ot'||S.fm==='ot5'){if((r.st||'W')!=='W'){r.st='W';delete r.mv}delete r.out;r.ot=Math.min(12,(r.ot||0)+(S.fm==='ot5'?0.5:1))}
