@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="v001">
+<meta name="version" content="v001"><!-- 요디아 TV v001 · 2026-12-17 15:50 -->
 <title>요디아 TV</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A1230">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -130,7 +130,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 /* 화면 크기 */
 @media (max-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chg{grid-template-columns:repeat(4,minmax(0,1fr))}#pvR{width:300px}}
 @media (max-width:900px){#clk{display:none}#brand small{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chg{grid-template-columns:repeat(3,minmax(0,1fr))}#pv.show{flex-direction:column}#pvR{width:auto;flex:1;min-height:0;border-left:0;border-top:2px solid var(--ln)}#pvL{flex:none}#pvBox{flex:none;height:56.25vw;max-height:52vh}#pvBtns{grid-template-columns:repeat(4,1fr)}#pvBtns .w{grid-column:auto}}
-@media (max-width:640px){#top{flex-wrap:wrap;padding:8px 10px}#brand{margin-right:auto}#sync{order:2}#sf{order:3;flex:1 1 100%;margin:8px 0 0}#body{flex-direction:column-reverse}#nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-top:2px solid var(--ln);padding:6px}.nb{flex:none;width:84px;min-height:66px;margin:0 4px 0 0;font-size:14px}.nb i{font-size:22px}#list{padding:8px 10px 30px}.grid{grid-gap:10px}.chg{grid-template-columns:repeat(2,minmax(0,1fr))}#pvBtns{grid-template-columns:repeat(2,1fr)}#tst{white-space:normal;width:86vw}.row{grid-auto-columns:78%}}
+@media (max-width:640px){#top{flex-wrap:wrap;padding:8px 10px}#brand{margin-right:auto}#sync{order:2}#sf{order:3;flex:1 1 100%;margin:8px 0 0}#body{flex-direction:column-reverse}#nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-top:2px solid var(--ln);padding:6px}.nb{flex:none;width:84px;min-height:66px;margin:0 4px 0 0;font-size:14px}#bar{flex-wrap:wrap;padding:8px 10px 0}#bar h2{flex:1 1 100%;margin-bottom:6px;white-space:normal}#bar .act{margin:0 6px 6px 0;height:50px;padding:0 12px}.bt{padding:4px 8px 10px}.bt .l,.bt .x{flex:0 0 46px}.bt .z{margin-right:6px;font-size:15px}.bt .x{margin-left:6px}.tt{font-size:16px}.nb i{font-size:22px}#list{padding:8px 10px 30px}.grid{grid-gap:10px}.chg{grid-template-columns:repeat(2,minmax(0,1fr))}#pvBtns{grid-template-columns:repeat(2,1fr)}#tst{white-space:normal;width:86vw}.row{grid-auto-columns:78%}}
 @media (max-height:620px){.nb{min-height:62px;margin-bottom:4px}.nb i{font-size:22px}#pvBtns button{height:50px}#pvBtns .zz{height:56px}}
 </style></head><body>
 <header id="top">
@@ -151,7 +151,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="dlg"><div id="dlgB"></div></div>
 <div id="tst"></div>
 <script>
-var VER='v001', UPD='2026-12-17 16:10';
+var VER='v001', UPD='2026-12-17 15:50';
 var API='https://script.google.com/macros/s/AKfycby3X7q8busypLQJGRwRitG2vOF_9JDcmWNOi2MoW1AZsxns-7c79O4fujdpMl4WBdOLKw/exec';
 var TKEY='ytfav-tok', DKEY='ytv-data', PKEY='ytv-pref', FKEY='ytv-feed', HKEY='ytv-hist', SKEY='ytv-sq';
 function $(i){return document.getElementById(i)}
@@ -257,7 +257,7 @@ var NAV=[['home','🏠','새 영상'],['zzim','⭐','찜'],['later','⏰','나�
 var VIEW='home',VARG=null;
 function drawNav(){var nz=items('czzim').length,nl=items('clater').length;$('nav').innerHTML=NAV.map(function(n){var c=n[0]==='zzim'&&nz?'<span class="c">'+nz+'</span>':n[0]==='later'&&nl?'<span class="c">'+nl+'</span>':'';return '<button class="nb'+(VIEW===n[0]||(VIEW==='chv'&&n[0]==='ch')||(VIEW==='search'&&n[0]==='home'&&false)?' on':'')+'" data-v="'+n[0]+'"><i>'+n[1]+'</i>'+n[2]+c+'</button>'}).join('');
  [].forEach.call($('nav').querySelectorAll('[data-v]'),function(b){b.onclick=function(){go(b.getAttribute('data-v'))}})}
-function go(v,arg){VIEW=v;VARG=arg==null?null:arg;drawNav();render();$('list').scrollTop=0}
+function go(v,arg){if(v!=='search')$('q').value='';VIEW=v;VARG=arg==null?null:arg;drawNav();render();$('list').scrollTop=0}
 function render(){CUR=[];$('chips').innerHTML='';var f={home:vHome,zzim:vZzim,later:vLater,ch:vCh,chv:vChv,hist:vHist,liked:vLiked,shorts:vShorts,set:vSet,search:vSearch}[VIEW]||vHome;f()}
 
 // ---------- 새 영상 (홈) ----------
@@ -330,7 +330,7 @@ function vShorts(){var L=(FEED.list||[]).filter(isShort);setBar('🎬 구독 채
 // ---------- 내 채널 ----------
 var SUBS=lget('ytv-subs',{at:0,list:[]}),chFilter=pf('chf','fav');
 function loadSubs(){if(!TOK)return;api('subs').then(function(j){SUBS={at:now(),list:j.list||[]};lset('ytv-subs',SUBS);if(VIEW==='ch')render()}).catch(function(){})}
-function vCh(){var fav=items('cfavch');var tl=[{id:'fav',n:'★ 즐겨찾는 채널'},{id:'all',n:'📋 구독 전체'}].concat(TOPICS.map(function(t){return {id:t.id,n:t.n}}));
+function vCh(){var fav=items('cfavch');if(chFilter==='fav'&&!fav.length&&PF.chf!=='fav')chFilter='all';var tl=[{id:'fav',n:'★ 즐겨찾는 채널'},{id:'all',n:'📋 구독 전체'}].concat(TOPICS.map(function(t){return {id:t.id,n:t.n}}));
  chips(tl,chFilter,function(id){chFilter=id;PF.chf=id;savePF();render()});
  var L;if(chFilter==='fav')L=fav.map(function(x){return {id:x.cid,title:x.title,th:x.th}});else{L=SUBS.list.filter(function(c){return chFilter==='all'||chTopic(c.id,c.title)===chFilter});
   if(chFilter==='all'){L=L.slice().sort(function(a,b){return (isF(b.id)?1:0)-(isF(a.id)?1:0)})}}
