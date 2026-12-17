@@ -154,7 +154,7 @@ table.g thead th.l{z-index:3;background:#F7F8FA}
 .card.fc{padding:12px}.fc .daybar{margin-top:8px!important}.fc .fmeta .btn.sm{min-height:44px}
 .fmbar button{border:0;background:transparent;border-radius:12px;min-height:56px;font-weight:800;font-size:1.02rem;color:#334155;cursor:pointer;line-height:1.2}
 @media(max-width:560px){.fmbar{grid-template-columns:repeat(2,1fr)}}
-.fc .row select{min-width:0;flex:1 1 0;width:auto;max-width:100%;text-overflow:ellipsis}
+.fc .row select{min-width:0;flex:1 1 100%;width:100%;max-width:100%}
 .fmbar button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.14)}
 .fhint{margin:8px 2px 0;font-size:.98rem;color:var(--sub);font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin-top:10px;padding-bottom:8px}
@@ -180,7 +180,7 @@ table.g thead th.l{z-index:3;background:#F7F8FA}
 <body>
 <div id="app"></div>
 <script>
-var APP_VER='v003', APP_BUILT='2026.12.18 02:25';
+var APP_VER='v003', APP_BUILT='2026.12.18 02:28';
 var EXEC='https://script.google.com/macros/s/AKfycby6owjJ7OUKkIKkeHuvC5z57lJu00dupZ0hC505XeNroLniJ1VmdscU1jaZpeMhjbAvgA/exec';
 var TK='ugs_token', $=function(id){return document.getElementById(id)};
 var S={token:localStorage.getItem(TK)||'',me:null,d:null,view:'',fs:+(localStorage.getItem('ugs_fs')||17)};
