@@ -43,7 +43,7 @@ button.mc{display:block;text-align:left;padding:0;min-height:0;border:2px solid 
 a.dl{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;color:#22396F;font-weight:800;text-decoration:none}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v011 · 2026.12.18 11:29</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v012 · 2026.12.18 11:35</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -107,6 +107,7 @@ var LOC=['사무실','공장 복도'];
 var CAMS=[{id:'o',key:hk('k'),alt:hk('f'),name:'타포 1',relay:true},{id:'o2',key:hk('k2'),name:'타포 2',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false,via:hk('k')||null,via0:hk('k')||null,miss:0},{id:'t',key:hk('t'),name:'탭 A9',relay:false,via:null,via0:null,miss:0}].filter(function(c){return c.key&&c.relay});/* v010 2026-12-15 상무님 「노트10, A9은 모두 삭제, 테스트용」 → 타포만 보여 줌 */
 var PH=CAMS.find(function(c){return c.id==='n'});
 /* v011 2026-12-18 조조: 상무님 「타포 210을 조조상황실 타포에 추가해줘」 → 타포 2(C210, 사무실 PC 중계 8766, 주소 열쇠 k2) 추가. 계정 입력 칸은 계정이 필요한 카메라 이름으로 뜸 */
+/* v012 2026-12-18: 휴대폰 전용 버튼(앞/뒤 카메라 등)이 타포 칸에도 보이던 CSS 순서 문제 고침 */
 var ACC_CAM=null;function accNeed(c,need){var A=document.getElementById('acc');if(need){ACC_CAM=c;document.getElementById('acch').textContent='처음 한 번: '+c.name+' 카메라 계정 입력';A.style.display='block'}else if(ACC_CAM===c||!ACC_CAM){ACC_CAM=null;A.style.display='none'}}
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
 function Cam(c){
