@@ -25,7 +25,7 @@ label{display:block;font-weight:700;margin:8px 0 4px}input{width:100%;font:inher
 .qrrow{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 #qr{background:#fff;padding:8px;border:2px solid #E5E7EB;border-radius:12px;line-height:0}
 #qr img,#qr svg{width:220px;height:220px}
-.mline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px;margin:0 0 8px;min-height:24px}.mline:empty{display:none}
+.mline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px;margin:0 0 8px;min-height:24px}.mline:empty{display:none}.grid.two .mline,.grid.two .mline:empty{display:flex;min-height:46px}
 .now{background:#DC2626;color:#fff;border-radius:8px;padding:2px 10px;white-space:nowrap}.mline button{min-height:44px;font-size:16px;padding:0 14px}
 #motp .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .mdays{display:flex;gap:6px;flex-wrap:wrap}.mdays button{min-height:50px;font-size:17px;padding:0 16px}.mdays button.on{background:#22396F;color:#fff}
@@ -43,7 +43,7 @@ button.mc{display:block;text-align:left;padding:0;min-height:0;border:2px solid 
 a.dl{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;color:#22396F;font-weight:800;text-decoration:none}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v012 · 2026.12.18 11:35</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v013 · 2026.12.18 13:45</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -107,6 +107,7 @@ var LOC=['사무실','공장 복도'];
 var CAMS=[{id:'o',key:hk('k'),alt:hk('f'),name:'타포 1',relay:true},{id:'o2',key:hk('k2'),name:'타포 2',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false,via:hk('k')||null,via0:hk('k')||null,miss:0},{id:'t',key:hk('t'),name:'탭 A9',relay:false,via:null,via0:null,miss:0}].filter(function(c){return c.key&&c.relay});/* v010 2026-12-15 상무님 「노트10, A9은 모두 삭제, 테스트용」 → 타포만 보여 줌 */
 var PH=CAMS.find(function(c){return c.id==='n'});
 /* v011 2026-12-18 조조: 상무님 「타포 210을 조조상황실 타포에 추가해줘」 → 타포 2(C210, 사무실 PC 중계 8766, 주소 열쇠 k2) 추가. 계정 입력 칸은 계정이 필요한 카메라 이름으로 뜸 */
+/* v013 2026-12-18 13:45: 「둘 다」에서 두 칸 높이·위치 맞춤(움직임 줄 자리 같이 잡음), 꽉 채우기를 두 카메라 함께 적용 */
 /* v012 2026-12-18: 휴대폰 전용 버튼(앞/뒤 카메라 등)이 타포 칸에도 보이던 CSS 순서 문제 고침 */
 var ACC_CAM=null;function accNeed(c,need){var A=document.getElementById('acc');if(need){ACC_CAM=c;document.getElementById('acch').textContent='처음 한 번: '+c.name+' 카메라 계정 입력';A.style.display='block'}else if(ACC_CAM===c||!ACC_CAM){ACC_CAM=null;A.style.display='none'}}
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
@@ -154,9 +155,9 @@ function Cam(c){
     }
   }
   el.querySelector('.re').onclick=function(){if(on)go()};
-  var vb=el.querySelector('.vbox'),fb=el.querySelector('.fill'),fk='cctvFill_'+c.id;
+  var vb=el.querySelector('.vbox'),fb=el.querySelector('.fill'),fk='cctvFill';
   function setFill(f){vb.classList.toggle('fill',f);fb.textContent=f?'원래 크기로':'꽉 채우기';try{localStorage.setItem(fk,f?'1':'0')}catch(e){}}
-  var f0=false;try{f0=localStorage.getItem(fk)==='1'}catch(e){};setFill(f0);fb.onclick=function(){setFill(!vb.classList.contains('fill'))};
+  var f0=false;try{var s0=localStorage.getItem(fk);if(s0==null)s0=localStorage.getItem('cctvFill_o');f0=s0==='1'}catch(e){};setFill(f0);c.setFill=setFill;fb.onclick=function(){var nf=!vb.classList.contains('fill');CAMS.forEach(function(x){x.setFill&&x.setFill(nf)})};
   if(!c.relay){el.querySelector('.rc').classList.add('show');[].forEach.call(el.querySelectorAll('.rc button'),function(b){b.onclick=function(){if(conn&&conn.open){conn.send({t:'cmd',c:b.dataset.c,cam:'n'});er.textContent='';setTimeout(function(){try{conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}},900)}else er.textContent='아직 연결되지 않아 바꿀 수 없습니다.'}})}
   el.querySelector('.fs').onclick=function(){(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)};
   c.el=el;c.start=function(){if(on)return;on=true;go()};c.stop=function(){on=false;stop();v.srcObject=null};c.send=function(m){if(conn&&conn.open){conn.send(m);return true}return false};
