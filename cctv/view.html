@@ -14,7 +14,7 @@
 .dot{width:16px;height:16px;border-radius:50%;background:#9CA3AF;flex:none}.ok .dot{background:#16A34A}.wait .dot{background:#F59E0B}.bad .dot{background:#DC2626}
 .vbox{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
 video{width:100%;height:100%;display:block;object-fit:contain;background:#000}.vbox.fill video{object-fit:cover}.rc,.btns.rc{display:none}.rc.show,.btns.rc.show{display:flex}button.sm{min-height:50px;padding:0 14px;font-size:16px}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.btns.ptz{display:none;align-items:center}.btns.ptz.show{display:flex}.btns.ptz button{min-height:54px;font-size:17px;padding:0 16px}.btns.ptz .pl{font-weight:800;font-size:17px;color:#22396F;margin-right:2px}.btns.ptz button.big.on{background:#BF913C;border-color:#BF913C;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.btns.ptz{display:none;align-items:center}.btns.ptz.show{display:flex}.btns.ptz button{min-height:54px;font-size:17px;padding:0 16px}.btns.ptz .pl{font-weight:800;font-size:17px;color:#22396F;margin-right:2px}.vbox video{transition:transform .15s}.vbox.zm{cursor:grab;touch-action:none}.btns.ptz button.on{background:#BF913C;border-color:#BF913C;color:#fff}.btns.ptz button.alarm.on{background:#DC2626;border-color:#DC2626}.btns.ptz button.tlk.on{background:#16A34A;border-color:#16A34A}.btns.ptz .tx{display:none}.btns.ptz.cap .tx{display:inline-flex;align-items:center}.btns.ptz button.big.on{background:#BF913C;border-color:#BF913C;color:#fff}
 button{font:inherit;font-weight:800;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;background:#fff;color:#22396F}
 button.pri{background:#22396F;color:#fff}
 .card{background:#fff;border:2px solid #E5E7EB;border-radius:14px;padding:16px;margin-top:12px}
@@ -43,7 +43,7 @@ button.mc{display:block;text-align:left;padding:0;min-height:0;border:2px solid 
 a.dl{display:inline-flex;align-items:center;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid #22396F;color:#22396F;font-weight:800;text-decoration:none}
 details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-height:44px;display:flex;align-items:center}
 </style></head><body>
-<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v014 · 2026.12.18 14:05</span></div>
+<div class="top"><h1>CCTV · 실시간</h1><span class="ver">v015 · 2026.12.18 14:50</span></div>
 <div class="wrap">
 <div class="sel" id="sel"></div>
 <div class="grid" id="grid"></div>
@@ -59,6 +59,7 @@ details summary{cursor:pointer;font-weight:800;font-size:19px;color:#22396F;min-
 <label for="u">카메라 계정 아이디</label><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label for="p">카메라 계정 비밀번호</label><input id="p" type="password" autocomplete="new-password">
 <div class="btns"><button class="pri" id="save">저장하고 연결</button></div><div class="err" id="aerr"></div></div>
+<div class="card" id="tacc" style="display:none"><h2 id="tacch">처음 한 번: 타포 앱 로그인 비밀번호</h2><p>경보음·따라가기·말하기는 카메라 계정이 아니라 <b>타포 앱에 로그인할 때 쓰는 비밀번호(TP-Link 계정 비밀번호)</b>가 필요합니다.<br>사무실 PC에만 암호화되어 저장되고, 채팅·드라이브에는 남지 않습니다.</p><label for="tpw">타포 앱 로그인 비밀번호</label><input id="tpw" type="password" autocomplete="new-password"><div class="btns"><button class="pri" id="tsave">저장하고 확인</button><button id="tclose">닫기</button></div><div class="err" id="terr"></div></div>
 <details class="card" id="add"><summary>휴대폰·태블릿을 CCTV 카메라로 연결하기 (노트10+ · 탭 A9)</summary><div class="btns" id="devsel"></div>
 <div class="qrrow"><div id="qr"></div><div style="flex:1 1 260px">
 <ol>
@@ -107,14 +108,15 @@ var LOC=['사무실','공장 복도'];
 var CAMS=[{id:'o',key:hk('k'),alt:hk('f'),name:'타포 1',relay:true},{id:'o2',key:hk('k2'),name:'타포 2',relay:true},{id:'n',key:hk('n'),name:'노트10+',relay:false,via:hk('k')||null,via0:hk('k')||null,miss:0},{id:'t',key:hk('t'),name:'탭 A9',relay:false,via:null,via0:null,miss:0}].filter(function(c){return c.key&&c.relay});/* v010 2026-12-15 상무님 「노트10, A9은 모두 삭제, 테스트용」 → 타포만 보여 줌 */
 var PH=CAMS.find(function(c){return c.id==='n'});
 /* v011 2026-12-18 조조: 상무님 「타포 210을 조조상황실 타포에 추가해줘」 → 타포 2(C210, 사무실 PC 중계 8766, 주소 열쇠 k2) 추가. 계정 입력 칸은 계정이 필요한 카메라 이름으로 뜸 */
+/* v015 2026-12-18 14:50: 타포 2 확대·축소(끌어서 이동), 경보음(60초 자동 끔), 따라가기 켜기/끄기, 말하기(마이크). 경보음·따라가기·말하기는 타포 앱 비밀번호 한 번 입력 필요 */
 /* v014 2026-12-18 14:05: 타포 2(C210) 상하좌우 이동 버튼(중계 /ptz, 설정 ptz=true인 카메라만 보임) */
 /* v013 2026-12-18 13:45: 「둘 다」에서 두 칸 높이·위치 맞춤(움직임 줄 자리 같이 잡음), 꽉 채우기를 두 카메라 함께 적용 */
 /* v012 2026-12-18: 휴대폰 전용 버튼(앞/뒤 카메라 등)이 타포 칸에도 보이던 CSS 순서 문제 고침 */
-var ACC_CAM=null;function accNeed(c,need){var A=document.getElementById('acc');if(need){ACC_CAM=c;document.getElementById('acch').textContent='처음 한 번: '+c.name+' 카메라 계정 입력';A.style.display='block'}else if(ACC_CAM===c||!ACC_CAM){ACC_CAM=null;A.style.display='none'}}
+var TACC_CAM=null;function taccShow(c){TACC_CAM=c;document.getElementById('tacch').textContent='처음 한 번: 타포 앱 로그인 비밀번호 ('+c.name+')';document.getElementById('terr').textContent='';var T=document.getElementById('tacc');T.style.display='block';T.scrollIntoView({behavior:'smooth',block:'center'})}function taccResult(d){var E=document.getElementById('terr');if(d.ok){E.textContent='';document.getElementById('tpw').value='';document.getElementById('tacc').style.display='none'}else E.textContent=d.err||'저장하지 못했습니다.'}var ACC_CAM=null;function accNeed(c,need){var A=document.getElementById('acc');if(need){ACC_CAM=c;document.getElementById('acch').textContent='처음 한 번: '+c.name+' 카메라 계정 입력';A.style.display='block'}else if(ACC_CAM===c||!ACC_CAM){ACC_CAM=null;A.style.display='none'}}
 function dummy(){var c=document.createElement('canvas');c.width=2;c.height=2;c.getContext('2d').fillRect(0,0,2,2);return c.captureStream(1)}
 function Cam(c){
   var el=document.createElement('div');el.className='cam';
-  el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="mline"></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns ptz"><span class="pl">방향</span><button data-p="l">◀ 왼쪽</button><button data-p="u">▲ 위</button><button data-p="d">▼ 아래</button><button data-p="r">오른쪽 ▶</button><button class="big">조금씩</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
+  el.innerHTML='<h2>'+c.name+'</h2><div class="st wait"><span class="dot"></span><span class="stx">연결 중...</span></div><div class="mline"></div><div class="vbox"><video autoplay muted playsinline></video></div><div class="btns"><button class="pri re">다시 연결</button><button class="fs">크게 보기</button><button class="fill">꽉 채우기</button></div><div class="btns ptz"><span class="pl">방향</span><button data-p="l">◀ 왼쪽</button><button data-p="u">▲ 위</button><button data-p="d">▼ 아래</button><button data-p="r">오른쪽 ▶</button><button class="big">조금씩</button></div><div class="btns ptz xr"><span class="pl zl">확대 1배</span><button class="zin">＋ 확대</button><button class="zout">－ 축소</button><button class="tx alarm sir">경보음 울리기</button><button class="tx trk">따라가기 꺼짐</button><button class="tx tlk">말하기 시작</button></div><div class="btns rc"><button class="sm" data-c="flip">앞/뒤 카메라</button><button class="sm" data-c="rot">화면 돌리기 ↻</button><button class="sm" data-c="land">가로 채우기 켜기/끄기</button></div><div class="err"></div>';
   var st=el.querySelector('.st'),stx=el.querySelector('.stx'),v=el.querySelector('video'),er=el.querySelector('.err');
   var peer=null,conn=null,call=null,tmr=null,rt=null,live=0,on=false;
   v.addEventListener('loadeddata',function(){c.fail=0;if(!c.relay&&on){clearTimeout(c.ft);S('ok','실시간 연결됨');try{conn&&conn.open&&conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}}});
@@ -136,9 +138,9 @@ function Cam(c){
     });
     peer.on('error',function(e){if(e.type==='peer-unavailable'&&c.relay&&c.keys.length>1){S('wait',lc()+' PC 중계가 꺼져 있어 다른 곳에서 타포를 찾습니다...');flip();return}if(e.type==='peer-unavailable'&&c.via){c.via=null;S('wait','사무실 PC 중계가 꺼져 있어 '+c.name+'에 바로 연결합니다...');retry(1000);return}if(e.type==='peer-unavailable'){if(!c.relay&&c.via0&&!c.via){setTimeout(function(){c.via=c.via0;c.miss=0},14000)}S('bad',c.relay?(c.keys&&c.keys.length>1?'사무실·공장 복도 PC 중계가 모두 꺼져 있습니다. PC가 켜져 있는지 확인해 주세요.':'사무실 PC 중계가 꺼져 있습니다. 사무실 PC가 켜져 있는지 확인해 주세요.'):c.name+' 카메라 화면이 꺼져 있습니다. '+c.name+'에서 「조조 CCTV 카메라」 화면을 켜 주세요. (자동으로 다시 찾음)');c.fail=(c.fail||0)+1;retry(Math.min(c.relay?60000:180000,15000*Math.pow(2,c.fail-1)))}else{if(e.type==='browser-incompatible'){S('wait','연결 칸을 정리하고 있습니다. 잠시 뒤 자동으로 다시 연결합니다.');window.PC_GUARD&&PC_GUARD.trip(1);return}S('bad','연결 오류: '+e.type+' (다시 연결 중)');retry(8000)}});
   }
-  function onData(d){if(d&&d.t==='ptz'){er.textContent=d.ok?'':('방향 바꾸기 실패: '+(d.err||''));return}if(!d||d.t!=='status')return;
+  function onData(d){if(d&&d.t==='tapo'){if(d.need){taccShow(c)}er.textContent=d.ok?'':('카메라 제어 실패: '+(d.err||''));if(d.track!=null)c.track=!!d.track;if(d.siren!=null)c.siren=!!d.siren;xrender();return}if(d&&d.t==='tapoacc'){taccResult(d);if(d.ok){c.tc=true;c.asked=1;conn&&conn.open&&conn.send({t:'tapo',op:'info'})}return}if(d&&d.t==='ptz'){er.textContent=d.ok?'':('방향 바꾸기 실패: '+(d.err||''));return}if(!d||d.t!=='status')return;
     if(c.relay){
-      accNeed(c,!d.acc);el.querySelector('.ptz').classList.toggle('show',!!(d.ptz&&d.acc));
+      accNeed(c,!d.acc);el.querySelector('.ptz:not(.xr)').classList.toggle('show',!!(d.ptz&&d.acc));XR.classList.toggle('show',!!(d.ptz&&d.acc));XR.classList.toggle('cap',!!d.talk);c.tc=!!d.tc;c.siren=!!d.siren;c.talkSt=d.talkSt||'';c.talkErr=d.talkErr||'';if(d.tinfo&&d.tinfo.track!=null)c.track=!!d.tinfo.track;if(d.talk&&d.tc&&!c.asked&&conn&&conn.open){c.asked=1;conn.send({t:'tapo',op:'info'})}xrender();
       if(!d.acc)S('wait','카메라 계정 입력이 필요합니다 (아래)');
       else if(d.live){S('ok','실시간 연결됨 · '+lc());c.bad=0;c.flipN=0;try{localStorage.setItem('cctvTapoLoc',String(c.ki))}catch(e){}}
       else S('wait',lc()+'에서 타포 영상을 찾는 중...'+(d.err?' 카메라 응답 없음':''));
@@ -161,6 +163,23 @@ function Cam(c){
   var f0=false;try{var s0=localStorage.getItem(fk);if(s0==null)s0=localStorage.getItem('cctvFill_o');f0=s0==='1'}catch(e){};setFill(f0);c.setFill=setFill;fb.onclick=function(){var nf=!vb.classList.contains('fill');CAMS.forEach(function(x){x.setFill&&x.setFill(nf)})};
   if(!c.relay){el.querySelector('.rc').classList.add('show');[].forEach.call(el.querySelectorAll('.rc button'),function(b){b.onclick=function(){if(conn&&conn.open){conn.send({t:'cmd',c:b.dataset.c,cam:'n'});er.textContent='';setTimeout(function(){try{conn.send(c.via?{t:'status',cam:'n'}:{t:'status'})}catch(e){}},900)}else er.textContent='아직 연결되지 않아 바꿀 수 없습니다.'}})}
   var pbig=false,pbb=el.querySelector('.ptz .big');pbb.onclick=function(){pbig=!pbig;pbb.textContent=pbig?'크게':'조금씩';pbb.classList.toggle('on',pbig)};[].forEach.call(el.querySelectorAll('.ptz button[data-p]'),function(b){b.onclick=function(){if(conn&&conn.open){conn.send({t:'ptz',d:b.dataset.p,big:pbig});er.textContent='';b.disabled=true;setTimeout(function(){b.disabled=false},700)}else er.textContent='아직 연결되지 않아 방향을 바꿀 수 없습니다.'}});
+  var XR=el.querySelector('.xr'),zl=XR.querySelector('.zl'),z=1,zx=0,zy=0;
+  function zap(){var m=50*(1-1/z);zx=Math.max(-m,Math.min(m,zx));zy=Math.max(-m,Math.min(m,zy));v.style.transform=z>1?'scale('+z+') translate('+zx+'%,'+zy+'%)':'';vb.classList.toggle('zm',z>1);zl.textContent='확대 '+(z%1?z.toFixed(1):z)+'배'}
+  XR.querySelector('.zin').onclick=function(){z=Math.min(4,z+0.5);zap()};XR.querySelector('.zout').onclick=function(){z=Math.max(1,z-0.5);if(z===1){zx=zy=0}zap()};
+  var dg=null;vb.addEventListener('pointerdown',function(e){if(z>1){dg={x:e.clientX,y:e.clientY};try{vb.setPointerCapture(e.pointerId)}catch(x){}}});vb.addEventListener('pointermove',function(e){if(!dg)return;zx+=(e.clientX-dg.x)/vb.clientWidth*100/z;zy+=(e.clientY-dg.y)/vb.clientHeight*100/z;dg={x:e.clientX,y:e.clientY};zap()});['pointerup','pointercancel'].forEach(function(n){vb.addEventListener(n,function(){dg=null})});
+  var sb=XR.querySelector('.sir'),tb2=XR.querySelector('.trk'),lb=XR.querySelector('.tlk'),tk=null;
+  function xrender(){sb.textContent=c.siren?'경보음 끄기':'경보음 울리기';sb.classList.toggle('on',!!c.siren);tb2.textContent=c.track?'따라가기 켜짐':'따라가기 꺼짐';tb2.classList.toggle('on',!!c.track);lb.classList.toggle('on',!!tk);lb.textContent=tk?(c.talkSt==='on'?'말하는 중 · 끝내기':'말하기 연결 중...'):'말하기 시작';if(tk&&c.talkSt==='err'){er.textContent='말하기 실패: '+c.talkErr+' (다시 눌러 주세요)';tStop()}}
+  function tapo(op){if(!c.tc){taccShow(c);return}if(conn&&conn.open){conn.send({t:'tapo',op:op});er.textContent='카메라에 보내는 중입니다...'}else er.textContent='아직 연결되지 않았습니다.'}
+  sb.onclick=function(){if(c.siren)tapo('siren_off');else if(confirm(c.name+'에서 경보음을 울릴까요?\n(60초 뒤 자동으로 꺼집니다)'))tapo('siren_on')};
+  tb2.onclick=function(){tapo(c.track?'track_off':'track_on')};
+  function tStop(){if(tk){var o=tk;tk=null;try{o.ms.getTracks().forEach(function(t){t.stop()})}catch(e){}try{o.p.destroy()}catch(e){}}xrender()}
+  function openSolo(){var h=location.hash.slice(1).replace(/&?solo=[\w-]+/,'');var w=window.open(location.href.split('#')[0]+'#'+h+'&solo='+c.id,'jojo_cctv_talk','width=1000,height=900');er.textContent=w?'상황실 안에서는 마이크를 쓸 수 없어 새 창을 열었습니다. 새 창에서 「말하기 시작」을 눌러 주세요.':'새 창이 막혔습니다. 브라우저 주소창 오른쪽의 팝업 허용을 눌러 주세요.'}
+  lb.onclick=function(){if(tk){tStop();return}if(!c.tc){taccShow(c);return}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){openSolo();return}
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(ms){var p2=new Peer();tk={ms:ms,p:p2};er.textContent='';xrender();
+      p2.on('open',function(){if(!tk||tk.p!==p2)return;var cl=p2.call(c.keys[c.ki],ms,{metadata:{talk:1}});if(!cl){er.textContent='말하기 연결 실패';tStop();return}tk.cl=cl;cl.on('close',function(){if(tk&&tk.p===p2)tStop()})});
+      p2.on('error',function(e){er.textContent='말하기 연결 실패 ('+(e&&e.type||'')+')';tStop()})})
+    .catch(function(){if(window.top!==window)openSolo();else er.textContent='마이크를 쓸 수 없습니다. 주소창 왼쪽 자물쇠 › 마이크 「허용」을 눌러 주세요.'})};
   el.querySelector('.fs').onclick=function(){(v.requestFullscreen||v.webkitEnterFullscreen||v.webkitRequestFullscreen).call(v)};
   c.el=el;c.start=function(){if(on)return;on=true;go()};c.stop=function(){on=false;stop();v.srcObject=null};c.send=function(m){if(conn&&conn.open){conn.send(m);return true}return false};
   c.onAcc=function(f){conn&&conn.on('data',function(d){if(d&&d.t==='account')f(d)})};
@@ -222,7 +241,7 @@ var MOT=(function(){
   PL.querySelector('.mprev').onclick=function(){step(1)};PL.querySelector('.mnext').onclick=function(){step(-1)};PL.querySelector('.mclose').onclick=function(){cur=null;PV.pause();PL.style.display='none';[].forEach.call(L.querySelectorAll('.mc.cur'),function(b){b.classList.remove('cur')})};
   return{start:function(){P.style.display='';if(on)return;on=true;go()},stop:function(){P.style.display='none';on=false;stop();try{PV.pause()}catch(e){}}};
 })();
-var mode;try{mode=localStorage.getItem('cctvMode')}catch(e){}
+var mode;try{mode=localStorage.getItem('cctvMode')}catch(e){}if(hk('solo'))mode=hk('solo');
 try{if(CAMS.length>1&&!localStorage.getItem('cctvV11')){mode='all';localStorage.setItem('cctvV11','1')}}catch(e){}
 if(!modes.some(function(m){return m.id===mode}))mode=modes.length?modes[0].id:'';
 function show(m){mode=m;try{localStorage.setItem('cctvMode',m)}catch(e){}
@@ -234,6 +253,7 @@ function show(m){mode=m;try{localStorage.setItem('cctvMode',m)}catch(e){}
 }
 if(modes.length>1)modes.forEach(function(m){var b=document.createElement('button');b.textContent=m.name;b.dataset.m=m.id;b.onclick=function(){show(m.id)};SEL.appendChild(b)});else SEL.style.display='none';
 if(!CAMS.length)GRID.innerHTML='<div class="err">주소에 열쇠가 없습니다. 조조 상황실 CCTV 탭에서 열어 주세요.</div>';else show(mode);
+document.getElementById('tclose').onclick=function(){document.getElementById('tacc').style.display='none'};document.getElementById('tsave').onclick=function(){var p=document.getElementById('tpw').value,E=document.getElementById('terr');if(!p){E.textContent='비밀번호를 넣어 주세요.';return}if(!TACC_CAM||!TACC_CAM.send({t:'tapoacc',p:p})){E.textContent='중계 PC와 아직 연결되지 않았습니다.';return}E.textContent='카메라에 확인하는 중입니다... (최대 20초)'};
 document.getElementById('save').onclick=function(){var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value,A=document.getElementById('aerr');var o=ACC_CAM||CAMS.find(function(c){return c.id==='o'});if(!u||!p){A.textContent='아이디와 비밀번호를 모두 넣어 주세요.';return}
   if(!o||!o.send({t:'account',u:u,p:p})){A.textContent='중계 PC와 아직 연결되지 않았습니다.';return}
   A.textContent='보내는 중...';o.onAcc(function(d){A.textContent=d.ok?'저장했습니다. 10초쯤 뒤 영상이 나옵니다.':'저장하지 못했습니다. 다시 시도해 주세요.';if(d.ok)document.getElementById('p').value=''})};
