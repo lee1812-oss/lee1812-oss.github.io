@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="v002"><!-- 요디아 TV v002 · 2026-12-18 08:36 유튜브 재생기 소리 최대 -->
+<meta name="version" content="v003"><!-- 요디아 TV v003 · 2026-12-19 10:21 재생 끊김 기록·자동 복구 -->
 <title>요디아 TV</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A1230">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -151,7 +151,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="dlg"><div id="dlgB"></div></div>
 <div id="tst"></div>
 <script>
-var VER='v002', UPD='2026-12-18 08:36';
+var VER='v003', UPD='2026-12-19 10:21';
 var API='https://script.google.com/macros/s/AKfycby3X7q8busypLQJGRwRitG2vOF_9JDcmWNOi2MoW1AZsxns-7c79O4fujdpMl4WBdOLKw/exec';
 var TKEY='ytfav-tok', DKEY='ytv-data', PKEY='ytv-pref', FKEY='ytv-feed', HKEY='ytv-hist', SKEY='ytv-sq';
 function $(i){return document.getElementById(i)}
@@ -357,6 +357,14 @@ function closeDlg(){$('dlg').className=''}
 $('dlg').onclick=function(e){if(e.target===$('dlg'))closeDlg()};
 
 // ---------- 설정 ----------
+function diagSum(){var d=now()-864e5,L=DG.filter(function(x){return x.w>d}),c={};L.forEach(function(x){c[x.k]=(c[x.k]||0)+1});
+ var mx=0;L.forEach(function(x){if(x.k==='buf'){var m=parseInt(x.x,10);if(m>mx)mx=m}});
+ var a=[['buf','끊겼다 다시 나옴'],['stuck','계속 멈춤'],['pause','멈춤'],['hide','화면 꺼짐·가려짐'],['net','인터넷'],['err','오류'],['reload','앱 다시 열림'],['wake','화면 유지 풀림'],['fix','자동 복구']].filter(function(k){return c[k[0]]}).map(function(k){return k[1]+' '+c[k[0]]+'번'});
+ var nc=navigator.connection||{};
+ return (a.length?'최근 24시간: '+a.join(' · ')+(mx?' (가장 길게 '+mx+'초)':''):'최근 24시간 동안 끊긴 기록이 없어요.')+'<br>이 기기: 메모리 '+(navigator.deviceMemory?navigator.deviceMemory+'GB':'알 수 없음')+' · 인터넷 '+(nc.effectiveType||'알 수 없음')+(nc.downlink?' '+nc.downlink+'Mbps':'')}
+function diagShow(){var L=DG.slice(-60).reverse();
+ var h='<b style="font-size:20px">📋 재생 끊김 기록 (최근 60개)</b><div style="max-height:60vh;overflow:auto;margin:10px 0;font-size:16px;line-height:1.55">'+(L.length?L.map(function(x){var d=new Date(x.w);return '<div style="border-bottom:1px solid #2a3560;padding:4px 0"><b style="white-space:nowrap">'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)+'</b> '+esc(x.x)+' <small style="color:#C9D2EA">'+esc(x.n||'')+'</small></div>'}).join(''):'아직 기록이 없어요.')+'</div><button onclick="closeDlg()" style="min-height:54px;padding:0 24px;font-size:18px;font-weight:800;border-radius:14px;border:0;color:#fff;margin-right:8px;cursor:pointer;background:#22396F">닫기</button><button onclick="if(confirm(\'끊김 기록을 지울까요?\')){DG=[];lset(DGK,DG);closeDlg();render()}" style="min-height:54px;padding:0 24px;font-size:18px;font-weight:800;border-radius:14px;border:0;color:#fff;margin-right:8px;cursor:pointer;background:#7A2E2E">기록 지우기</button>';
+ $('dlgB').innerHTML=h;$('dlg').className='show'}
 function vSet(){setBar('⚙️ 설정',VER+' · '+UPD,[]);
  var conn=TOK?(SYNC==='auth'?'열쇠가 맞지 않아요. 조조에게 다시 연결을 부탁하세요.':'내 유튜브(구독·좋아요)와 연결됨. 찜·나중에·즐겨찾는 채널이 휴대폰 「유튜브 즐겨찾기」 앱과 같이 저장돼요.'):'아직 연결 전이에요. 조조에게 「요디아 TV 연결」이라고 말해 주세요.';
  var rows=[
@@ -365,11 +373,13 @@ function vSet(){setBar('⚙️ 설정',VER+' · '+UPD,[]);
   ['▶ 다음 영상 자동 재생','영상이 끝나면 목록의 다음 영상을 이어서 틀어요.','<button data-s="an" class="'+(pf('autoNext',true)?'on':'')+'">'+(pf('autoNext',true)?'켜짐':'꺼짐')+'</button>'],
   ['🔠 글씨 크게','글씨와 버튼을 조금 더 크게 보여요.','<button data-s="big" class="'+(pf('big',false)?'on':'')+'">'+(pf('big',false)?'켜짐':'꺼짐')+'</button>'],
   ['🔄 구독 새 영상 다시 모으기','지금 바로 모든 구독 채널을 다시 확인해요. 40초쯤 걸려요.','<button data-s="ff">다시 모으기</button>'],
+  ['📋 재생 끊김 기록',diagSum(),'<button data-s="dg">자세히</button>'],
   ['↻ 앱 새로 받기','앱이 새 판으로 바뀌었을 때 눌러 주세요. 찜·기록은 그대로예요.','<button data-s="rl">새로 받기</button>'],
   ['🗑 이 기기 임시 자료 지우기','찾기 결과 보관만 지워요. 찜·나중에·본 영상은 그대로예요.','<button data-s="cc" class="red">지우기</button>']];
  $('list').innerHTML='<div class="set">'+rows.map(function(r){return '<div class="it"><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div>'+r[2]+'</div>'}).join('')+'<div class="it"><div><b>ℹ️ 이 앱</b><small>요디아 TV '+VER+' · '+UPD+' 업데이트<br>내 구독 채널 '+(SUBS.list.length||'-')+'개 · 새 영상 '+(FEED.list||[]).length+'개 · 찜 '+items('czzim').length+'개 · 나중에 '+items('clater').length+'개</small></div></div></div>';
  [].forEach.call($('list').querySelectorAll('[data-s]'),function(b){b.onclick=function(){var k=b.getAttribute('data-s');
   if(k==='pull'){pull();toast('맞추는 중이에요')}
+  if(k==='dg'){diagShow()}
   if(k==='hs'){PF.hideShorts=!pf('hideShorts',true);savePF();render()}
   if(k==='an'){PF.autoNext=!pf('autoNext',true);savePF();render()}
   if(k==='big'){PF.big=!pf('big',false);savePF();applyFs();render()}
@@ -383,21 +393,38 @@ var YP=null,ytReady=false,PQ=[],PI=0,speedI=1,SPEEDS=[0.75,1,1.25,1.5],sleepM=0,
 window.onYouTubeIframeAPIReady=function(){ytReady=true};
 function play(list,i){PQ=list.slice();PI=i;$('pv').className='show';history.pushState({pv:1},'');loadCur();drawPv();reqWake()}
 function curV(){return PQ[PI]}
-function loadCur(){var v=curV();if(!v)return;$('pvTip').style.display='none';var h=hist(v.id);var st=(h&&h.pos>30&&(!v.sec||h.pos<v.sec-30))?h.pos:0;histPut(v,st);
+function loadCur(){var v=curV();if(!v)return;bufTry=0;errTry=0;bufAt=0;$('pvTip').style.display='none';var h=hist(v.id);var st=(h&&h.pos>30&&(!v.sec||h.pos<v.sec-30))?h.pos:0;histPut(v,st);
  if(!ytReady||!window.YT||!YT.Player){setTimeout(loadCur,500);return}
  if(!YP){YP=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v.id,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,fs:1,start:st,hl:'ko'},events:{onReady:function(e){volMax();e.target.setPlaybackRate(SPEEDS[speedI]);e.target.playVideo()},onStateChange:onSt,onError:onErr}})}
  else{YP.loadVideoById({videoId:v.id,startSeconds:st});setTimeout(function(){try{YP.setPlaybackRate(SPEEDS[speedI]);volMax()}catch(e){}},800)}
  clearTimeout(startT);startT=setTimeout(function(){try{if(YP.getPlayerState()!==1&&YP.getPlayerState()!==3){tip('▶ 화면 가운데를 한 번 눌러 주세요','',false)}}catch(e){}},9000);
  if(st)toast('▶ 이어서 볼게요',dur(st)+'부터',1800)}
 function volMax(){try{if(YP.isMuted())YP.unMute();if(YP.getVolume()<100)YP.setVolume(100)}catch(e){}}
-function onSt(e){if(e.data===1){$('pvTip').style.display='none';clearTimeout(startT);volMax()}
- if(e.data===0){var v=curV();if(v)histPut(v,0.0001);if(pf('autoNext',true)&&PI<PQ.length-1){PI++;loadCur();drawPv()}}}
-function onErr(e){var v=curV();tip('이 영상은 여기서 틀 수 없어요',v?'유튜브에서만 볼 수 있는 영상이에요':'',true)}
+// ---------- v003 재생 끊김 기록 · 자동 복구 ----------
+var DGK='ytv-diag',DG=lget(DGK,[]),bufAt=0,bufTry=0,errTry=0,wantPlay=false,hidAt=0;
+function dlog(k,x){try{var c=navigator.connection||{};DG.push({w:now(),k:k,x:x||'',n:navigator.onLine?((c.effectiveType||'')+(c.downlink?' '+c.downlink+'Mbps':'')):'인터넷 끊김'});if(DG.length>200)DG=DG.slice(-200);lset(DGK,DG)}catch(e){}}
+function onSt(e){var s=e.data;
+ if(s===1){$('pvTip').style.display='none';clearTimeout(startT);volMax();wantPlay=true;if(bufAt&&now()-bufAt>4000)dlog('buf',Math.round((now()-bufAt)/1000)+'초 멈췄다가 다시 나옴');bufAt=0}
+ if(s===3){if(!bufAt)bufAt=now()}else if(s!==1)bufAt=0;
+ if(s===2){if(document.visibilityState==='hidden'||now()-hidAt<2500)dlog('pause','화면이 꺼지거나 가려져서 멈춤');else{wantPlay=false;dlog('pause','멈춤')}}
+ if(s===0){wantPlay=false;var v=curV();if(v)histPut(v,0.0001);if(pf('autoNext',true)&&PI<PQ.length-1){PI++;loadCur();drawPv()}}}
+function onErr(e){var v=curV(),t=0;try{t=YP.getCurrentTime()||0}catch(x){}dlog('err','유튜브 오류 '+e.data+(t?' · '+Math.round(t)+'초 지점':''));
+ if(v&&e.data===5&&errTry<2){errTry++;dlog('fix','재생기 오류라 그 자리부터 다시 불러옴');try{YP.loadVideoById({videoId:v.id,startSeconds:Math.max(0,t-2)})}catch(x){}return}
+ tip('이 영상은 여기서 틀 수 없어요',v?'유튜브에서만 볼 수 있는 영상이에요':'',true)}
 function tip(a,b,yt){var v=curV();$('pvTip').innerHTML=esc(a)+(b?'<br><small style="font-size:17px;color:#C9D2EA">'+esc(b)+'</small>':'')+(yt&&v?'<br><button onclick="openYT()">유튜브에서 보기 ↗</button> <button onclick="nextV()" style="background:#22396F">다음 영상 ▶</button>':'');$('pvTip').style.display='block'}
 function openYT(){var v=curV();if(v)window.open('https://www.youtube.com/watch?v='+v.id,'_blank')}
 function nextV(){if(PI<PQ.length-1){PI++;loadCur();drawPv()}else toast('마지막 영상이에요')}
 function prevV(){if(PI>0){PI--;loadCur();drawPv()}else toast('처음 영상이에요')}
-setInterval(function(){if(!YP||$('pv').className!=='show')return;try{var v=curV(),t=YP.getCurrentTime();if(v&&t>5){var d=YP.getDuration();if(d&&!v.sec)v.sec=Math.round(d);histPut(v,t)}}catch(e){}},5000);
+setInterval(function(){if(!YP||$('pv').className!=='show')return;try{var v=curV(),t=YP.getCurrentTime();if(v&&t>5){var d=YP.getDuration();if(d&&!v.sec)v.sec=Math.round(d);histPut(v,t)}if(YP.getPlayerState()===1)localStorage.setItem('ytv-playing',String(now()))}catch(e){}},10000);
+setInterval(function(){if(!YP||$('pv').className!=='show')return;try{
+ if(YP.getPlayerState()===3&&bufAt&&now()-bufAt>15000&&navigator.onLine&&document.visibilityState==='visible'){var v=curV(),t=YP.getCurrentTime()||0;bufAt=0;
+  if(v&&bufTry<3){bufTry++;dlog('fix','15초 넘게 멈춰서 그 자리부터 다시 불러옴 ('+bufTry+'번째)');YP.loadVideoById({videoId:v.id,startSeconds:Math.max(0,t-2)})}else dlog('stuck','다시 불러와도 계속 멈춤')}
+}catch(e){}},3000);
+document.addEventListener('visibilitychange',function(){if($('pv').className!=='show')return;
+ if(document.visibilityState==='hidden'){hidAt=now();dlog('hide','화면이 꺼지거나 다른 화면이 앞으로 옴')}
+ else{dlog('show','화면이 다시 보임');reqWake();try{if(wantPlay&&YP&&YP.getPlayerState()===2){YP.playVideo();dlog('fix','이어서 다시 재생')}}catch(e){}}});
+window.addEventListener('offline',function(){if($('pv').className==='show')dlog('net','인터넷 끊김')});
+window.addEventListener('online',function(){if($('pv').className!=='show')return;dlog('net','인터넷 다시 연결');try{if(wantPlay&&YP&&YP.getPlayerState()!==1){YP.playVideo();dlog('fix','인터넷이 돌아와 다시 재생')}}catch(e){}});
 function drawPv(){var v=curV();if(!v)return;var z=isZ(v.id),l=isL(v.id),f=v.cid&&isF(v.cid);
  $('pvT').textContent=unesc(v.t);$('pvM').textContent=[unesc(v.ch||''),views(v.v),ago(v.at),(PI+1)+' / '+PQ.length].filter(Boolean).join(' · ');
  var B=[['back w','◀ 목록으로','closePlayer()'],['zz w'+(z?' on':''),z?'✔ 찜 했어요':'⭐ 찜하기','pvZ()'],['','◀ 이전','prevV()'],['','다음 ▶','nextV()'],[l?'on':'','⏰ 나중에','pvL()'],[f?'on':'',f?'★ 채널':'☆ 채널','pvF()'],['','⏩ '+SPEEDS[speedI]+'배','pvSp()'],[sleepM?'on':'','🌙 '+(sleepM?sleepM+'분':'잠자기'),'pvSl()'],[pf('autoNext',true)?'on':'','🔁 자동 다음','pvAn()'],['','📺 이 채널','pvCh()'],['w','유튜브 앱에서 열기 ↗','openYT()']];
@@ -412,12 +439,13 @@ function pvSp(){speedI=(speedI+1)%SPEEDS.length;try{YP.setPlaybackRate(SPEEDS[sp
 function pvSl(){var o=[0,30,60,90];sleepM=o[(o.indexOf(sleepM)+1)%o.length];clearTimeout(sleepT);if(sleepM){sleepT=setTimeout(function(){try{YP.pauseVideo()}catch(e){}sleepM=0;drawPv();toast('🌙 잠자기 시간이 되어 멈췄어요','',4000)},sleepM*60e3);toast('🌙 '+sleepM+'분 뒤에 멈춰요')}else toast('잠자기 끔');drawPv()}
 function pvAn(){PF.autoNext=!pf('autoNext',true);savePF();drawPv();toast(pf('autoNext',true)?'🔁 다음 영상 자동 재생':'자동 재생 끔')}
 function pvCh(){var v=curV();if(v&&v.cid)openCh(v.cid,v.ch)}
-function closePlayer(noBack){if($('pv').className!=='show')return;try{var v=curV();if(v&&YP)histPut(v,YP.getCurrentTime())}catch(e){}try{YP.pauseVideo()}catch(e){}$('pv').className='';relWake();if(!noBack&&history.state&&history.state.pv)history.back();if(VIEW!=='chv')render()}
+function closePlayer(noBack){if($('pv').className!=='show')return;wantPlay=false;localStorage.removeItem('ytv-playing');try{var v=curV();if(v&&YP)histPut(v,YP.getCurrentTime())}catch(e){}try{YP.pauseVideo()}catch(e){}$('pv').className='';relWake();if(!noBack&&history.state&&history.state.pv)history.back();if(VIEW!=='chv')render()}
 window.addEventListener('popstate',function(){if($('pv').className==='show'){try{var v=curV();if(v&&YP)histPut(v,YP.getCurrentTime());YP.pauseVideo()}catch(e){}$('pv').className='';relWake();render()}});
-function reqWake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}catch(e){}}
+function reqWake(){try{if(!navigator.wakeLock){dlog('wake','이 기기 크롬은 화면 켜짐 유지 기능이 없음');return}if(wake)return;navigator.wakeLock.request('screen').then(function(w){wake=w;w.addEventListener('release',function(){wake=null;if($('pv').className==='show')dlog('wake','화면 켜짐 유지가 풀림')})}).catch(function(){dlog('wake','화면 켜짐 유지 요청 거절됨')})}catch(e){}}
 function relWake(){try{if(wake)wake.release();wake=null}catch(e){}}
 
 // ---------- 시작 ----------
+(function(){var p=+localStorage.getItem('ytv-playing')||0;if(p&&now()-p<30000)dlog('reload','영상 재생 중에 앱이 닫혔다가 다시 열림 (기기 메모리 부족 가능)');localStorage.removeItem('ytv-playing')})();
 drawSync();drawNav();render();
 if(TOK){pull();if(now()-(FEED.at||0)>20*60e3)loadFeed(false);if(now()-SUBS.at>6*3600e3)loadSubs()}
 setInterval(function(){if(TOK&&VIEW==='home'&&$('pv').className!=='show'&&now()-(FEED.at||0)>60*60e3)loadFeed(false)},10*60e3);
