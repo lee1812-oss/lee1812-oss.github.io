@@ -114,6 +114,8 @@ tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
  .k2{grid-template-columns:1fr 1fr}
  .k5{grid-template-columns:repeat(5,1fr)}
 }
+.yt{font-size:15.5px}.yt th,.yt td{padding:8px 7px}.yt td:first-child,.yt th:first-child{position:sticky;left:0;background:#fff;z-index:1;box-shadow:2px 0 0 #E3E7EE}.yt th:first-child{background:var(--soft);z-index:2}
+@media print{.yt{font-size:10px}.yt th,.yt td{padding:4px 5px}}
 .printhead{display:none;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:10px}
 .printhead b{font-size:20px;color:var(--navy)}
 </style>
@@ -147,7 +149,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v001', APP_BUILT='2026.12.22 03:41', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v002', APP_BUILT='2026.12.22 05:50', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -220,12 +222,12 @@ function lineChart(pts,opt){opt=opt||{};var w=760,h=opt.h||260,pl=64,pr=16,pt=14
  return s+'</svg><div class="legend">'+(opt.keys||[]).map(function(k){return '<span><i style="background:'+k.c+'"></i>'+esc(k.n)+'</span>'}).join('')+(isNum(opt.ref)?'<span><i style="background:#A87A2A"></i>'+esc(opt.refLb)+'</span>':'')+'</div>'}
 
 /* ---------- 화면 틀 ---------- */
-var TABS=[['home','경영 요약'],['month','월 집계표'],['est','일별 예상급여'],['pay','인건비 상세'],['ecount','이카운트·월마감'],['issue','이슈·결정'],['src','자료 출처'],['set','설정']];
+var TABS=[['home','경영 요약'],['year','월별 집계'],['month','월 집계표'],['est','일별 예상급여'],['pay','인건비 상세'],['ecount','이카운트·월마감'],['issue','이슈·결정'],['src','자료 출처'],['set','설정']];
 function buildNav(){$('nav').innerHTML=TABS.filter(function(t){return t[0]!=='set'||S.me.role==='admin'||true}).map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
 $('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;buildNav();render();window.scrollTo(0,0);history.replaceState(null,'','#'+S.tab)};
 function monthSel(){return '<select id="ymSel" aria-label="달 고르기">'+allMonths().slice().reverse().map(function(m){return '<option value="'+m+'"'+(m===S.ym?' selected':'')+'>'+ymLabel(m)+'</option>'}).join('')+'</select>'}
 function bindMonth(){var e=$('ymSel');if(e)e.onchange=function(){S.ym=e.value;render()}}
-function render(){var f={home:vHome,month:vMonth,est:vEst,pay:vPay,ecount:vEcount,issue:vIssue,src:vSrc,set:vSet}[S.tab]||vHome;$('main').innerHTML=f();bindMonth();var h=$('main').querySelectorAll('[data-go]');h.forEach(function(x){x.onclick=function(){S.tab=x.dataset.go;buildNav();render();window.scrollTo(0,0)}});if(S.tab==='set')bindSet();if(S.tab==='est')bindEst()}
+function render(){var f={home:vHome,year:vYear,month:vMonth,est:vEst,pay:vPay,ecount:vEcount,issue:vIssue,src:vSrc,set:vSet}[S.tab]||vHome;$('main').innerHTML=f();bindMonth();var h=$('main').querySelectorAll('[data-go]');h.forEach(function(x){x.onclick=function(){S.tab=x.dataset.go;buildNav();render();window.scrollTo(0,0)}});if(S.tab==='set')bindSet();if(S.tab==='est')bindEst();var ys=$('yrSel');if(ys)ys.onchange=function(){S.yr=ys.value;render()};$('main').querySelectorAll('[data-ym]').forEach(function(a){a.onclick=function(e){e.preventDefault();S.ym=a.dataset.ym;S.tab='month';buildNav();render();window.scrollTo(0,0)}})}
 
 /* ---------- 1. 경영 요약 ---------- */
 function kpis(ym){var pay=payM(ym)||{},rev=revM(ym),pu=plM(ym,'UTCA'),pg=plM(ym,'GTC'),cash=cashM(ym),ex=expM(ym);
@@ -259,6 +261,28 @@ function sumLines(ym){var k=kpis(ym),kp=kpis(prevYm(ym)),L=[];var ch=function(a,
  var e=curEst();if(e&&e.days&&e.days.length){var l=e.days[e.days.length-1];L.push(['예상급여',ymLabel(e.ym)+' 급여는 출력일보 기준 월말 '+big(l.projMonthEndKRW)+'로 예상됩니다('+esc(e.asOf||'')+' 기준, 특별추가·개인경비 제외).'])}
  return L}
 function sumBox(ym){var L=sumLines(ym);if(!L.length)return '';return '<div class="card sec sumbox"><h3>이달 핵심 <small>자료에서 자동으로 정리한 문장입니다</small></h3><ol class="lst">'+L.map(function(x){return '<li><span class="badge b-ref">'+x[0]+'</span> '+x[1]+'</li>'}).join('')+'</ol></div>'}
+/* ---------- 월별 집계 (달마다 한 열) ---------- */
+function vYear(){var all=allMonths();var yrs={};all.forEach(function(m){yrs[m.slice(0,4)]=1});var Y=S.yr||Object.keys(yrs).sort().pop();var ms=all.filter(function(m){return m.slice(0,4)===Y});
+ var h='<div class="bar"><h2>월별 집계</h2><select id="yrSel">'+Object.keys(yrs).sort().reverse().map(function(y){return '<option'+(y===Y?' selected':'')+'>'+y+'</option>'}).join('')+'</select><div class="sp"></div><span class="note">달 이름을 누르면 그 달 집계표로 갑니다.</span><button class="btn pri" onclick="window.print()">A4 가로 인쇄·PDF</button></div>';
+ h+='<div class="printhead"><div><b>UTCA·GTC '+Y+'년 월별 경영 집계</b></div><div style="text-align:right;font-size:12px">'+APP_VER+' · 자료 기준 '+esc((S.P.meta||{}).dataAt||'')+'<br>작성: 이혜영 부장</div></div>';
+ var rows=[
+  ['매출 (발행, 공급가)',function(m){return revM(m).supply},'won'],
+  ['  발행 확인 필요',function(m){return revM(m).pending},'won'],
+  ['인건비 합계 (한성 기준)',function(m){return (payM(m)||{}).gross},'won',function(m){var p=payM(m);return p&&/일부|명분만|이사님 (종합|자료)|세전만/.test(p.note||'')}],
+  ['  UTCA',function(m){var p=payM(m);return p&&p.UTCA.gross},'won'],
+  ['  GTC',function(m){var p=payM(m);return p&&p.GTC.gross},'won'],
+  ['  지급 인원',function(m){return (payM(m)||{}).n},'n'],
+  ['공수표 급여합계 (이사님)',function(m){return kpis(m).gsTot},'won'],
+  ['  OT 시간',function(m){var g=gsM(m);return g&&sum(g.people,function(x){return x.otH})},'n'],
+  ['매출 대비 인건비',function(m){return kpis(m).ratio},'pct'],
+  ['개인경비·법인카드',function(m){return expM(m).total},'won'],
+  ['영업손익 (이카운트)',function(m){return kpis(m).op},'won'],
+  ['월말 법인통장 잔액',function(m){return cashM(m).total},'won'],
+  ['주요 이슈 / 결정 필요',function(m){var a=issM(m);return a.length?a.length+' / '+a.filter(function(x){return x.status==='결정 필요'}).length:null},'txt']];
+ var fmt=function(v,t){if(v==null||v==='')return '<span style="color:#9AA3B5">-</span>';if(t==='won')return big(v).replace('원','');if(t==='pct')return P1(v);if(t==='n')return Wn(v);return esc(v)};
+ h+='<div class="card"><h3>'+Y+'년 달마다 한 열 <small>단위: 원(억·만) · 빈칸 = 자료 없음</small></h3><div class="tw"><table class="yt"><thead><tr><th>항목</th>'+ms.map(function(m){return '<th class="n"><a href="#" data-ym="'+m+'" style="color:inherit">'+(+m.slice(5))+'월</a></th>'}).join('')+'<th class="n">합계</th></tr></thead><tbody>'+rows.map(function(r){var vs=ms.map(function(m){return r[1](m)});var fl=ms.map(function(m){return r[3]?r[3](m):false});var tot=(r[2]==='won'&&!/잔액/.test(r[0]))||(r[2]==='n'&&/OT/.test(r[0]))?sum(vs):null;var sub=/^  /.test(r[0]);return '<tr'+(sub?'':' style="font-weight:700"')+'><td style="white-space:nowrap'+(sub?';padding-left:22px;font-weight:500;color:var(--ink2)':'')+'">'+esc(r[0].trim())+'</td>'+vs.map(function(v,i){return '<td class="n">'+fmt(v,r[2])+(fl[i]&&v!=null?'<sup style="color:var(--orange)">※</sup>':'')+'</td>'}).join('')+'<td class="n">'+(tot==null?'':fmt(tot,r[2]))+'</td></tr>'}).join('')+'</tbody></table></div><div class="note"><b style="color:var(--orange)">※</b> 한성 자료가 일부만 있거나 이사님 자료로 대신한 달입니다(자세한 내용은 그 달 집계표). 인건비는 한성회계법인 신고 총지급(세전), 공수표 급여합계는 이사님 공수현황표 기준이라 미국 지급분 등으로 차이가 납니다. 이카운트 손익은 급여를 지급일 기준으로 잡습니다.</div></div>';
+ var src=(S.P.meta||{}).monthly||{};h+='<div class="card sec"><h3>달마다 자료가 들어오는 순서 <small>매달 자동으로 모읍니다</small></h3><ol class="lst"><li><b>매일 밤</b>: 출력일보 → 이번 달 예상급여 갱신</li><li><b>매달 3일</b>: 지난달 매출·세금계산서, 이카운트 손익·통장, 지출결의서, 메일·카톡 이슈를 모아 지난달 열을 채움(1차)</li><li><b>매달 12일</b>: 한성회계법인 원천신고와 이사님 공수현황표가 오면 인건비를 넣어 지난달을 확정(2차)</li><li>빠진 자료는 「자료 출처」와 미결에 올리고, 들어오면 다음 실행에서 채웁니다.</li></ol>'+(src.last?'<div class="note">마지막 자동 집계: '+esc(src.last)+'</div>':'')+'</div>';
+ return h}
 /* ---------- 2. 월 집계표 (대표님 보고용, 인쇄 A4) ---------- */
 function vMonth(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym)),pay=payM(ym),rev=revM(ym),ex=expM(ym),gs=gsM(ym),iss=issM(ym);
  var h='<div class="bar"><h2>월 집계표</h2>'+monthSel()+'<div class="sp"></div><button class="btn pri" onclick="window.print()">A4로 인쇄·PDF 저장</button></div>';
