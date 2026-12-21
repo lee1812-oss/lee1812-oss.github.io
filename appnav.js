@@ -1,4 +1,4 @@
-/* 앱 공통 길잡이 appnav v002 (2026-12-22, v002 제목 카드형 효과)
+/* 앱 공통 길잡이 appnav v003 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원)
    1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
    2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
    끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   if (window.__appnavLoaded) return; window.__appnavLoaded = 1;
-  try { if (window.top !== window.self) return; } catch (e) { return; }
+  /* 구글 앱스 스크립트 화면(조조 상황실 등)은 window.APPNAV = {gas:1, home:'…/exec'} 를 넣으면 google.script.history로 동작 */
+  var GAS = !!(window.APPNAV && window.APPNAV.gas && window.google && google.script && google.script.history);
+  try { if (window.top !== window.self && !GAS) return; } catch (e) { if (!GAS) return; }
   var H = location.host, P = location.pathname;
   if (/(^|\/)(test|privacy|404)(\.html|\/|$)/i.test(P)) return;
 
@@ -27,6 +29,9 @@
   var KEY = Math.random().toString(36).slice(2, 9);
   var pending = 0, cur = 0, stack = [], busy = false, appHist = false, lastNative = 0, goingHome = false, dirty = false;
   var _push = history.pushState, _replace = history.replaceState;
+  function hPush(st) { if (GAS) { try { google.script.history.push(st); } catch (e) {} } else _push.call(history, st, ''); }
+  function hReplace(st) { if (GAS) { try { google.script.history.replace(st); } catch (e) {} } else _replace.call(history, st, ''); }
+  function goTo(u) { if (GAS) { try { window.top.location.href = u; } catch (e) { window.open(u, '_top'); } } else location.replace(u); }
 
   function tagState(s, n) {
     if (s === null || s === undefined) s = {};
@@ -166,6 +171,7 @@
     try { (C.clear || []).forEach(function (x) { try { localStorage.removeItem(x); sessionStorage.removeItem(x); } catch (e) {} }); } catch (e) {}
     var u = homeUrl();
     try { sessionStorage.setItem('appnav_home', String(Date.now())); } catch (e) {}
+    if (GAS) { goTo(u); return; }
     if (cur > 0 && !appHist) {
       goingHome = true;
       history.go(-cur);
@@ -291,13 +297,13 @@
       /* 라) 첫 화면이면 새로 불러온다 */
       if (t === 0) {
         if (dirtyNow() && !window.confirm('입력 중인 내용이 지워질 수 있습니다.\n처음 화면으로 갈까요?')) { cur = t; push(sig(), null); return; }
-        location.replace(homeUrl());
+        goTo(homeUrl());
       }
     } finally { cur = Math.min(t, stack.length - 1); busy = false; }
   }
   function push(s, trig) {
     cur++; stack.length = cur; stack[cur] = { sig: s, trig: trig };
-    _push.call(history, tagState(null, cur), '');
+    hPush(tagState(null, cur));
   }
   function afterAct(trig) {
     if (noBack || busy || appHist) return;
@@ -329,15 +335,16 @@
   document.addEventListener('click', onAct, true);
   document.addEventListener('keydown', onAct, true);
   document.addEventListener('change', onAct, true);
-  window.addEventListener('popstate', function (ev) {
-    var s = ev.state;
-    if (goingHome) { if (!s || !s.__an) { goingHome = false; location.replace(homeUrl()); } return; }
+  function onPop(s) {
+    if (goingHome) { if (!s || !s.__an) { goingHome = false; goTo(homeUrl()); } return; }
     if (noBack || appHist) return;
     if (!s || s.__ak !== KEY) return;
     var t = s.__an | 0;
     if (t === cur) return;
     restoreTo(t);
-  });
+  }
+  if (GAS) { try { google.script.history.setChangeHandler(function (e) { onPop(e && e.state); }); } catch (e) {} }
+  else window.addEventListener('popstate', function (ev) { onPop(ev.state); });
 
   /* 첫 화면으로 새로고침했는데 앱이 마지막 탭을 기억해 다른 탭이 열렸으면, 처음 HTML에 켜져 있던 탭을 눌러 준다 */
   function navText(e) { return (e.textContent || '').replace(/\s+/g, '').slice(0, 14); }
@@ -376,7 +383,8 @@
       appHist = detectAppHist();
       var hs = history.state;
       if (hs && hs.__ak && hs.__ak !== KEY && hs.__an > 0) hs = null; /* 예전 화면에서 남은 기록 */
-      if (!appHist) { var ts = tagState(hs && hs.__ak ? null : hs, 0); if (ts) _replace.call(history, ts, ''); }
+      if (GAS) hs = null;
+      if (!appHist) { var ts = tagState(hs && hs.__ak ? null : hs, 0); if (ts) hReplace(ts); }
       stack = [{ sig: sig(), nav: desc(activeNav()) }];
       setTimeout(function () { if (cur === 0 && !busy) { stack[0].sig = sig(); stack[0].nav = desc(activeNav()) || stack[0].nav; } }, 1500);
     }
@@ -385,7 +393,7 @@
     setTimeout(markTitle, 3500);
     document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
   }
-  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v002' };
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v003' };
   if (document.readyState === 'complete') setTimeout(boot, 300);
   else window.addEventListener('load', function () { setTimeout(boot, 300); });
 })();
