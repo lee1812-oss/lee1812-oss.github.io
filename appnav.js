@@ -1,4 +1,4 @@
-/* 앱 공통 길잡이 appnav v004 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원, v004 homeClick 숨은 단추도 누름, v005 육안검사일지 제목 지정)
+/* 앱 공통 길잡이 appnav v004 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원, v004 homeClick 숨은 단추도 누름, v005 육안검사일지 제목 지정, v006 로고도 누르면 첫 화면·휴대폰 눌림 표시)
    1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
    2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
    끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
@@ -8,14 +8,27 @@
   if (window.__appnavLoaded) return; window.__appnavLoaded = 1;
   /* 구글 앱스 스크립트 화면(조조 상황실 등)은 window.APPNAV = {gas:1, home:'…/exec'} 를 넣으면 google.script.history로 동작 */
   var GAS = !!(window.APPNAV && window.APPNAV.gas && window.google && google.script && google.script.history);
-  try { if (window.top !== window.self && !GAS) return; } catch (e) { if (!GAS) return; }
+  /* 화면 전체를 감싼 틀(건강일지 health/ 처럼 같은 주소의 iframe#fr 하나로 앱을 띄우는 곳) 안에서는 동작, 다른 틀 안(본부 등)에서는 꺼짐 */
+  var WRAP = null;
+  try {
+    if (window.top !== window.self && !GAS) {
+      var fe = window.frameElement, tw = window.top;
+      if (!fe || tw.location.host !== location.host) return;
+      var fr = fe.getBoundingClientRect();
+      if (!(fe.id === 'fr' || (tw.APPNAV && tw.APPNAV.wrap)) || fr.width < tw.innerWidth * 0.9 || fr.height < tw.innerHeight * 0.75) return;
+      if (tw.__appnavLoaded && tw.__appnav && tw.__appnav.title && tw.__appnav.title()) return;
+      WRAP = tw;
+    }
+  } catch (e) { if (!GAS) return; }
   var H = location.host, P = location.pathname;
   if (/(^|\/)(test|privacy|404)(\.html|\/|$)/i.test(P)) return;
 
   /* 앱별 설정 (주소 → 설정). title: 제목 선택자, home: 첫 화면 주소, back:false 뒤로 기능 끔, clear: 첫 화면으로 갈 때 지울 기억 이름 */
   var CFG = {
     'lee1812-oss.github.io/drawbread/dash.html': { title: '.tt' },
-    'lee1812-oss.github.io/wonryo/inspect.html': { title: '.sb-brand-name' }
+    'lee1812-oss.github.io/wonryo/inspect.html': { title: '.sb-brand-name' },
+    'lee1812-oss.github.io/wonryo/index.html': { title: '#brandHome', logo: false },
+    'lee1812-oss.github.io/wonryo/': { title: '#brandHome', logo: false }
   };
   var C = {}, k;
   var key = H + P, key2 = H + P.replace(/index\.html$/, '');
@@ -32,7 +45,7 @@
   var _push = history.pushState, _replace = history.replaceState;
   function hPush(st) { if (GAS) { try { google.script.history.push(st); } catch (e) {} } else _push.call(history, st, ''); }
   function hReplace(st) { if (GAS) { try { google.script.history.replace(st); } catch (e) {} } else _replace.call(history, st, ''); }
-  function goTo(u) { if (GAS) { try { window.top.location.href = u; } catch (e) { window.open(u, '_top'); } } else location.replace(u); }
+  function goTo(u) { if (WRAP) { try { WRAP.location.replace(u); } catch (e) { location.replace(u); } return; } if (GAS) { try { window.top.location.href = u; } catch (e) { window.open(u, '_top'); } } else location.replace(u); }
 
   function tagState(s, n) {
     if (s === null || s === undefined) s = {};
@@ -72,6 +85,7 @@
     var t = ''; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
     return t.replace(/\s+/g, ' ').trim();
   }
+  function navLike(p) { return (clsOf(p) + ' ' + (p.id || '')).split(/\s+/).some(function (k) { return k && /nav|menu|gnb|lnb|bnb|dock|sidebar|^side|^tabs?$|tabbar|tab-bar|tablist|^tab-|-tabs?$/i.test(k); }); }
   function clsOf(el) { var c = el.className; return typeof c === 'string' ? c : (c && c.baseVal) || ''; }
   function isCtl(el) {
     for (var i = 0, e = el; e && e !== document.body && i < 5; i++, e = e.parentElement) {
@@ -83,10 +97,11 @@
   }
   function homeUrl() {
     if (C.home) return C.home;
-    var sp; try { sp = new URLSearchParams(location.search); } catch (e) { return location.origin + P + location.search; }
+    var LC = WRAP ? WRAP.location : location;
+    var sp; try { sp = new URLSearchParams(LC.search); } catch (e) { return LC.origin + LC.pathname + LC.search; }
     ['tab', 'view', 'page', 'screen', 'scr', 'step', 'menu', 'sec', 'section', 'q'].forEach(function (x) { sp['delete'](x); });
     var s = sp.toString();
-    return location.origin + P + (s ? '?' + s : '');
+    return LC.origin + LC.pathname + (s ? '?' + s : '');
   }
   function dirtyNow() {
     if (!dirty) return false;
@@ -121,7 +136,7 @@
       var a = el.closest('a[href]');
       if (a) { var hr = a.getAttribute('href') || ''; if (/^(https?:)?\/\//.test(hr) && a.host !== H) continue; }
       var inNav = false;
-      for (var pp = el.parentElement, dd = 0; pp && pp !== document.body && dd < 4; pp = pp.parentElement, dd++) if (pp.tagName === 'NAV' || pp.getAttribute('role') === 'tablist' || /tab|nav|menu|side|gnb|lnb|bnb|dock/i.test(clsOf(pp) + ' ' + pp.id)) { inNav = true; break; }
+      for (var pp = el.parentElement, dd = 0; pp && pp !== document.body && dd < 4; pp = pp.parentElement, dd++) if (pp.tagName === 'NAV' || pp.getAttribute('role') === 'tablist' || navLike(pp)) { inNav = true; break; }
       if (inNav) continue;
       var cn = (clsOf(el) + ' ' + el.id + ' ' + clsOf(el.parentElement || el)).toLowerCase();
       var tt = txt.replace(/[^\w가-힣]/g, ''), dtt = dt.replace(/[^\w가-힣]/g, '');
@@ -132,18 +147,60 @@
     }
     return bs >= 24 ? best : null;
   }
+  /* v006 로고: 제목 옆(같은 묶음 안) 그림, 또는 제목이 없을 때 왼쪽 위 로고 그림 */
+  var logoEl = null;
+  function logoOk(e, vw) {
+    var r = rectOf(e); if (!r) return false;
+    if (r.top + (window.scrollY || 0) > 160 || r.left > vw * 0.62) return false;
+    if (r.width < 14 || r.height < 14 || r.width > 170 || r.height > 170) return false;
+    if (e.closest('[data-appnav-title]') && e.closest('[data-appnav-title]') !== e) return false;
+    var a = e.closest('a[href]'); if (a) { var hr = a.getAttribute('href') || ''; if (/^(https?:)?\/\//.test(hr) && a.host !== H) return false; }
+    for (var p = e.parentElement, d = 0; p && p !== document.body && d < 4; p = p.parentElement, d++) if (p.tagName === 'NAV' || navLike(p)) return false;
+    return true;
+  }
+  function findLogo(t) {
+    if (C.logo) return document.querySelector(C.logo);
+    var vw = window.innerWidth, SEL = 'img,svg,picture,[class*="logo"],[class*="Logo"],[id*="logo"],[id*="Logo"],[class*="brand-ic"],[class*="app-ic"]';
+    if (t) {
+      var tr = t.getBoundingClientRect(), best = null, bd = 1e9;
+      for (var p = t.parentElement, d = 0; p && p !== document.body && d < 3; p = p.parentElement, d++) {
+        var cs = p.querySelectorAll(SEL);
+        for (var i = 0; i < cs.length && i < 40; i++) {
+          var e = cs[i]; if (e === t || t.contains(e) || e.contains(t)) continue;
+          if (e.tagName !== 'IMG' && e.tagName !== 'SVG' && e.tagName !== 'svg' && e.tagName !== 'PICTURE' && !e.querySelector('img,svg') && !/logo/i.test(clsOf(e) + e.id)) continue;
+          if (!logoOk(e, vw)) continue;
+          var r = e.getBoundingClientRect(), dist = Math.abs(r.top + r.height / 2 - (tr.top + tr.height / 2)) + Math.max(0, tr.left - r.right, r.left - tr.right);
+          if (dist < 220 && dist < bd) { bd = dist; best = e; }
+        }
+        if (best) break;
+      }
+      return best;
+    }
+    var all = document.querySelectorAll('header img,header svg,[class*="logo"],[id*="logo"],[class*="brand"] img');
+    for (var j = 0; j < all.length && j < 30; j++) if (logoOk(all[j], vw)) return all[j];
+    return null;
+  }
+  function markEl(el) {
+    el.setAttribute('data-appnav-title', '1');
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', ((el.textContent || el.getAttribute('alt') || '').trim().slice(0, 40) || '로고') + ' · 누르면 처음 화면');
+    if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName)) el.setAttribute('tabindex', '0');
+  }
+  function markLogo() {
+    if (noTitle || C.logo === false) return;
+    if (logoEl && logoEl.isConnected && rectOf(logoEl)) return;
+    if (logoEl) logoEl.removeAttribute('data-appnav-title');
+    logoEl = findLogo(titleEl);
+    if (logoEl) { markEl(logoEl); addStyle(); }
+  }
   function markTitle() {
     if (noTitle) return;
-    if (titleEl && titleEl.isConnected && rectOf(titleEl)) return;
+    if (titleEl && titleEl.isConnected && rectOf(titleEl)) { markLogo(); return; }
     var el = findTitle();
     if (titleEl && titleEl !== el) titleEl.removeAttribute('data-appnav-title');
     if (tip) tip.className = '';
     titleEl = el;
-    if (!el) return;
-    el.setAttribute('data-appnav-title', '1');
-    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', (el.textContent || '').trim().slice(0, 40) + ' · 누르면 처음 화면');
-    if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName)) el.setAttribute('tabindex', '0');
-    addStyle();
+    if (el) { markEl(el); addStyle(); }
+    markLogo();
   }
   /* 제목 카드형 효과 (밑줄 없이: 마우스를 올리면 옅은 카드 배경·테두리·그림자 + 금색 「↻ 처음 화면」) */
   var styled = false, tip = null;
@@ -153,6 +210,9 @@
     st.textContent = '[data-appnav-title]{cursor:pointer;border-radius:10px;text-decoration:none!important;transition:background-color .18s,box-shadow .18s,transform .18s}' +
       '@media(hover:hover){[data-appnav-title]:hover{background-color:color-mix(in srgb,currentColor 9%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,currentColor 9%,transparent),0 0 0 7px color-mix(in srgb,currentColor 24%,transparent),0 8px 18px rgba(0,0,0,.18);transform:translateY(-1px)}}' +
       '[data-appnav-title]:focus-visible{outline:3px solid #BF913C;outline-offset:4px}[data-appnav-title]:active{transform:none}' +
+      '[data-appnav-title]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
+      '@media(hover:none){[data-appnav-title]:active{background-color:color-mix(in srgb,currentColor 14%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,currentColor 14%,transparent);transform:scale(.97)}}' +
+      '#appnav-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483647;font:800 16px/1 Pretendard,"Malgun Gothic",sans-serif;color:#FCF1D0;background:rgba(13,28,66,.94);border:1px solid rgba(191,145,60,.8);border-radius:99px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none}' +
       '#appnav-tip{position:fixed;z-index:2147483646;font:700 13px/1 Pretendard,"Malgun Gothic",sans-serif;color:#FCF1D0;background:rgba(191,145,60,.95);border-radius:99px;padding:6px 10px;pointer-events:none;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}' +
       '#appnav-tip.on{opacity:1;transform:none}@media(hover:none){#appnav-tip{display:none}}';
     (document.head || document.documentElement).appendChild(st);
@@ -169,15 +229,16 @@
   }
   function goHome() {
     if (dirtyNow() && !window.confirm('입력 중인 내용이 지워질 수 있습니다.\n처음 화면으로 갈까요?')) return;
+    try { var to = document.createElement('div'); to.id = 'appnav-toast'; to.textContent = '↻ 처음 화면으로'; document.body.appendChild(to); } catch (e) {}
     try { (C.clear || []).forEach(function (x) { try { localStorage.removeItem(x); sessionStorage.removeItem(x); } catch (e) {} }); } catch (e) {}
     var u = homeUrl();
     try { sessionStorage.setItem('appnav_home', String(Date.now())); } catch (e) {}
-    if (GAS) { goTo(u); return; }
+    if (GAS || WRAP) { goTo(u); return; }
     if (cur > 0 && !appHist) {
       goingHome = true;
       history.go(-cur);
-      setTimeout(function () { location.replace(u); }, 900);
-    } else location.replace(u);
+      setTimeout(function () { goTo(u); }, 900);
+    } else goTo(u);
   }
   document.addEventListener('click', function (e) {
     if (noTitle) return;
@@ -395,9 +456,10 @@
     markTitle();
     setTimeout(markTitle, 1200);
     setTimeout(markTitle, 3500);
+    setTimeout(markTitle, 7000);
     document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
   }
-  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v005' };
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v006' };
   if (document.readyState === 'complete') setTimeout(boot, 300);
   else window.addEventListener('load', function () { setTimeout(boot, 300); });
 })();
