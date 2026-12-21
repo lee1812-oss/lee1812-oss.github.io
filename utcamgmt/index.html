@@ -156,7 +156,12 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}.sft{font-
 #bot{position:fixed;right:18px;bottom:18px;z-index:56;width:min(440px,calc(100vw - 24px));height:min(640px,calc(100vh - 100px));background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}
 #bot .bhd{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--navy);color:#fff;flex-wrap:wrap}#bot .bhd b{font-size:17px}#bot .bhd button{background:transparent;border:0;color:#fff;font-size:20px;min-height:40px;min-width:40px}
 .bmsgs{flex:1;overflow:auto;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
-.bm{max-width:92%;padding:10px 13px;border-radius:12px;font-size:16px;line-height:1.55}.bm.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:3px}.bm.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
+.bm{max-width:92%;padding:10px 13px;border-radius:12px;font-size:16px;line-height:1.55}.kbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.kbar input{flex:1;min-width:220px;height:54px;font-size:17px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px}.kbar select{height:54px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;max-width:340px;background:#fff}
+.kday{font-weight:800;color:var(--navy);margin:16px 0 2px;font-size:16px;border-bottom:2px solid var(--soft);padding-bottom:4px}
+.km{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;padding:9px 6px;border-bottom:1px solid var(--soft)}.km .tm{color:#444;font-size:14.5px;font-variant-numeric:tabular-nums;padding-top:2px}.km .who{font-weight:800;font-size:15.5px;color:var(--ink)}.km .rm{font-size:13.5px;color:var(--blue);margin-left:8px;cursor:pointer;text-decoration:underline;background:none;border:0;padding:0}.km .tx{grid-column:2;font-size:16.5px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;color:var(--ink)}.km.me .who{color:var(--navy)}.km.ask{background:#FFF8EC}.km.focus{outline:3px solid var(--orange);outline-offset:-3px}
+.ktag{display:inline-block;font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:1px}.ktag.ok{background:#E6F4EA;color:#1E7B34}.ktag.no{background:#FDECEA;color:#B3261E}.ktag.q{background:#FFF0D6;color:#8A5300}
+.kmore{display:block;margin:12px auto}
+.bm.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:3px}.bm.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
 .bm .lst{padding-left:20px;margin:4px 0}.bsrc{font-size:13.5px;color:var(--blue);margin-top:4px}.bcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#FBFCFE}
 .bt{width:100%;font-size:14.5px;margin:6px 0;border-collapse:collapse}.bt th,.bt td{padding:5px 6px;border-bottom:1px solid var(--line)}.bt th{background:var(--soft);font-size:13.5px}
 .bgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bgo button{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14.5px;font-weight:700;color:var(--navy);min-height:40px}
@@ -213,7 +218,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v005', APP_BUILT='2026.12.22 06:53', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v006', APP_BUILT='2026.12.22 07:07', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -291,7 +296,7 @@ var GROUPS=[['g_home','요약',[['home','경영 요약']]],
  ['g_hr','인사·급여',[['staff','인원 현황'],['app_hr','인사기록카드'],['pay','인건비 상세']]],
  ['g_pl','손익·마감',[['year','월별 집계'],['ecount','이카운트·월마감']]],
  ['g_rep','보고·근거',[['month','월 집계표'],['evid','핵심 기준·근거'],['issue','이슈·결정'],['src','자료 출처']]],
- ['g_talk','소통',[['app_voice','음성 소통']]],
+ ['g_talk','소통',[['kakao','카톡 기록'],['app_voice','음성 소통']]],
  ['g_admin','사이트 관리',[['sites','사이트 현황'],['set','설정']]]];
 var TABS=[];GROUPS.forEach(function(g){g[2].forEach(function(t){TABS.push([t[0],t[1],g[0],g[1]])})});
 function grpOf(t){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===t)return TABS[i];return TABS[0]}
@@ -313,9 +318,9 @@ var SV={};function siteVer(id,cb){var s=SITES[id];if(SV[id]){cb(SV[id]);return}
 function buildNav(){var cur=grpOf(S.tab);S.lastIn=S.lastIn||{};S.lastIn[cur[2]]=S.tab;
  $('nav').innerHTML=GROUPS.map(function(g){return '<button data-g="'+g[0]+'" class="'+(cur[2]===g[0]?'on':'')+'">'+g[1]+'</button>'}).join('');
  var g=GROUPS.filter(function(x){return x[0]===cur[2]})[0];
- $('subnav').innerHTML=g[2].map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+(SITES[t[0]]?' <span class="ext">앱</span>':'')+'</button>'}).join('');$('subnav').style.display=g[2].length>1?'':'none'}
+ $('subnav').innerHTML=g[2].filter(function(t){return t[0]!=='kakao'||isAdm()}).map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+(SITES[t[0]]?' <span class="ext">앱</span>':'')+'</button>'}).join('');$('subnav').style.display=g[2].length>1?'':'none'}
 function goTab(t){S.tab=t;buildNav();render();window.scrollTo(0,0);history.replaceState(null,'','#'+S.tab)}
-$('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=GROUPS.filter(function(x){return x[0]===b.dataset.g})[0];goTab((S.lastIn&&S.lastIn[g[0]])||g[2][0][0])};
+$('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=GROUPS.filter(function(x){return x[0]===b.dataset.g})[0];var first=g[2].filter(function(t){return t[0]!=='kakao'||isAdm()})[0][0];goTab((S.lastIn&&S.lastIn[g[0]])||first)};
 $('subnav').onclick=function(e){var b=e.target.closest('button');if(!b)return;goTab(b.dataset.t)};
 function monthSel(){return '<select id="ymSel" aria-label="달 고르기">'+allMonths().slice().reverse().map(function(m){return '<option value="'+m+'"'+(m===S.ym?' selected':'')+'>'+ymLabel(m)+'</option>'}).join('')+'</select>'}
 function bindMonth(){var e=$('ymSel');if(e)e.onchange=function(){S.ym=e.value;render()}}
@@ -326,7 +331,7 @@ function showApp(id){var s=SITES[id],t=grpOf(id);$('main').classList.add('hide')
 function fitFrame(){var hd=document.querySelector('header');var fb=document.querySelector('.fbar');$('frames').style.height=Math.max(420,window.innerHeight-hd.offsetHeight-(fb?fb.offsetHeight:0))+'px'}
 window.addEventListener('resize',function(){if(!$('appwrap').classList.contains('hide'))fitFrame()});
 function render(){if(SITES[S.tab]){showApp(S.tab);return}$('appwrap').classList.add('hide');$('main').classList.remove('hide');
- var f={home:vHome,year:vYear,month:vMonth,est:vEst,pay:vPay,ecount:vEcount,issue:vIssue,src:vSrc,set:vSet,sites:vSites,evid:vEvid,field:vField,staff:vStaff}[S.tab]||vHome;var gt=grpOf(S.tab);$('main').innerHTML=(S.tab==='home'?'':'<div class="crumb noprint">'+esc(gt[3])+' › <b>'+esc(gt[1])+'</b></div>')+f();bindEvid();bindMonth();var h=$('main').querySelectorAll('[data-go]');h.forEach(function(x){x.onclick=function(){S.tab=x.dataset.go;buildNav();render();window.scrollTo(0,0)}});if(S.tab==='set')bindSet();if(S.tab==='est')bindEst();var ys=$('yrSel');if(ys)ys.onchange=function(){S.yr=ys.value;render()};$('main').querySelectorAll('[data-ym]').forEach(function(a){a.onclick=function(e){e.preventDefault();S.ym=a.dataset.ym;S.tab='month';buildNav();render();window.scrollTo(0,0)}})}
+ var f={home:vHome,year:vYear,month:vMonth,est:vEst,pay:vPay,ecount:vEcount,issue:vIssue,src:vSrc,set:vSet,sites:vSites,evid:vEvid,field:vField,staff:vStaff,kakao:vKakao}[S.tab]||vHome;var gt=grpOf(S.tab);$('main').innerHTML=(S.tab==='home'?'':'<div class="crumb noprint">'+esc(gt[3])+' › <b>'+esc(gt[1])+'</b></div>')+f();bindEvid();bindMonth();var h=$('main').querySelectorAll('[data-go]');h.forEach(function(x){x.onclick=function(){S.tab=x.dataset.go;buildNav();render();window.scrollTo(0,0)}});if(S.tab==='set')bindSet();if(S.tab==='kakao')bindKakao();if(S.tab==='est')bindEst();var ys=$('yrSel');if(ys)ys.onchange=function(){S.yr=ys.value;render()};$('main').querySelectorAll('[data-ym]').forEach(function(a){a.onclick=function(e){e.preventDefault();S.ym=a.dataset.ym;S.tab='month';buildNav();render();window.scrollTo(0,0)}})}
 
 /* ---------- 1. 경영 요약 ---------- */
 function kpis(ym){var pay=payM(ym)||{},rev=revM(ym),pu=plM(ym,'UTCA'),pg=plM(ym,'GTC'),cash=cashM(ym),ex=expM(ym);
@@ -379,22 +384,100 @@ function buildIdx(){var a=[],P=S.P,E=(P.meta||{}).evidence||{};
  IDX=a;return a}
 function findIdx(q,lim){q=String(q||'').toLowerCase().trim();if(!q)return [];var tk=q.split(/\s+/).filter(Boolean);var I=IDX||buildIdx();
  var r=I.filter(function(x){return tk.every(function(t){return x.k.indexOf(t)>=0})}).map(function(x){var sc=0;tk.forEach(function(t){if(x.t.toLowerCase().indexOf(t)>=0)sc+=3});if(x.kind==='메뉴')sc+=1;return {x:x,sc:sc}}).sort(function(a,b){return b.sc-a.sc});return r.slice(0,lim||60).map(function(r){return r.x})}
-function openFind(){$('srch').classList.remove('hide');IDX=null;var q=$('sQ');q.value='';$('sR').innerHTML=findHint();setTimeout(function(){q.focus()},30)}
+function openFind(){if(isAdm())kLoad().then(function(){if(!$('srch').classList.contains('hide')&&$('sQ').value.trim())drawFind()});$('srch').classList.remove('hide');IDX=null;var q=$('sQ');q.value='';$('sR').innerHTML=findHint();setTimeout(function(){q.focus()},30)}
 function findHint(){return '<div class="note" style="padding:14px">자주 찾는 말: '+['킹스턴','OT','환율','주휴','11월','중원','한성','미반영'].map(function(w){return '<a href="#" class="chipq" data-fq="'+w+'">'+w+'</a>'}).join(' ')+'</div>'}
 function drawFind(){var q=$('sQ').value,res=findIdx(q,60);if(!q.trim()){$('sR').innerHTML=findHint();return}
+ var kt=(KK&&isAdm()&&q.trim().length>=2)?kTerms(q):null,kr=kt&&(kt.who.length||kt.kw.length)?kSearch(kt):[],khtml=kr.length?'<div class="sg2">카톡 기록 <small>'+kr.length+'</small></div>'+kr.slice(-8).reverse().map(function(m){return '<button class="sit" data-kq="'+esc(q)+'"><b>'+kD(m[1])+' '+m[2]+' · '+esc(m[3])+' <small style="color:var(--blue)">'+esc(KK.rooms[m[0]].s)+'</small></b><span>'+hl(kCut(m[4],140),q)+'</span></button>'}).join('')+(kr.length>8?'<button class="sit" data-kq="'+esc(q)+'"><b>카톡 기록에서 '+kr.length+'건 모두 보기 →</b></button>':''):'';
+ if(!res.length&&khtml){$('sR').innerHTML=khtml;kBindFind();return}
  if(!res.length){$('sR').innerHTML='<div class="empty">「'+esc(q)+'」 찾은 것이 없습니다. 💬 도우미에게 물어보세요.</div>';return}
  var g={};res.forEach(function(x,i){(g[x.kind]=g[x.kind]||[]).push(i)});
  $('sR').innerHTML=Object.keys(g).map(function(k){return '<div class="sg2">'+esc(k)+' <small>'+g[k].length+'</small></div>'+g[k].slice(0,12).map(function(i){var x=res[i];return '<button class="sit" data-i="'+i+'"><b>'+hl(x.t,q)+'</b><span>'+hl(String(x.s).slice(0,140),q)+'</span></button>'}).join('')}).join('');
- $('sR').querySelectorAll('.sit').forEach(function(b){b.onclick=function(){goRes(res[+b.dataset.i]);$('srch').classList.add('hide')}})}
+ if(khtml)$('sR').insertAdjacentHTML('beforeend',khtml);$('sR').querySelectorAll('.sit[data-i]').forEach(function(b){b.onclick=function(){goRes(res[+b.dataset.i]);$('srch').classList.add('hide')}});kBindFind()}
+function kBindFind(){$('sR').querySelectorAll('.sit[data-kq]').forEach(function(b){b.onclick=function(){S.kQ=b.dataset.kq;S.kRoom='';S.kFocus=null;S.kStart=null;S.kLim=150;$('srch').classList.add('hide');goTab('kakao')}})}
 function hl(t,q){var s=esc(t);String(q).trim().split(/\s+/).filter(function(w){return w.length>0}).forEach(function(w){var e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('('+e+')','gi'),'<mark>$1</mark>')});return s}
 function goRes(x){if(x.ym){S.ym=x.ym}if(x.ex&&x.ex.evQ){S.evQ=x.ex.evQ;S.evA='';S.evS=''}goTab(x.tab)}
+/* ---------- 카톡 기록 (관리자만, 서버에서 따로 받음 · 바깥 AI 없음) ---------- */
+var KK=null,KKwait=null;
+function isAdm(){return !!(S.me&&S.me.role==='admin')}
+function kShort(n){return String(n||'').replace(/_+/g,' ').replace(/\s*UTCA\(급여\)\s*$/,' (급여방)').replace(/\s+/g,' ').trim()}
+function kLoad(){if(KK)return Promise.resolve(KK);if(!isAdm())return Promise.resolve(null);if(KKwait)return KKwait;
+ KKwait=call({op:'kakao'}).then(function(r){KKwait=null;if(r&&r.ok&&r.kakao&&r.kakao.msgs){KK=r.kakao;KK.byRoom={};KK.msgs.forEach(function(m,i){m.i=i;m.l=(m[3]+' '+m[4]).toLowerCase();(KK.byRoom[m[0]]=KK.byRoom[m[0]]||[]).push(i)});KK.rooms.forEach(function(r){r.s=kShort(r.nm);r.l=r.nm.toLowerCase()})}else if(r&&!r.ok){KK=null;toast(r.err||'카톡 기록을 받지 못했습니다.')}return KK}).catch(function(){KKwait=null;return null});return KKwait}
+var K_STOP=/^(이혜영|한성|회계|법인|출력|일보|정책|자금|국내|매출|세금|계산|수출|물류|회사|확인|최종|임원|임직원|공유|평택|로컬|미시건|대진|기계|담당자|공장|담당|업무|급여|개인폰|법인폰|미국폰|대표|이사|부장|차장|과장|대리|반장|실장|주임|티씨에스|엔지니어링|유티씨에이|솔루션|서정|단톡|들꽃처럼|님과|카카오톡)$/;
+var K_TITLE=/(대표님|이사님|부장님|차장님|과장님|대리님|반장님|실장님|사장님|대표|이사|부장|차장|과장|대리|반장|실장|주임|사장|님)$/;
+function kPeople(){if(KK._ppl)return KK._ppl;var P={};
+ function add(raw){String(raw).replace(/\(.*?\)/g,' ').split(/[^가-힣]+/).forEach(function(w){w=w.replace(K_TITLE,'');if(w.length>=2&&w.length<=3&&!K_STOP.test(w))P[w]=1})}
+ KK.rooms.forEach(function(r){add(r.nm)});KK.msgs.forEach(function(m){add(m[3])});return KK._ppl=P}
+function kTerms(q){q=String(q||'');var ppl=kPeople(),who=Object.keys(ppl).filter(function(n){return q.indexOf(n)>=0}).sort(function(a,b){return b.length-a.length});
+ var rest=q;who.forEach(function(n){rest=rest.split(n).join(' ')});
+ rest=rest.replace(/[?!.,"'「」()\[\]~]/g,' ').replace(/카카오톡|카톡방|카톡|톡방|대화방|대화|단톡|문의했던|문의한|문의하신|문의|질문했던|질문|기록|메시지|주고받았던|주고받은|주고받|보냈던|보낸|받은|연락|답장|회신|내용|관련된|관련|모든|모두|전부|전체|찾아줘|찾아|찾기|보여줘|보여|알려줘|알려|정리해줘|정리|했던|하신|에서|에게|한테|하고|이랑|랑|좀|글|것|거|목록|리스트/g,' ');
+ var kw=rest.split(/\s+/).map(function(w){return w.replace(K_TITLE,'').replace(/(은|는|이|가|을|를|의|에|로|와|과|도)$/,'')}).filter(function(w){return w.length>=2||/^\d+$/.test(w)}).map(function(w){return w.toLowerCase()});
+ return {who:who,kw:kw}}
+function kIsAsk(m){if(/^(파일|사진|동영상|이모티콘)\s*[:：]?/.test(m[4])&&m[4].length<120)return false;return /\?|？|부탁|문의|알\s?수\s?있|요청|궁금|어떻게|언제|맞나요|되나요|인가요|있나요|건가요|할까요|될까요|주세요|주실|가능할|확인\s?(해|좀|바|요청|부탁)/.test(m[4])}
+function kMe(m){return /이혜영/.test(m[3])}
+function kReply(m){var L=KK.byRoom[m[0]]||[],p=L.indexOf(m.i);for(var j=p+1;j<L.length;j++){var n=KK.msgs[L[j]];if(n[3]===m[3])continue;var d=(new Date(n[1])-new Date(m[1]))/864e5;if(d>5)return null;return n}return null}
+function kTag(m,full){var r=kReply(m);if(!r)return {c:'no',t:'답 없음',r:null};if(!kMe(r))return {c:'q',t:'다른 분 글만',r:r};if(/회신\s?드리|회신드리|확인\s?후|전달\s?드렸|전달드렸|확인\s?요청|확인\s?중|알아보|확인해서|확인하고/.test(r[4]))return {c:'q',t:'회신 약속만',r:r};return {c:'ok',t:'답 있음',r:r}}
+function kSearch(t,o){o=o||{};var R=KK.msgs;return R.filter(function(m){
+ if(o.room!=null&&o.room!==''&&m[0]!==+o.room)return false;
+ if(t.who.length&&!t.who.some(function(n){return m[3].indexOf(n)>=0||KK.rooms[m[0]].nm.indexOf(n)>=0||m[4].indexOf(n)>=0}))return false;
+ if(t.kw.length&&!t.kw.every(function(k){return m.l.indexOf(k)>=0||KK.rooms[m[0]].l.indexOf(k)>=0}))return false;
+ if(o.ask&&!(kIsAsk(m)&&!kMe(m)))return false;return true})}
+function kD(d){return (+d.slice(5,7))+'/'+(+d.slice(8,10))}
+function kCut(s,n){s=String(s).replace(/\s+/g,' ');return s.length>n?s.slice(0,n)+'…':s}
+function kIntent(q){return /카톡|카카오|톡방|대화|문의|메시지|주고받|연락|답장|회신|말씀하|요청했|보낸 글|단톡/.test(q)||(/기록/.test(q)&&!/급여|인건비|월급|공수|매출|손익|출근/.test(q))}
+function kAnswer(q){if(!KK)return {h:'카톡 기록을 받지 못했습니다. 잠시 뒤 다시 물어봐 주세요.'};
+ var rng=KK.msgs.length?kD(KK.msgs[0][1])+'~'+kD(KK.msgs[KK.msgs.length-1][1]):'';
+ var src='<div class="bsrc">근거: UTCA 업무 카톡방 '+KK.rooms.length+'개 · '+KK.msgs.length.toLocaleString()+'건 (내보낸 파일 기준 '+esc(KK.updated)+', 주민번호·전화·계좌는 가림)</div>';
+ // 답 안 한 문의
+ if(/답\s?(안|못|없)|미답|못\s?한\s?문의|안\s?한\s?문의|남은\s?문의|대기\s?중/.test(q)){var lim=new Date(Date.now()-45*864e5).toISOString().slice(0,10);
+  var L=KK.msgs.filter(function(m){var r=KK.rooms[m[0]];return m[1]>=lim&&r.kind!=='출력일보'&&!kMe(m)&&kIsAsk(m)&&kTag(m).c!=='ok'}).slice(-25).reverse();
+  if(!L.length)return {h:'최근 45일 동안 답을 못 드린 카톡 문의는 찾지 못했습니다.'+src};
+  return {h:'최근 45일, <b>아직 답을 못 드린 카톡 문의 '+L.length+'건</b> (최근 순, 출력일보방 제외)<table class="bt"><tr><th>날짜</th><th>방·보낸 사람</th><th>내용</th><th>상태</th></tr>'+L.map(function(m){var g=kTag(m);return '<tr><td>'+kD(m[1])+' '+m[2]+'</td><td>'+esc(kShort(KK.rooms[m[0]].nm))+'<br><b>'+esc(m[3])+'</b></td><td>'+esc(kCut(m[4],90))+'</td><td><span class="ktag '+g.c+'">'+g.t+'</span></td></tr>'}).join('')+'</table><div class="note">※ 같은 방에서 5일 안에 이혜영 부장 글이 없으면 「답 없음」, 「확인 후 회신드리겠습니다」만 있으면 「회신 약속만」으로 봅니다. 전화·다른 방으로 답한 것은 알 수 없습니다.</div>'+src,go:[['kakao','','카톡 기록 화면','','?문의']]}}
+ var t=kTerms(q);
+ if(!t.who.length&&!t.kw.length)return {h:'누구의, 어떤 카톡을 찾을까요?<ol class="lst"><li>사람: 「정서진 부장 문의」 「이명진 이사님 카톡」</li><li>낱말: 「시급 60 카톡」 「중원 세금계산서 대화」</li><li>「답 안 한 카톡 문의」</li></ol>'+src,go:[['kakao','','카톡 기록 화면']]};
+ var R=kSearch(t),lab=(t.who.join('·')+(t.who.length&&t.kw.length?' + ':'')+t.kw.join(' '));
+ if(!R.length)return {h:'카톡 기록에서 「'+esc(lab)+'」을(를) 찾지 못했습니다.<br>※ 들어 있는 것은 UTCA 업무 카톡방 '+KK.rooms.length+'개('+rng+')입니다. 빵을그리다·개인 방은 넣지 않았습니다.'+src,go:[['kakao','','카톡 기록 화면','',q]]};
+ var h='<b>'+esc(lab)+'</b> 카톡 기록 <b>'+R.length+'건</b> ('+kD(R[0][1])+'~'+kD(R[R.length-1][1])+')';
+ if(t.who.length){var n=t.who[0],own=R.filter(function(m){return KK.rooms[m[0]].nm.indexOf(n)>=0}),said=R.filter(function(m){return m[3].indexOf(n)>=0}),men=R.filter(function(m){return m[3].indexOf(n)<0&&KK.rooms[m[0]].nm.indexOf(n)<0});
+  var rooms={};R.forEach(function(m){rooms[m[0]]=(rooms[m[0]]||0)+1});
+  h+='<ol class="lst"><li>'+esc(n)+' 님이 쓴 글 '+said.length+'건</li><li>'+esc(n)+' 님 방('+Object.keys(rooms).filter(function(ri){return KK.rooms[ri].nm.indexOf(n)>=0}).map(function(ri){return esc(kShort(KK.rooms[ri].nm))}).join(', ')+') '+own.length+'건</li><li>다른 방에서 이름이 나온 글 '+men.length+'건</li></ol>';
+  var asks=said.filter(kIsAsk);
+  if(asks.length){h+='<b>'+esc(n)+' 님이 문의·요청한 글 '+asks.length+'건</b> (최근 순)<table class="bt"><tr><th>날짜</th><th>내용</th><th>답</th></tr>'+asks.slice().reverse().slice(0,15).map(function(m){var g=kTag(m),r=g.r;return '<tr><td>'+kD(m[1])+'<br>'+m[2]+'</td><td>'+esc(kCut(m[4],110))+'</td><td><span class="ktag '+g.c+'">'+g.t+'</span>'+(r?'<br><small>'+kD(r[1])+' '+r[2]+' '+esc(r[3])+'<br>'+esc(kCut(r[4],40))+'</small>':'')+'</td></tr>'}).join('')+'</table>'}
+  else h+='<div class="note">문의·요청으로 보이는 글은 없습니다.</div>'}
+ else{h+=' (최근 순 10건)<table class="bt"><tr><th>날짜</th><th>방·보낸 사람</th><th>내용</th></tr>'+R.slice(-10).reverse().map(function(m){return '<tr><td>'+kD(m[1])+' '+m[2]+'</td><td>'+esc(kShort(KK.rooms[m[0]].nm))+'<br><b>'+esc(m[3])+'</b></td><td>'+esc(kCut(m[4],100))+'</td></tr>'}).join('')+'</table>'}
+ return {h:h+src,go:[['kakao','','카톡 기록에서 '+R.length+'건 모두 보기','',(t.who.concat(t.kw)).join(' ')]]}}
+function vKakao(){var bar='<div class="bar"><h2>카톡 기록</h2><div class="sp"></div><span class="note">관리자만 보입니다 · 주민번호·전화·계좌는 가렸습니다</span></div>';
+ if(!isAdm())return bar+'<div class="card"><div class="empty">카톡 기록은 관리자만 볼 수 있습니다.</div></div>';
+ if(!KK){kLoad().then(function(){if(S.tab==='kakao')render()});return bar+'<div class="card"><div class="empty">카톡 기록을 불러오는 중입니다…</div></div>'}
+ var q=S.kQ||'',ask=/^\?문의/.test(q);if(ask)q=q.replace(/^\?문의\s*/,'');
+ var opts='<option value="">모든 방 ('+KK.rooms.length+'개)</option>'+KK.rooms.map(function(r,i){return [r,i]}).sort(function(a,b){return a[0].kind<b[0].kind?-1:a[0].kind>b[0].kind?1:a[0].s<b[0].s?-1:1}).map(function(x){return '<option value="'+x[1]+'"'+(String(S.kRoom)===String(x[1])?' selected':'')+'>['+esc(x[0].kind)+'] '+esc(x[0].s)+' · '+x[0].cnt+'건</option>'}).join('');
+ var h=bar+'<div class="card"><div class="kbar"><input id="kQ" placeholder="사람 이름이나 낱말 (예: 정서진 시급)" value="'+esc(q)+'"><select id="kRoom">'+opts+'</select><button class="btn sm'+(ask?' pri':'')+'" id="kAsk" type="button">문의만</button></div>';
+ var t=kTerms(q),hasQ=t.who.length||t.kw.length,room=S.kRoom;
+ if(!hasQ&&(room==null||room==='')&&!ask){h+='<div class="note" style="margin:6px 0 10px">UTCA 업무 카톡방 '+KK.rooms.length+'개 · '+KK.msgs.length.toLocaleString()+'건 · 내보낸 파일 기준 '+esc(KK.updated)+'. 사람 이름·낱말을 쓰거나 방을 고르세요.</div><table class="tbl"><tr><th>종류</th><th>방</th><th class="n">글</th><th>기간</th></tr>'+KK.rooms.map(function(r,i){return [r,i]}).sort(function(a,b){return b[0].to<a[0].to?-1:1}).map(function(x){return '<tr><td>'+esc(x[0].kind)+'</td><td><a href="#" data-kr="'+x[1]+'">'+esc(x[0].s)+'</a></td><td class="n">'+x[0].cnt+'</td><td>'+kD(x[0].from)+'~'+kD(x[0].to)+'</td></tr>'}).join('')+'</table></div>';return h}
+ var R=kSearch(t,{room:room,ask:ask}),conv=!hasQ&&!ask;
+ var lim=S.kLim||150,list;if(conv){var fi=S.kFocus!=null?R.findIndex(function(m){return m.i===S.kFocus}):-1;var st=fi>=0?Math.max(0,fi-40):Math.max(0,R.length-lim);if(S.kStart!=null)st=Math.min(st,S.kStart);list=R.slice(st,fi>=0?Math.min(R.length,fi+60):R.length);h+='<div class="note" style="margin:4px 0">이 방 글 '+R.length+'건 중 '+list.length+'건 (시간 순)</div>'+(st>0?'<button class="btn sm kmore" id="kPrev" data-st="'+Math.max(0,st-200)+'">이전 글 200건 더 보기</button>':'')}
+ else{list=R.slice().reverse().slice(0,lim);h+='<div class="note" style="margin:4px 0">찾은 글 <b>'+R.length+'건</b>'+(R.length>list.length?' · 최근 '+list.length+'건 표시':'')+' (최근 순)</div>'}
+ var lastD='',hq=(t.who.concat(t.kw)).join(' ');
+ list.forEach(function(m){if(m[1]!==lastD){lastD=m[1];h+='<div class="kday">'+m[1].slice(0,4)+'년 '+kD(m[1]).replace('/','월 ')+'일</div>'}
+  var a=!kMe(m)&&kIsAsk(m),g=a?kTag(m):null;
+  h+='<div class="km'+(kMe(m)?' me':'')+(a?' ask':'')+(S.kFocus===m.i?' focus':'')+'" id="km'+m.i+'"><div class="tm">'+m[2]+'</div><div><span class="who">'+esc(m[3])+'</span>'+(conv?'':'<button class="rm" data-kc="'+m.i+'">'+esc(KK.rooms[m[0]].s)+' · 앞뒤 대화</button>')+(g?'<span class="ktag '+g.c+'">'+g.t+(g.r?' '+kD(g.r[1]):'')+'</span>':'')+'</div><div class="tx">'+(hq?hl(m[4],hq):esc(m[4]))+'</div></div>'});
+ if(!list.length)h+='<div class="empty">찾은 글이 없습니다.</div>';
+ if(!conv&&R.length>list.length)h+='<button class="btn sm kmore" id="kMore">더 보기 ('+(R.length-list.length)+'건 남음)</button>';
+ return h+'</div>'}
+function bindKakao(){var i=$('kQ');if(!i)return;var tm;i.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){S.kQ=(/^\?문의/.test(S.kQ||'')?'?문의 ':'')+i.value;S.kLim=150;S.kFocus=null;S.kStart=null;render();var j=$('kQ');if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length)}},300)};
+ $('kRoom').onchange=function(){S.kRoom=this.value;S.kFocus=null;S.kStart=null;S.kLim=150;render()};
+ $('kAsk').onclick=function(){var q=(S.kQ||'').replace(/^\?문의\s*/,'');S.kQ=/^\?문의/.test(S.kQ||'')?q:'?문의 '+q;render()};
+ var mo=$('kMore');if(mo)mo.onclick=function(){S.kLim=(S.kLim||150)+300;render()};
+ var pv=$('kPrev');if(pv)pv.onclick=function(){S.kStart=+pv.dataset.st;S.kFocus=null;render()};
+ $('main').querySelectorAll('[data-kc]').forEach(function(b){b.onclick=function(){var m=KK.msgs[+b.dataset.kc];S.kRoom=String(m[0]);S.kQ='';S.kFocus=m.i;S.kStart=null;render();var e=$('km'+m.i);if(e)e.scrollIntoView({block:'center'})}});
+ $('main').querySelectorAll('[data-kr]').forEach(function(a){a.onclick=function(e){e.preventDefault();S.kRoom=a.dataset.kr;S.kQ='';S.kFocus=null;S.kStart=null;render();window.scrollTo(0,document.body.scrollHeight)}});
+ if(S.kFocus!=null){var e=$('km'+S.kFocus);if(e)setTimeout(function(){e.scrollIntoView({block:'center'})},30)}}
 /* ---------- 챗봇 (사이트 자료로만 답함, 바깥 AI로 자료가 나가지 않음) ---------- */
 var BOT={open:false,hist:[]};
-var BCHIPS=['지난달 경영 요약','11월 인건비','10월과 11월 매출 비교','이번 달 예상급여','재직 인원','킹스턴 보고 없는 날','OT 계산 기준은?','결정 필요한 일'];
-function botOpen(){BOT.open=!BOT.open;$('bot').classList.toggle('hide',!BOT.open);$('botBtn').classList.toggle('hide',BOT.open);if(BOT.open){if(!BOT.hist.length)botSay('bot','안녕하세요, 부장님. 이 사이트에 있는 숫자·기준·이슈로 바로 답합니다.<br>예) 「11월 매출」 「10월과 11월 손익 비교」 「김OO 11월 급여」 「주휴 기준 근거」',null);$('bChips').innerHTML=BCHIPS.map(function(c){return '<button type="button" data-bq="'+esc(c)+'">'+esc(c)+'</button>'}).join('');setTimeout(function(){$('bQ').focus()},30)}}
-function botSay(who,html,go){BOT.hist.push(1);var d=document.createElement('div');d.className='bm '+who;d.innerHTML=html+(go&&go.length?'<div class="bgo">'+go.map(function(g){return '<button type="button" data-bt="'+g[0]+'" data-bym="'+(g[1]||'')+'" data-bev="'+(g[3]||'')+'">'+esc(g[2])+' →</button>'}).join('')+'</div>':'');$('bMsgs').appendChild(d);$('bMsgs').scrollTop=1e6;
- d.querySelectorAll('[data-bt]').forEach(function(b){b.onclick=function(){if(b.dataset.bym)S.ym=b.dataset.bym;if(b.dataset.bev){S.evQ=b.dataset.bev;S.evA='';S.evS=''}goTab(b.dataset.bt);if(window.innerWidth<700)botOpen()}})}
-function botAsk(q){q=String(q||'').trim();if(!q)return;botSay('me',esc(q));var r;try{r=botAnswer(q)}catch(e){r={h:'답을 만들다 문제가 생겼습니다. 다르게 물어봐 주세요. ('+esc(e.message)+')'}}setTimeout(function(){botSay('bot',r.h,r.go)},120)}
+var BCHIPS=['정서진 부장 카톡 문의','답 안 한 카톡 문의','지난달 경영 요약','11월 인건비','10월과 11월 매출 비교','이번 달 예상급여','재직 인원','킹스턴 보고 없는 날','OT 계산 기준은?','결정 필요한 일'];
+function botOpen(){BOT.open=!BOT.open;$('bot').classList.toggle('hide',!BOT.open);$('botBtn').classList.toggle('hide',BOT.open);if(BOT.open){if(!BOT.hist.length)botSay('bot','안녕하세요, 부장님. 이 사이트에 있는 숫자·기준·이슈로 바로 답합니다.<br>예) 「11월 매출」 「10월과 11월 손익 비교」 「김OO 11월 급여」 「주휴 기준 근거」'+(isAdm()?'<br>카톡 대화도 찾습니다: 「정서진 부장 카톡 문의」 「답 안 한 카톡 문의」':''),null);$('bChips').innerHTML=BCHIPS.map(function(c){return '<button type="button" data-bq="'+esc(c)+'">'+esc(c)+'</button>'}).join('');setTimeout(function(){$('bQ').focus()},30)}}
+function botSay(who,html,go){BOT.hist.push(1);var d=document.createElement('div');d.className='bm '+who;d.innerHTML=html+(go&&go.length?'<div class="bgo">'+go.map(function(g){return '<button type="button" data-bt="'+g[0]+'" data-bym="'+(g[1]||'')+'" data-bev="'+(g[3]||'')+'" data-bk="'+esc(g[4]||'')+'">'+esc(g[2])+' →</button>'}).join('')+'</div>':'');$('bMsgs').appendChild(d);$('bMsgs').scrollTop=1e6;
+ d.querySelectorAll('[data-bt]').forEach(function(b){b.onclick=function(){if(b.dataset.bym)S.ym=b.dataset.bym;if(b.dataset.bev){S.evQ=b.dataset.bev;S.evA='';S.evS=''}if(b.dataset.bt==='kakao'){S.kQ=b.dataset.bk||'';S.kRoom='';S.kFocus=null;S.kStart=null;S.kLim=150}goTab(b.dataset.bt);if(window.innerWidth<700)botOpen()}})}
+function botAsk(q){q=String(q||'').trim();if(!q)return;botSay('me',esc(q));if(isAdm()&&kIntent(q)){if(!KK)botSay('bot','카톡 기록을 불러오는 중입니다…');kLoad().then(function(){var r;try{r=kAnswer(q)}catch(e){r={h:'카톡 기록을 찾다 문제가 생겼습니다. ('+esc(e.message)+')'}}botSay('bot',r.h,r.go)});return}var r;try{r=botAnswer(q)}catch(e){r={h:'답을 만들다 문제가 생겼습니다. 다르게 물어봐 주세요. ('+esc(e.message)+')'}}setTimeout(function(){botSay('bot',r.h,r.go)},120)}
 function kNow(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,7)}
 function qMonths(q){var all=allMonths(),out=[],m,re=/(20\d{2})\s*[.\-년]\s*(\d{1,2})|(\d{1,2})\s*월/g;
  while((m=re.exec(q))){var y=m[1]?+m[1]:null,mo=+(m[2]||m[3]);if(mo<1||mo>12)continue;if(!y){var c=all.filter(function(k){return +k.slice(5)===mo}).pop();y=c?+c.slice(0,4):+kNow().slice(0,4)}var k=y+'-'+String(mo).padStart(2,'0');if(out.indexOf(k)<0)out.push(k)}
@@ -413,7 +496,7 @@ function fmtM(k,v){return k==='ratio'?(isNum(v)?'<b>'+P1(v)+'</b>':'<span style=
 function botAnswer(q){var P=S.P,F=FD(),E=(P.meta||{}).evidence||{},ms=qMonths(q),def=(P.meta||{}).reportYm||allMonths().slice(-1)[0];
  var go=[];
  if(/^(안녕|하이|hi|hello)/i.test(q))return {h:'안녕하세요, 부장님. 무엇을 확인할까요? 아래 버튼을 누르시거나 「도움말」이라고 쓰시면 물어볼 수 있는 것을 알려 드립니다.'};
- if(/도움|뭘 물|무엇을 물|사용법|어떻게 써/.test(q))return {h:'이렇게 물어보세요.<ol class="lst"><li>숫자: 「11월 매출」 「지난달 인건비」 「10월과 11월 손익 비교」 「올해 매출 합계」</li><li>사람: 「(이름) 11월 급여」</li><li>현장: 「킹스턴 보고 없는 날」 「12월 출근」</li><li>인원: 「재직 인원」 「이번 달 입사」</li><li>근거: 「OT 계산 기준」 「환율 근거」 「주휴 누가 정했어?」</li><li>일: 「결정 필요한 일」 「11월 이슈」</li></ol>'};
+ if(/도움|뭘 물|무엇을 물|사용법|어떻게 써/.test(q))return {h:'이렇게 물어보세요.<ol class="lst"><li>숫자: 「11월 매출」 「지난달 인건비」 「10월과 11월 손익 비교」 「올해 매출 합계」</li><li>사람: 「(이름) 11월 급여」</li><li>현장: 「킹스턴 보고 없는 날」 「12월 출근」</li><li>인원: 「재직 인원」 「이번 달 입사」</li><li>근거: 「OT 계산 기준」 「환율 근거」 「주휴 누가 정했어?」</li><li>일: 「결정 필요한 일」 「11월 이슈」</li><li>카톡(관리자): 「정서진 부장 카톡 문의」 「시급 60 대화」 「답 안 한 카톡 문의」</li></ol>'};
  // 1) 사람
  var names={};Object.keys((P.payroll_people||{}).months||{}).forEach(function(m){(P.payroll_people.months[m]||[]).forEach(function(x){if(x.name)names[x.name]=1})});
  var who=Object.keys(names).filter(function(n){return n.length>=2&&q.indexOf(n)>=0})[0];
