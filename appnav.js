@@ -1,4 +1,4 @@
-/* 앱 공통 길잡이 appnav v001 (2026-12-22)
+/* 앱 공통 길잡이 appnav v002 (2026-12-22, v002 제목 카드형 효과)
    1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
    2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
    끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
@@ -131,11 +131,35 @@
     if (titleEl && titleEl.isConnected && rectOf(titleEl)) return;
     var el = findTitle();
     if (titleEl && titleEl !== el) titleEl.removeAttribute('data-appnav-title');
+    if (tip) tip.className = '';
     titleEl = el;
     if (!el) return;
     el.setAttribute('data-appnav-title', '1');
-    el.style.cursor = 'pointer';
-    if (!el.getAttribute('title')) el.setAttribute('title', '누르면 처음 화면으로 (새로고침)');
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', (el.textContent || '').trim().slice(0, 40) + ' · 누르면 처음 화면');
+    if (!el.hasAttribute('tabindex') && !/^(A|BUTTON)$/.test(el.tagName)) el.setAttribute('tabindex', '0');
+    addStyle();
+  }
+  /* 제목 카드형 효과 (밑줄 없이: 마우스를 올리면 옅은 카드 배경·테두리·그림자 + 금색 「↻ 처음 화면」) */
+  var styled = false, tip = null;
+  function addStyle() {
+    if (styled) return; styled = true;
+    var st = document.createElement('style');
+    st.textContent = '[data-appnav-title]{cursor:pointer;border-radius:10px;text-decoration:none!important;transition:background-color .18s,box-shadow .18s,transform .18s}' +
+      '@media(hover:hover){[data-appnav-title]:hover{background-color:color-mix(in srgb,currentColor 9%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,currentColor 9%,transparent),0 0 0 7px color-mix(in srgb,currentColor 24%,transparent),0 8px 18px rgba(0,0,0,.18);transform:translateY(-1px)}}' +
+      '[data-appnav-title]:focus-visible{outline:3px solid #BF913C;outline-offset:4px}[data-appnav-title]:active{transform:none}' +
+      '#appnav-tip{position:fixed;z-index:2147483646;font:700 13px/1 Pretendard,"Malgun Gothic",sans-serif;color:#FCF1D0;background:rgba(191,145,60,.95);border-radius:99px;padding:6px 10px;pointer-events:none;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}' +
+      '#appnav-tip.on{opacity:1;transform:none}@media(hover:none){#appnav-tip{display:none}}';
+    (document.head || document.documentElement).appendChild(st);
+    tip = document.createElement('div'); tip.id = 'appnav-tip'; tip.textContent = '↻ 처음 화면'; tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-appnav-title]') : null;
+      if (!t) { tip.className = ''; return; }
+      var r = t.getBoundingClientRect(), x = r.right + 14, y = r.top + r.height / 2 - 12;
+      if (x + 110 > window.innerWidth) { x = Math.max(8, r.left); y = r.bottom + 10; }
+      tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.className = 'on';
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.hasAttribute && e.target.hasAttribute('data-appnav-title')) { e.preventDefault(); goHome(); } }, true);
   }
   function goHome() {
     if (dirtyNow() && !window.confirm('입력 중인 내용이 지워질 수 있습니다.\n처음 화면으로 갈까요?')) return;
@@ -361,7 +385,7 @@
     setTimeout(markTitle, 3500);
     document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
   }
-  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v001' };
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v002' };
   if (document.readyState === 'complete') setTimeout(boot, 300);
   else window.addEventListener('load', function () { setTimeout(boot, 300); });
 })();
