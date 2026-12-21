@@ -369,7 +369,8 @@ html.ph #phoneApp .nb small.bdg{background:var(--ok);color:#fff;border-radius:99
 /* v062 (12/22) 3·4열이 되어도 체크 완료 시각 배지는 보이게 (휴대폰 화면이 낮으면 3열이 되어 시각이 사라지던 문제) */
 html.ph #phoneApp .nm.c3 .nb small.bdg,html.ph #phoneApp .nm.c4 .nb small.bdg{display:inline-block!important;font-size:12px!important;padding:1px 6px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 html.ph #phoneApp .nm.c4 .nb small.bdg{font-size:10.5px!important;padding:1px 4px!important}
-html.ph #phoneApp .nm.c4 .nb small.bdg .bw{display:none}
+html.ph #phoneApp .nb small.bdg .bw{color:inherit!important;font:inherit!important;flex:none!important;display:inline!important;overflow:visible!important}
+html.ph #phoneApp .nm.c4 .nb small.bdg .bw{display:none!important}
 /* 질문 */
 html.ph #phoneApp .who b{color:var(--ink)}
 html.ph #phoneApp .who button{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;border-radius:10px}
@@ -1013,7 +1014,7 @@ body.tstOn{padding-top:66px}
 <div class="toast" id="toast"></div>
 <script>"use strict";
 var PHOTO_IDS={"0":"photo-1609178072967-d4279d8babf8","1":"photo-1600245892018-3826141b0822","2":"photo-1629031662322-486399584436","3":"photo-1618707588897-f39b1d11556e","4":"photo-1593455071238-92dd081a39b1","5":"photo-1546746186-bae4b464581d","6":"photo-1603346996604-cd77fc859e1d"};(function(){try{var id=PHOTO_IDS[new Date().getDay()],b="https://images.unsplash.com/"+id+"?auto=format&fit=crop&q=60&w=",r=document.documentElement.style;r.setProperty("--ph",'url("'+b+'900")');r.setProperty("--phL",'url("'+b+'1600")')}catch(e){}})();
-var VER="v062", VUPD="12/22 07:14", PNAME="건강상태확인일지";
+var VER="v062", VUPD="12/22 07:16", PNAME="건강상태확인일지";
 var K="__K__", MODE0="__MODE__", BOOT0="__BOOT__";
 /* v033 빠른 열기: GitHub의 app.html로 열리면(STATIC) 화면은 바로 뜨고, 자료는 아래 주소로 직접 주고받는다. 실패하면 예전 방식 주소로 넘어간다 */
 var EXEC_URL="https://script.google.com/macros/s/AKfycbzNl5rHzO50ma6wfpor9ScTccQkmXTviCfofLdq0E0EV3n1yRaA1lplrtoOgMfTPF0pDQ/exec", STATIC=!/googleusercontent\.com$/.test(location.hostname)&&!(window.google&&window.google.script&&window.google.script.run);
