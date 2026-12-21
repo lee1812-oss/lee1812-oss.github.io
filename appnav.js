@@ -1,0 +1,367 @@
+/* 앱 공통 길잡이 appnav v001 (2026-12-22)
+   1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
+   2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
+   끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
+   원본: 사무실 PC aside_tools\appnav\appnav.js → https://lee1812-oss.github.io/appnav.js */
+(function () {
+  'use strict';
+  if (window.__appnavLoaded) return; window.__appnavLoaded = 1;
+  try { if (window.top !== window.self) return; } catch (e) { return; }
+  var H = location.host, P = location.pathname;
+  if (/(^|\/)(test|privacy|404)(\.html|\/|$)/i.test(P)) return;
+
+  /* 앱별 설정 (주소 → 설정). title: 제목 선택자, home: 첫 화면 주소, back:false 뒤로 기능 끔, clear: 첫 화면으로 갈 때 지울 기억 이름 */
+  var CFG = {
+    'lee1812-oss.github.io/drawbread/dash.html': { title: '.tt' }
+  };
+  var C = {}, k;
+  var key = H + P, key2 = H + P.replace(/index\.html$/, '');
+  var cf = CFG[key] || CFG[key2] || {};
+  for (k in cf) C[k] = cf[k];
+  var W = window.APPNAV || {}; for (k in W) C[k] = W[k];
+  var mEl = document.querySelector('meta[name="appnav"]'); var mc = mEl ? (mEl.getAttribute('content') || '') : '';
+  if (/off/.test(mc) || C.off) return;
+  var noTitle = /notitle/.test(mc) || C.title === false;
+  var noBack = /noback/.test(mc) || C.back === false;
+
+  var KEY = Math.random().toString(36).slice(2, 9);
+  var pending = 0, cur = 0, stack = [], busy = false, appHist = false, lastNative = 0, goingHome = false, dirty = false;
+  var _push = history.pushState, _replace = history.replaceState;
+
+  function tagState(s, n) {
+    if (s === null || s === undefined) s = {};
+    if (typeof s !== 'object') return null;
+    var o = {}; for (var x in s) o[x] = s[x];
+    o.__an = n; o.__ak = KEY; return o;
+  }
+  /* 앱이 스스로 뒤로 기능을 갖고 있는지 */
+  function detectAppHist() {
+    if (window.onpopstate || window.onhashchange) return true;
+    var s = '', ss = document.scripts;
+    for (var i = 0; i < ss.length; i++) if (!ss[i].src) s += ss[i].textContent;
+    return /addEventListener\(\s*['"](popstate|hashchange)['"]|onpopstate\s*=|onhashchange\s*=/.test(s);
+  }
+  history.pushState = function (s, t, u) {
+    if (!busy) { appHist = true; lastNative = Date.now(); }
+    return _push.apply(history, arguments);
+  };
+  history.replaceState = function (s, t, u) {
+    var a = Array.prototype.slice.call(arguments);
+    var hs = history.state;
+    if (hs && hs.__ak === KEY) { var ts = tagState(s, hs.__an); if (ts) a[0] = ts; }
+    return _replace.apply(history, a);
+  };
+  window.addEventListener('hashchange', function () { lastNative = Date.now(); });
+
+  /* ---------- 공통 도구 ---------- */
+  function rectOf(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return null;
+    var cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return null;
+    return r;
+  }
+  function ownText(el) {
+    var t = ''; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.nodeValue;
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function clsOf(el) { var c = el.className; return typeof c === 'string' ? c : (c && c.baseVal) || ''; }
+  function isCtl(el) {
+    for (var i = 0, e = el; e && e !== document.body && i < 5; i++, e = e.parentElement) {
+      var tg = e.tagName;
+      if (tg === 'BUTTON' || tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || tg === 'LABEL' || tg === 'OPTION') return true;
+      if (e.getAttribute('role') === 'button' || e.hasAttribute('onclick') || e.isContentEditable) return true;
+    }
+    return false;
+  }
+  function homeUrl() {
+    if (C.home) return C.home;
+    var sp; try { sp = new URLSearchParams(location.search); } catch (e) { return location.origin + P + location.search; }
+    ['tab', 'view', 'page', 'screen', 'scr', 'step', 'menu', 'sec', 'section', 'q'].forEach(function (x) { sp['delete'](x); });
+    var s = sp.toString();
+    return location.origin + P + (s ? '?' + s : '');
+  }
+  function dirtyNow() {
+    if (!dirty) return false;
+    var f = document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=search]):not([type=password]),textarea');
+    for (var i = 0; i < f.length; i++) if (f[i].value && f[i].value !== f[i].defaultValue && rectOf(f[i])) return true;
+    return false;
+  }
+  document.addEventListener('input', function (e) { var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && t.type !== 'search' && t.type !== 'password') dirty = true; }, true);
+
+  /* ---------- 1. 제목 → 첫 화면 ---------- */
+  var titleEl = null;
+  function findTitle() {
+    if (C.title) return document.querySelector(C.title);
+    var best = null, bs = 0, sy = window.scrollY || 0, vw = window.innerWidth, dt = document.title || '';
+    var all = document.body ? document.body.getElementsByTagName('*') : [];
+    var n = Math.min(all.length, 6000);
+    for (var i = 0; i < n; i++) {
+      var el = all[i], tg = el.tagName;
+      if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'svg' || tg === 'path' || tg === 'OPTION') continue;
+      var txt = ownText(el);
+      if (txt.length < 2 || txt.length > 40 || !/[가-힣A-Za-z]/.test(txt)) continue;
+      if (/^(v|ver\.?)\s?\d|^\d[\d:.\-\/ ]*$|업데이트|updated/i.test(txt)) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) continue;
+      var top = r.top + sy;
+      if (top > 150 || top < -5 || r.left > vw * 0.62) continue;
+      var cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
+      if (cs.position === 'fixed' && r.top > 150) continue;
+      var fs = parseFloat(cs.fontSize) || 0; if (fs < 13) continue;
+      if (isCtl(el)) continue;
+      var a = el.closest('a[href]');
+      if (a) { var hr = a.getAttribute('href') || ''; if (/^(https?:)?\/\//.test(hr) && a.host !== H) continue; }
+      var inNav = false;
+      for (var pp = el.parentElement, dd = 0; pp && pp !== document.body && dd < 4; pp = pp.parentElement, dd++) if (pp.tagName === 'NAV' || pp.getAttribute('role') === 'tablist' || /tab|nav|menu|side|gnb|lnb|bnb|dock/i.test(clsOf(pp) + ' ' + pp.id)) { inNav = true; break; }
+      if (inNav) continue;
+      var cn = (clsOf(el) + ' ' + el.id + ' ' + clsOf(el.parentElement || el)).toLowerCase();
+      var tt = txt.replace(/[^\w가-힣]/g, ''), dtt = dt.replace(/[^\w가-힣]/g, '');
+      var inDt = tt.length >= 2 && dtt.indexOf(tt.slice(0, 12)) >= 0;
+      var hdr = !!el.closest('header,[class*="header"],[class*="Header"],[class*="topbar"],[class*="top-bar"],[class*="appbar"],[id*="header"],[id="top"]');
+      var sc = fs * ((parseInt(cs.fontWeight, 10) || 400) >= 600 ? 1.25 : 1) + (tg === 'H1' ? 12 : tg === 'H2' ? 6 : 0) + (/title|brand|logo|appname|app-name|hd-name/.test(cn) ? 10 : 0) + (inDt ? 16 : 0) + (hdr ? 8 : 0) - (txt.length > 22 ? 12 : 0) - top / 25 - r.left / 80;
+      if (sc > bs) { bs = sc; best = el; }
+    }
+    return bs >= 24 ? best : null;
+  }
+  function markTitle() {
+    if (noTitle) return;
+    if (titleEl && titleEl.isConnected && rectOf(titleEl)) return;
+    var el = findTitle();
+    if (titleEl && titleEl !== el) titleEl.removeAttribute('data-appnav-title');
+    titleEl = el;
+    if (!el) return;
+    el.setAttribute('data-appnav-title', '1');
+    el.style.cursor = 'pointer';
+    if (!el.getAttribute('title')) el.setAttribute('title', '누르면 처음 화면으로 (새로고침)');
+  }
+  function goHome() {
+    if (dirtyNow() && !window.confirm('입력 중인 내용이 지워질 수 있습니다.\n처음 화면으로 갈까요?')) return;
+    try { (C.clear || []).forEach(function (x) { try { localStorage.removeItem(x); sessionStorage.removeItem(x); } catch (e) {} }); } catch (e) {}
+    var u = homeUrl();
+    try { sessionStorage.setItem('appnav_home', String(Date.now())); } catch (e) {}
+    if (cur > 0 && !appHist) {
+      goingHome = true;
+      history.go(-cur);
+      setTimeout(function () { location.replace(u); }, 900);
+    } else location.replace(u);
+  }
+  document.addEventListener('click', function (e) {
+    if (noTitle) return;
+    var t = e.target && e.target.closest ? e.target.closest('[data-appnav-title]') : null;
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    goHome();
+  }, true);
+
+  /* ---------- 2. ← 뒤로 → 바로 전 단계 ---------- */
+  var VIEW_SEL = 'dialog[open],section,[id],[class*="page"],[class*="Page"],[class*="screen"],[class*="Screen"],[class*="view"],[class*="View"],[class*="pane"],[class*="panel"],[class*="Panel"],[class*="modal"],[class*="Modal"],[class*="sheet"],[class*="overlay"],[class*="dialog"],[class*="popup"],[class*="pop"],[class*="layer"],[class*="detail"],[class*="step"],[class*="drawer"],[class*="tab"],[class*="scr"]';
+  var NAV_RE = /tab|nav|menu|side|seg|gnb|lnb|bnb|dock|footer|bottom/i;
+  var ACT_SEL = '[aria-selected="true"],[aria-current]:not([aria-current="false"]),.active,.on,.sel,.selected,.current,.cur,.is-active';
+  var VIEW_CLS = /page|screen|view|pane|panel|modal|sheet|overlay|dialog|popup|pop|layer|detail|step|drawer|tab|scr/i;
+  function isOverlay(el, r) {
+    var cs = getComputedStyle(el);
+    return (cs.position === 'fixed' || el.tagName === 'DIALOG') && r.width * r.height > window.innerWidth * window.innerHeight * 0.2;
+  }
+  function viewToken(el) {
+    var id = el.id ? '#' + el.id : '';
+    var c = clsOf(el).trim().split(/\s+/).filter(function (x) { return VIEW_CLS.test(x); })[0] || '';
+    if (!id && !c && el.tagName !== 'SECTION' && el.tagName !== 'DIALOG') return null;
+    if (!id && el.parentElement) { var sib = el.parentElement.children, ix = 0; for (var j = 0; j < sib.length; j++) if (sib[j] === el) { ix = j; break; } id = ':' + ix; }
+    return el.tagName.toLowerCase() + id + (c ? '.' + c : '');
+  }
+  function sig() {
+    var vw = window.innerWidth, vh = window.innerHeight, minA = vw * vh * 0.1, out = [];
+    var els = document.querySelectorAll(VIEW_SEL), n = Math.min(els.length, 4000);
+    for (var i = 0; i < n; i++) {
+      var el = els[i];
+      if (el === document.body || el === document.documentElement || el.hasAttribute('data-appnav-title')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width * r.height < minA) continue;
+      if (!el.id && !VIEW_CLS.test(clsOf(el)) && el.tagName !== 'SECTION' && el.tagName !== 'DIALOG') continue;
+      var cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      var tk = viewToken(el); if (tk) out.push(tk);
+    }
+    var acts = document.querySelectorAll(ACT_SEL), m = Math.min(acts.length, 300);
+    for (var a = 0; a < m; a++) {
+      var ae = acts[a]; if (!rectOf(ae)) continue;
+      var ok = ae.getAttribute('role') === 'tab' || ae.hasAttribute('aria-selected');
+      for (var p = ae.parentElement, d = 0; !ok && p && p !== document.body && d < 4; p = p.parentElement, d++)
+        if (p.tagName === 'NAV' || p.tagName === 'HEADER' || p.getAttribute('role') === 'tablist' || NAV_RE.test(clsOf(p) + ' ' + p.id)) ok = true;
+      if (ok) out.push('*' + ((ae.textContent || '').replace(/\s+/g, '').slice(0, 14) || ae.tagName));
+    }
+    return out.join('|');
+  }
+  function activeNav() {
+    var acts = document.querySelectorAll(ACT_SEL);
+    for (var a = 0; a < acts.length && a < 300; a++) {
+      var ae = acts[a]; if (!rectOf(ae)) continue;
+      for (var p = ae.parentElement, d = 0; p && p !== document.body && d < 4; p = p.parentElement, d++)
+        if (p.tagName === 'NAV' || p.getAttribute('role') === 'tablist' || NAV_RE.test(clsOf(p) + ' ' + p.id)) return ae;
+    }
+    return null;
+  }
+  function desc(el) {
+    if (!el) return null;
+    var c = el.closest('button,a,[role=button],[role=tab],[onclick],li,label,[data-tab],[data-go],[data-view],[data-page]') || el;
+    return { el: c, id: c.id || '', tag: c.tagName, txt: (c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) };
+  }
+  function findDesc(d) {
+    if (!d) return null;
+    if (d.el && d.el.isConnected && rectOf(d.el)) return d.el;
+    if (d.id) { var x = document.getElementById(d.id); if (x && rectOf(x)) return x; }
+    if (!d.txt) return null;
+    var cs = document.getElementsByTagName(d.tag);
+    for (var i = 0; i < cs.length; i++) if ((cs[i].textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) === d.txt && rectOf(cs[i])) return cs[i];
+    return null;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function reach(goal, act) {
+    try { act(); } catch (e) { return false; }
+    for (var i = 0; i < 6; i++) { await wait(150); if (sig() === goal) return true; }
+    return false;
+  }
+  function overlaysNow() {
+    var out = [], els = document.querySelectorAll('dialog[open],[class*="modal"],[class*="Modal"],[class*="overlay"],[class*="popup"],[class*="sheet"],[class*="dialog"],[class*="layer"],[class*="drawer"],[role="dialog"],[aria-modal="true"]');
+    for (var i = 0; i < els.length; i++) { var r = rectOf(els[i]); if (r && isOverlay(els[i], r)) out.push(els[i]); }
+    return out;
+  }
+  var BACK_TXT = /^(←|⬅|‹|〈|<|＜|◀|◁|❮|뒤로|이전|목록|처음|메인|홈|닫기|✕|✖|×|x|X|취소)(\s|$|으로|화면|가기)/;
+  function backButtons(scope) {
+    var out = [], els = (scope || document).querySelectorAll('button,a,[role=button],[onclick],span,div,i');
+    for (var i = 0; i < els.length && out.length < 6; i++) {
+      var el = els[i], t = (el.textContent || '').replace(/\s+/g, ' ').trim(), al = el.getAttribute('aria-label') || el.getAttribute('title') || '';
+      if (t.length > 8 && !/뒤로|닫기|close|back/i.test(al)) continue;
+      if (!(BACK_TXT.test(t) || /^(뒤로|닫기|close|back)/i.test(al))) continue;
+      if (el.tagName !== 'BUTTON' && el.tagName !== 'A' && !el.hasAttribute('onclick') && el.getAttribute('role') !== 'button' && getComputedStyle(el).cursor !== 'pointer') continue;
+      if (el.tagName === 'A') { var hr = el.getAttribute('href') || ''; if (hr && !/^(#|javascript:)/i.test(hr)) continue; }
+      if (el.closest('[data-appnav-title]')) continue;
+      if (/history\.(back|go)/.test(el.getAttribute('onclick') || '')) continue;
+      if (rectOf(el)) out.push(el);
+    }
+    return out;
+  }
+  async function restoreTo(t) {
+    if (t < 0 || t >= stack.length) { cur = Math.max(0, Math.min(t, stack.length - 1)); return; }
+    busy = true;
+    try {
+      var goal = stack[t].sig;
+      if (sig() === goal) return;
+      if (t > cur) { for (var f = cur + 1; f <= t; f++) { var fe = findDesc(stack[f].trig); if (fe) { fe.click(); await wait(350); } } return; }
+      /* 가) 새로 뜬 창(팝업)을 닫아 본다 */
+      var ov = overlaysNow();
+      for (var o = ov.length - 1; o >= 0; o--) {
+        var bb = backButtons(ov[o]);
+        for (var b = 0; b < bb.length; b++) if (await reach(goal, function () { bb[b].click(); })) return;
+      }
+      if (ov.length && await reach(goal, function () { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true })); })) return;
+      /* 나) 그 단계로 들어올 때 누른 것을 다시 누른다 */
+      if (t > 0) { var te = findDesc(stack[t].trig); if (te && await reach(goal, function () { te.click(); })) return; }
+      else { var he = findDesc(stack[0].nav); if (he && await reach(goal, function () { he.click(); })) return; }
+      /* 다) 화면 안의 ← 뒤로·목록·닫기 단추 */
+      var bk = backButtons(document);
+      for (var q = 0; q < bk.length; q++) if (await reach(goal, function () { bk[q].click(); })) return;
+      /* 라) 첫 화면이면 새로 불러온다 */
+      if (t === 0) {
+        if (dirtyNow() && !window.confirm('입력 중인 내용이 지워질 수 있습니다.\n처음 화면으로 갈까요?')) { cur = t; push(sig(), null); return; }
+        location.replace(homeUrl());
+      }
+    } finally { cur = Math.min(t, stack.length - 1); busy = false; }
+  }
+  function push(s, trig) {
+    cur++; stack.length = cur; stack[cur] = { sig: s, trig: trig };
+    _push.call(history, tagState(null, cur), '');
+  }
+  function afterAct(trig) {
+    if (noBack || busy || appHist) return;
+    var t0 = Date.now();
+    if (!pending) { var pre = sig(); if (stack[cur] && stack[cur].sig !== pre) stack[cur].sig = pre; }
+    pending++;
+    var check = function (late) {
+      if (late) pending = Math.max(0, pending - 1);
+      if (busy || appHist || lastNative >= t0) return;
+      var now = sig();
+      if (now === stack[cur].sig) return;
+      if (cur > 0 && now === stack[cur - 1].sig) { history.back(); return; }
+      if (late && stack[cur].trig === trig && stack.length - 1 === cur && cur > 0) { stack[cur].sig = now; return; }
+      push(now, trig);
+    };
+    setTimeout(function () { check(false); }, 450);
+    setTimeout(function () { check(true); }, 1300);
+  }
+  function onAct(e) {
+    if (noBack || busy || appHist || !stack.length) return;
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-appnav-title]')) return;
+    if (e.type === 'keydown' && e.key !== 'Enter') return;
+    if (e.type === 'change' && t.tagName !== 'SELECT') return;
+    var a = t.closest('a[href]');
+    if (a && e.type === 'click') { var hr = a.getAttribute('href') || ''; if (hr && !/^(#|javascript:)/i.test(hr) && a.target !== '_blank') return; }
+    afterAct(desc(t));
+  }
+  document.addEventListener('click', onAct, true);
+  document.addEventListener('keydown', onAct, true);
+  document.addEventListener('change', onAct, true);
+  window.addEventListener('popstate', function (ev) {
+    var s = ev.state;
+    if (goingHome) { if (!s || !s.__an) { goingHome = false; location.replace(homeUrl()); } return; }
+    if (noBack || appHist) return;
+    if (!s || s.__ak !== KEY) return;
+    var t = s.__an | 0;
+    if (t === cur) return;
+    restoreTo(t);
+  });
+
+  /* 첫 화면으로 새로고침했는데 앱이 마지막 탭을 기억해 다른 탭이 열렸으면, 처음 HTML에 켜져 있던 탭을 눌러 준다 */
+  function navText(e) { return (e.textContent || '').replace(/\s+/g, '').slice(0, 14); }
+  function navOf(list) {
+    var out = [];
+    for (var a = 0; a < list.length && a < 300; a++) {
+      var ae = list[a];
+      for (var p = ae.parentElement, d = 0; p && p.tagName !== 'BODY' && d < 4; p = p.parentElement, d++)
+        if (p.tagName === 'NAV' || p.getAttribute('role') === 'tablist' || NAV_RE.test(clsOf(p) + ' ' + p.id)) { out.push(ae); break; }
+    }
+    return out;
+  }
+  async function homeFix() {
+    busy = true;
+    try {
+      if (C.homeClick) { var hc = document.querySelector(C.homeClick); if (hc && rectOf(hc)) { hc.click(); await wait(400); } return; }
+      var html = await (await fetch(location.href, { cache: 'force-cache' })).text();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var defs = navOf(doc.querySelectorAll(ACT_SEL)).map(navText).filter(Boolean);
+      if (!defs.length) return;
+      var live = navOf(document.querySelectorAll(ACT_SEL)).filter(function (e) { return rectOf(e); });
+      for (var i = 0; i < live.length; i++) {
+        if (defs.indexOf(navText(live[i])) >= 0) continue;
+        var par = live[i].parentElement; if (!par) continue;
+        var sib = par.querySelectorAll(live[i].tagName);
+        for (var j = 0; j < sib.length; j++) if (defs.indexOf(navText(sib[j])) >= 0 && rectOf(sib[j])) { sib[j].click(); await wait(400); break; }
+      }
+    } catch (e) { } finally { busy = false; if (stack[0]) { stack[0].sig = sig(); stack[0].nav = desc(activeNav()); } }
+  }
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    var hf = 0; try { hf = +sessionStorage.getItem('appnav_home') || 0; sessionStorage.removeItem('appnav_home'); } catch (e) {}
+    if (hf && Date.now() - hf < 20000) setTimeout(homeFix, 700);
+    if (!noBack) {
+      appHist = detectAppHist();
+      var hs = history.state;
+      if (hs && hs.__ak && hs.__ak !== KEY && hs.__an > 0) hs = null; /* 예전 화면에서 남은 기록 */
+      if (!appHist) { var ts = tagState(hs && hs.__ak ? null : hs, 0); if (ts) _replace.call(history, ts, ''); }
+      stack = [{ sig: sig(), nav: desc(activeNav()) }];
+      setTimeout(function () { if (cur === 0 && !busy) { stack[0].sig = sig(); stack[0].nav = desc(activeNav()) || stack[0].nav; } }, 1500);
+    }
+    markTitle();
+    setTimeout(markTitle, 1200);
+    setTimeout(markTitle, 3500);
+    document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
+  }
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v001' };
+  if (document.readyState === 'complete') setTimeout(boot, 300);
+  else window.addEventListener('load', function () { setTimeout(boot, 300); });
+})();

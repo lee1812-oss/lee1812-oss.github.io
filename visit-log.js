@@ -1,5 +1,12 @@
-/* 접속 기록·무단 복제 안내 v001 (2026-12-07) */
+/* 접속 기록·무단 복제 안내 v002 (2026-12-07, 2026-12-22 앱 공통 길잡이 appnav.js 같이 불러옴) */
 (function () {
+  /* 0) 앱 공통 길잡이: 제목 누르면 첫 화면, ← 누르면 바로 전 단계 (끄기: <meta name="appnav" content="off">) */
+  try {
+    if (!window.__appnavLoaded && !/(^|\/)(test|privacy|404)(\.html|\/|$)/i.test(location.pathname || '/')) {
+      var an = document.createElement('script'); an.src = 'https://lee1812-oss.github.io/appnav.js?v=001'; an.async = true;
+      (document.head || document.documentElement).appendChild(an);
+    }
+  } catch (e) {}
   try {
     var EP = 'https://script.google.com/macros/s/AKfycbw9QUjsre50e4r8SsKjWdcYElbyEX4pL7TF2lrW000QJIjBIEIyzcIenAvQs97v69zXmA/exec';
     var path = location.pathname || '/';
