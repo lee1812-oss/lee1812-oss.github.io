@@ -4,144 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UTCA 인사기록카드</title>
-<meta name="theme-color" content="#0D1C42">
+<meta name="theme-color" content="#1B2540">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UTCA 인사카드">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-:root{--n1:#0D1C42;--n2:#22396F;--n3:#3B5998;--bg:#F2F4F7;--line:#D9DEE7;--tx:#111827;--sub:#374151;--ok:#15803D;--okb:#E8F6EC;--wa:#C2410C;--wab:#FFF1E6;--er:#B91C1C;--erb:#FDECEC;--in:#1D4ED8;--inb:#EAF1FF;--gr:#4B5563;--grb:#EEF0F3}
+/* UTCA 업무 플랫폼 공통 디자인 (경영관리 본부 기준) */
+:root{--navy:#1B2540;--navy2:#2A3A5E;--navy3:#41557F;--ink:#1A1F2B;--ink2:#3A4252;--line:#D9DEE7;--bg:#F3F5F8;--card:#fff;--soft:#EEF1F6;
+--green:#1E7B4C;--greenbg:#E5F4EC;--orange:#B85E00;--orangebg:#FFF1DF;--red:#B3261E;--redbg:#FCE8E6;--blue:#2457A6;--bluebg:#E7EFFB;--gold:#A87A2A;
+/* 예전 이름(입력 화면에서 사용) */
+--n1:var(--navy);--n2:var(--navy2);--n3:var(--navy3);--tx:var(--ink);--sub:var(--ink2);--ok:var(--green);--okb:var(--greenbg);--wa:var(--orange);--wab:var(--orangebg);--er:var(--red);--erb:var(--redbg);--in:var(--blue);--inb:var(--bluebg);--gr:#4B5563;--grb:var(--soft)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,'IBM Plex Sans KR',system-ui,sans-serif;font-size:17px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'IBM Plex Sans KR',system-ui,sans-serif;font-size:17px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:'IBM Plex Sans KR',Pretendard,sans-serif;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
 .nw{white-space:nowrap}
-/* 상단 */
-.top{position:sticky;top:0;z-index:20;background:var(--n1);color:#fff;padding:10px 16px calc(10px);padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.top h1{font-size:20px;font-weight:700;letter-spacing:-.2px}
-.ver{font-size:13.5px;background:#ffffff1f;border:1px solid #ffffff38;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.top .sp{flex:1}
-.who{font-size:15px;opacity:.95;white-space:nowrap}
-.tbtn{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;min-height:40px;cursor:pointer}
-.wrap{max-width:980px;margin:0 auto;padding:14px 14px 90px}
-.basis{font-size:14px;color:var(--sub);margin:2px 2px 12px}
-/* 숫자 */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}
-.st b{display:block;font-size:32px;font-weight:800;line-height:1.1;font-family:'IBM Plex Sans KR',Pretendard;color:var(--n1)}
-.st span{font-size:15px;color:var(--sub);font-weight:600}
-.st.on{outline:3px solid var(--n3)}
-/* 큰 버튼 */
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.act{border:0;border-radius:16px;min-height:86px;padding:12px;color:#fff;font-weight:700;font-size:19px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
-.act small{font-weight:500;font-size:14px;opacity:.92}
-.a1{background:#1F5F3F}.a2{background:#8A2B2B}.a3{background:var(--n2)}.a4{background:#5B4A8A}
-.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-.sec h2{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.sec h2 .cnt{font-size:15px;color:var(--sub);font-weight:600}
-.search{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;background:#fff}
-.search:focus,.in:focus,select:focus,textarea:focus{outline:none;border-color:var(--n3)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap}
-.chip.on{background:var(--n2);border-color:var(--n2);color:#fff}
-.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.pc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:64px}
-.pc:hover{border-color:var(--n3)}
-.pc .nm{font-size:18px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pc .mt{font-size:15px;color:var(--sub)}
+.num,td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 플랫폼 바 (혼자 열렸을 때만) */
+#pbar{height:34px;background:#0F1730;color:#C9D3E6;font-size:14px;display:flex;align-items:center;gap:6px;padding:0 16px;white-space:nowrap;overflow:hidden}
+#pbar a{color:#C9D3E6;text-decoration:none;font-weight:600;border-bottom:1px solid #C9D3E680}
+#pbar a:hover{color:#fff}
+body.embed #pbar{display:none}
+/* 머리 */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hd{display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 14px 'IBM Plex Sans KR';letter-spacing:-.5px;flex:none}
+.brand h1{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+.vers{display:flex;gap:6px;flex-wrap:wrap}
+.hchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.hchip.v{background:#fff;color:var(--navy)}
+.hchip.d{background:var(--navy3);color:#fff}
+.hd .sp{flex:1}
+.whobox{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}
+.whobox button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px;padding:6px 12px;min-height:38px;font-size:15px}
+nav{display:flex;gap:4px;padding:0 12px;overflow-x:auto;background:var(--navy2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav:empty{display:none}
+nav button{flex:none;background:transparent;border:0;color:#C9D3E6;padding:12px 16px;min-height:50px;font-size:16.5px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:#E8C77A}
+nav button .nb{display:inline-block;margin-left:6px;background:#E8C77A;color:var(--navy);border-radius:999px;padding:0 8px;font-size:13px;font-weight:800;line-height:20px}
+body.embed .brand,body.embed .hchip.d{display:none}
+body.embed .hd{padding:5px 12px;min-height:46px;gap:10px}
+body.embed .whobox button{min-height:34px;padding:3px 10px}
+body.embed nav button{min-height:44px;padding:9px 14px}
+main{max-width:1320px;margin:0 auto;padding:18px 16px 90px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{margin:0;font-size:23px;font-weight:700;color:var(--navy)}
+.bar .sp{flex:1}
+.basis{font-size:14.5px;color:var(--ink2)}
+.btn{min-height:48px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--navy2);background:#fff;color:var(--navy);font-weight:700}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* 카드 */
+.grid{display:grid;gap:12px}
+.k6{grid-template-columns:repeat(6,1fr)}
+.k2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card h3{margin:0 0 10px;font-size:18.5px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font:500 14.5px Pretendard;color:var(--ink2)}
+.card h3 .sp{flex:1}
+.gap{margin-top:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col>.card:last-child{flex:1}
+.kpi{cursor:pointer;position:relative;transition:box-shadow .15s;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.kpi:hover{box-shadow:0 4px 14px rgba(27,37,64,.12)}
+.kpi.on{outline:3px solid var(--navy3)}
+.kpi .lb{font-size:15.5px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.kpi .vl{font:700 34px 'IBM Plex Sans KR',Pretendard;color:var(--navy);margin:4px 0 2px;letter-spacing:-.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .vl small{font-size:17px;font-weight:600;margin-left:2px;color:var(--ink2)}
+.kpi .sub{font-size:14.5px;color:var(--ink2)}
+.kpi.w .vl{color:var(--orange)} .kpi.r .vl{color:var(--red)} .kpi.g .vl{color:var(--green)}
+.kpi .co{position:absolute;right:12px;top:12px}
+/* 표 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy);font-weight:700;font-size:15px;white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.tot td{font-weight:700;background:#F7F8FB;border-top:2px solid var(--navy3)}
+tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
+/* 상태 라벨 (색 + 글자) */
 .tag{display:inline-block;font-size:13.5px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
-.t-ok{background:var(--okb);color:var(--ok)}.t-wa{background:var(--wab);color:var(--wa)}.t-er{background:var(--erb);color:var(--er)}.t-in{background:var(--inb);color:var(--in)}.t-gr{background:var(--grb);color:var(--gr)}
+.t-ok{background:var(--greenbg);color:var(--green)}.t-wa{background:var(--orangebg);color:var(--orange)}.t-er{background:var(--redbg);color:var(--red)}.t-in{background:var(--bluebg);color:var(--blue)}.t-gr{background:var(--soft);color:#4B5563}
+.co-U{background:var(--navy);color:#fff}.co-G{background:#5B4A8A;color:#fff}.co-N{background:var(--orangebg);color:var(--orange)}
+/* 근거(출처) */
+.src{font-size:14.5px;color:#2E3B57;background:#F4F7FC;border-left:3px solid var(--blue);border-radius:6px;padding:5px 9px;margin-top:6px}
+.src b{color:var(--blue);margin-right:6px;font-weight:800}
+/* 주의 목록 */
+.iss{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.iss:last-child{border-bottom:0}
+.iss .tt{font-weight:700}
+.iss .dd{font-size:15px;color:var(--ink2)}
+.iss .bx{flex:1;min-width:0}
+.iss button{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink2);text-align:center;background:#FBFCFD}
+/* 바로 입력 */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.act{border:0;border-radius:14px;min-height:84px;padding:12px 14px;color:#fff;font-weight:700;font-size:19px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
+.act small{font-weight:500;font-size:14px;opacity:.92}
+.a1{background:#1E7B4C}.a2{background:#9A2E26}.a3{background:var(--navy2)}.a4{background:#5B4A8A}
+/* 명단 */
+.search{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;background:#fff}
+.search:focus,.in:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy3)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:16px;font-weight:600;min-height:44px;white-space:nowrap}
+.chip.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.chip .c{font-variant-numeric:tabular-nums;opacity:.8;margin-left:4px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.pc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:64px}
+.pc:hover{border-color:var(--navy3)}
+.pc .nm{font-size:18px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pc .mt{font-size:15px;color:var(--ink2)}
+.pc .bk{font-size:14px;color:var(--orange);font-weight:700}
+/* 입력 기록 */
 .elist{display:flex;flex-direction:column;gap:8px}
-.er{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
-.er .k{font-weight:800;min-width:52px;font-size:16px}
-.er .b{flex:1}.er .b .l1{font-weight:700}.er .b .l2{font-size:15px;color:var(--sub)}
-/* 화면 겹침 */
+.er{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;background:#fff}
+.er .k{font-weight:800;min-width:56px;font-size:16px;color:var(--navy)}
+.er .b{flex:1;min-width:0}.er .b .l1{font-weight:700}.er .b .l2{font-size:15px;color:var(--ink2)}
+/* 겹침 화면(입력·개인 카드) */
 .sheet{position:fixed;inset:0;background:#0b1430cc;z-index:50;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
 .sheet.show{display:block}
 .panel{background:var(--bg);max-width:760px;margin:0 auto;min-height:100%;padding-bottom:110px}
-.ph{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:2}
+.ph{position:sticky;top:0;background:var(--navy);color:#fff;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:2}
 .ph h2{font-size:20px;flex:1}
-.x{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:48px;min-width:72px;font-weight:700;cursor:pointer}
+.x{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;min-height:48px;min-width:72px;font-weight:700}
 .pb{padding:14px}
 .f{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .f label.t{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
-.f .req{color:var(--er);font-size:14px;font-weight:700;margin-left:4px}
-.f .hint{font-size:14.5px;color:var(--sub);margin-top:4px}
+.f .req{color:var(--red);font-size:14px;font-weight:700;margin-left:4px}
+.f .hint{font-size:14.5px;color:var(--ink2);margin-top:4px}
 .in,select,textarea{width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:18px;background:#fff}
 textarea{min-height:84px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qd{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.qd button{border:1px solid var(--line);background:var(--grb);border-radius:8px;padding:6px 12px;font-size:15px;font-weight:600;min-height:40px;cursor:pointer}
+.qd button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;font-size:15px;font-weight:600;min-height:40px}
+.qd button.chip{border:2px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:7px 16px;font-size:16px}
+.qd button.chip.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
 .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .doc{border:2px dashed #AEB7C6;border-radius:14px;min-height:118px;background:#FAFBFD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative;overflow:hidden;padding:8px;text-align:center}
 .doc .ic{font-size:30px;line-height:1}
 .doc .dn{font-weight:700;font-size:16px}
-.doc .ds{font-size:13.5px;color:var(--sub)}
-.doc.has{border-style:solid;border-color:var(--ok);background:#fff}
+.doc .ds{font-size:13.5px;color:var(--ink2)}
+.doc.has{border-style:solid;border-color:var(--green);background:#fff}
 .doc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .doc .ok{position:absolute;left:6px;top:6px;z-index:2}
-.doc .rm{position:absolute;right:6px;top:6px;z-index:2;border:0;background:#111827d9;color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700;cursor:pointer}
-.sel{border:2px solid var(--n3);background:var(--inb);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.doc .rm{position:absolute;right:6px;top:6px;z-index:2;border:0;background:#111827d9;color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700}
+.sel{border:2px solid var(--navy3);background:var(--bluebg);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .sel b{font-size:19px}
 .pick{max-height:320px;overflow:auto;display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
 .pick .pc{min-height:54px}
 .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:none}
 .foot.show{display:block}
 .foot .in2{max-width:760px;margin:0 auto;display:flex;gap:10px}
-.go{flex:1;border:0;border-radius:14px;min-height:58px;background:var(--n2);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.go{flex:1;border:0;border-radius:14px;min-height:58px;background:var(--navy);color:#fff;font-size:19px;font-weight:800}
 .go:disabled{background:#9AA4B5}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:17px}
-.kv dt{color:var(--sub);font-weight:600}.kv dd{margin:0;font-weight:600}
+.kv dt{color:var(--ink2);font-weight:600}.kv dd{margin:0;font-weight:600}
 .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.mini button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:50px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:16px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;z-index:90;font-weight:600;max-width:92vw;display:none;text-align:center}
-.load{position:fixed;inset:0;background:#ffffffb3;z-index:95;display:none;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--n1)}
+.mini button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:50px;padding:6px 14px;font-weight:700;font-size:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:90;font-weight:600;max-width:92vw;display:none;text-align:center}
+.load{position:fixed;inset:0;background:#ffffffb3;z-index:95;display:none;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--navy)}
 .load.show{display:flex}
-.login{max-width:440px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.login h2{font-size:22px;margin-bottom:6px}
-.login p{color:var(--sub);margin:0 0 16px;font-size:16px}
-.msg{color:var(--er);font-weight:700;margin-top:10px;min-height:24px}
-.note{font-size:15px;color:var(--sub);background:var(--grb);border-radius:10px;padding:10px 12px;margin-top:10px}
-.lock{font-size:14.5px;color:var(--sub);margin-top:8px}
+.login{max-width:440px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:0 12px 34px rgba(27,37,64,.12)}
+.login h2{font-size:23px;margin-bottom:6px;color:var(--navy)}
+.login p{color:var(--ink2);margin:0 0 16px;font-size:16px}
+.msg{color:var(--red);font-weight:700;margin-top:10px;min-height:24px}
+.note{font-size:15px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.lock{font-size:14.5px;color:var(--ink2);margin-top:8px}
 .viewer{position:fixed;inset:0;background:#000e;z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:10px}
 .viewer.show{display:flex}
 .viewer img{max-width:100%;max-height:85vh;border-radius:8px;background:#fff}
-@media (max-width:700px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1100px){.k6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .k2{grid-template-columns:1fr}
   .acts{grid-template-columns:repeat(2,1fr)}
   .plist{grid-template-columns:1fr}
-  .st b{font-size:28px}
   .kv{grid-template-columns:96px 1fr}
 }
-@media (max-width:560px){.row2{grid-template-columns:1fr}.top{gap:8px}.top h1{font-size:18px}.tbtn{min-height:36px;padding:5px 10px;font-size:14px}.who{font-size:14px}}
+@media (max-width:600px){
+  header{position:static}
+  .hd .sp{display:none}
+  .whobox{width:100%;justify-content:flex-end}
+  .whobox #who{margin-right:auto}
+  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:10px -2px;padding:0 2px 2px}.filters::-webkit-scrollbar{display:none}
+  .iss{flex-wrap:wrap}.iss .bx{flex:1 1 calc(100% - 90px)}.iss>button{margin-left:auto}
+  #pbar{height:30px;font-size:13px;padding:0 12px}
+  .hd{padding:8px 12px;gap:8px}
+  .brand h1{font-size:17px}.logo{width:30px;height:30px;font-size:11px;border-radius:7px}.hchip{font-size:12.5px;padding:2px 8px}
+  .hchip.d{display:none}
+  .whobox{font-size:14px;gap:6px}.whobox button{min-height:36px;padding:4px 10px;font-size:14px}
+  nav{padding:0 4px}nav button{padding:10px 12px;font-size:16px;min-height:46px}
+  main{padding:12px 10px 90px}
+  .bar h2{font-size:21px}
+  .k6{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi{padding:11px 12px}.kpi .vl{font-size:30px}.kpi .lb{font-size:15px}.kpi .sub{font-size:13.5px}
+  .card{padding:13px 13px}
+  .act{min-height:74px;font-size:18px}
+  .row2{grid-template-columns:1fr}
+  table{font-size:15px}th,td{padding:8px 7px}
+}
+@media print{
+  #pbar,header,nav,.acts,.noprint,.toast{display:none!important}
+  html,body{background:#fff}
+  main{max-width:none;padding:0}
+  .card{break-inside:avoid;border-color:#BFC6D3}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-<div class="top">
-  <h1>UTCA 인사기록카드</h1>
-  <span class="ver" id="ver">v002 · 2026.12.15 07:00</span>
-  <span class="sp"></span>
-  <span class="who" id="who"></span>
-  <button class="tbtn" id="btnAdmin" style="display:none" onclick="openAdmin()">관리</button>
-  <button class="tbtn" id="btnOut" style="display:none" onclick="logout()">로그아웃</button>
-</div>
-<div class="wrap" id="app"></div>
+<div id="pbar">UTCA 업무 플랫폼 · <a href="https://lee1812-oss.github.io/utcamgmt/" target="_top">경영관리 본부로 ↗</a></div>
+<header>
+ <div class="hd">
+  <div class="brand"><div class="logo">UTCA</div><h1>UTCA 인사기록카드</h1></div>
+  <div class="vers"><span class="hchip v" id="ver">v003</span><span class="hchip d" id="dataChip">자료 기준 -</span></div>
+  <div class="sp"></div>
+  <div class="whobox"><span id="who"></span><button id="btnReload" style="display:none" onclick="load()" title="새 자료 받기">새로고침</button><button id="btnOut" style="display:none" onclick="logout()">로그아웃</button></div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main id="app"></main>
 
 <div class="sheet" id="sheet"><div class="panel"><div class="ph"><h2 id="shT"></h2><button class="x" onclick="closeSheet()">닫기</button></div><div class="pb" id="shB"></div></div></div>
 <div class="foot" id="foot"><div class="in2"><button class="go" id="goBtn">저장</button></div></div>
 <div class="toast" id="toast"></div>
 <div class="load" id="load">저장하는 중입니다…</div>
 <div class="viewer" id="viewer" onclick="this.classList.remove('show')"><img id="vimg" alt="서류 사진"><button class="x" style="min-width:120px">닫기</button></div>
-
 <script>
-var APP_VER='v002', APP_BUILT='2026.12.15 07:00';
+var APP_VER='v003', APP_BUILT='2026.12.22 06:25';
 var TK='utca_hrcard_token';
-var S={token:localStorage.getItem(TK)||'',me:null,d:null,view:'all',q:''};
+var S={token:localStorage.getItem(TK)||'',me:null,d:null,view:'all',q:'',tab:'sum',logf:'all',hq:''};
 var DOCK=['여권','비자·I-94','신분증','항공권','사직서','기타'];
-document.getElementById('ver').textContent=APP_VER+' · '+APP_BUILT+' 업데이트';
+/* 본부 안에 들어갔을 때(embed): 머리줄을 얇게. Apps Script 주소는 원래 틀 안에서 열리므로 제외 */
+var EMBED=(!(window.google&&google.script)&&window.self!==window.top)||/[?&]embed=1/.test(location.search);
+if(EMBED)document.body.classList.add('embed');
+document.getElementById('ver').textContent=APP_VER+' · '+APP_BUILT;
+document.getElementById('ver').title='화면 업데이트 시각';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(id){return document.getElementById(id)}
@@ -155,10 +258,11 @@ function call(action,arg){return new Promise(function(res,rej){
 function today(off){var d=new Date(Date.now()+(off||0)*864e5);var t=new Date(d.toLocaleString('en-US',{timeZone:'America/New_York'}));return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 function md(s){if(!s)return'';var p=s.split('-');return p.length===3?Number(p[1])+'/'+Number(p[2]):s}
 function ymd(s){return s?s.replace(/-/g,'.'):''}
+function days(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
 
 /* ---------- 로그인 ---------- */
 function showLogin(){
-  $('who').textContent='';$('btnOut').style.display='none';$('btnAdmin').style.display='none';
+  $('who').textContent='';$('btnOut').style.display='none';$('btnReload').style.display='none';$('nav').innerHTML='';$('dataChip').textContent='자료 기준 -';
   $('app').innerHTML='<div class="login"><h2>담당자 로그인</h2><p>이름을 고르고 PIN(숫자)을 넣어 주세요. 한 번 로그인하면 이 기기에서는 30일 동안 다시 묻지 않습니다.</p>'+
    '<div class="f" style="border:0;padding:0"><label class="t">이름</label><select id="lgN"><option value="">불러오는 중…</option></select></div>'+
    '<div class="f" style="border:0;padding:0"><label class="t">PIN</label><input class="in" id="lgP" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="숫자 4~8자리"></div>'+
@@ -211,68 +315,194 @@ function build(){
     }
     if(p._away&&p._away.out&&p._away.out>t)p._awaySoon=true;
     p._pend=(d.pending||[]).filter(function(q){return q.name===p.name});
+    p._blank=blanks(p);
   });
   S.P=P;S.list=list;
 }
 function isOn(p){return p.status!=='퇴사'}
 function ym(){return today().slice(0,7)}
-function counts(){var L=S.list,m=ym();return{all:L.filter(isOn).length,away:L.filter(function(p){return isOn(p)&&p._away&&!p._awaySoon}).length,jn:L.filter(function(p){return(p.join||'').slice(0,7)===m}).length,lv:L.filter(function(p){return(p.leave||'').slice(0,7)===m}).length}}
+function coOf(p){var c=String(p.co||'').toUpperCase();return c.indexOf('GTC')>=0?'GTC':c.indexOf('UTCA')>=0?'UTCA':''}
+function isAway(p){return isOn(p)&&p._away&&!p._awaySoon}
+/* 빈칸(확인 필요): 값을 짐작해 채우지 않고 「확인 필요」로만 보여 준다 */
+function blanks(p){var b=[];if(!coOf(p))b.push('회사');if(!p.title)b.push('직급·직종');if(!p.join)b.push('입사일');if(!(p.site||p.country))b.push('근무지');
+  if(!p.visa&&!/한국/.test((p.country||'')+(p.site||'')))b.push('비자 종류');return b}
+function needChk(p){return isOn(p)&&(p._blank.length>0||p.status==='확인 필요')}
+function counts(){var L=S.list,m=ym();return{all:L.filter(isOn).length,away:L.filter(isAway).length,jn:L.filter(function(p){return(p.join||'').slice(0,7)===m}).length,lv:L.filter(function(p){return(p.leave||'').slice(0,7)===m}).length}}
 function stTag(p){
   if(p.status==='퇴사')return'<span class="tag t-gr">퇴사 '+md(p.leave)+'</span>';
   if(p._away)return p._awaySoon?'<span class="tag t-in">출국 예정 '+md(p._away.out)+'</span>':'<span class="tag t-in">휴가 출국 중 '+md(p._away.out)+'~</span>';
   if(p.status==='확인 필요')return'<span class="tag t-wa">확인 필요</span>';
   return'<span class="tag t-ok">재직</span>';
 }
+function coTag(p){var c=coOf(p);return c==='UTCA'?'<span class="tag co-U">UTCA</span>':c==='GTC'?'<span class="tag co-G">GTC</span>':'<span class="tag co-N">회사 미정</span>'}
 function entTag(e){
   var m={'반영 대기':'t-wa','반영':'t-ok','확인 필요':'t-er','취소':'t-gr','기록만':'t-in'};
   var t={'반영 대기':'반영 대기','반영':'반영 완료','확인 필요':'확인 필요','취소':'취소','기록만':'기록'};
   return'<span class="tag '+(m[e.status]||'t-gr')+'">'+esc(t[e.status]||e.status)+'</span>';
 }
+/* 출처(source) 글로 풀기: 인사 원본 이력의 source는 {at, room, from, text} 묶음 */
+function srcText(s){
+  if(!s)return'';if(typeof s==='string')return s;
+  var a=[s.at,s.room||s.file||s.where,s.from||s.by].filter(Boolean).join(' · ');
+  var t=s.text||s.memo||'';
+  if(!a&&!t){try{return Object.keys(s).map(function(k){return s[k]}).filter(Boolean).join(' · ')}catch(e){return''}}
+  return a+(t?(a?' — ':'')+'「'+t+'」':'');
+}
+function fv(v){return v&&typeof v==='object'?srcText(v):v}
+function srcBox(label,txt){return txt?'<div class="src"><b>'+esc(label||'근거')+'</b>'+esc(txt)+'</div>':''}
+function entSrc(e){return'입력번호 '+e.id+' · 입력 '+e.by+' · '+e.at+' (한국 시각)'}
+/* 입사·퇴사 근거: 앱 입력 → 원본 반영 이력(관리자) → 인사 원본 */
+function whySrc(p,kind){
+  var e=p._ent.filter(function(x){return x.kind===kind&&x.status!=='취소'}).slice(-1)[0];
+  if(e)return'앱 입력 · '+entSrc(e)+(e.status==='반영 대기'?' · 원본 반영 대기':'');
+  var re=kind==='입사'?/입사/:/퇴사/;
+  var h=(S.d.history||[]).filter(function(x){return x.name===p.name&&re.test(x.field||'')}).slice(-1)[0];
+  if(h)return'원본 이력 #'+h.no+' · '+srcText(h.source);
+  return'인사 원본(관리시트) '+(S.d.masterUpdated||'');
+}
 
-/* ---------- 첫 화면 ---------- */
+/* ---------- 탭 ---------- */
+function tabs(){var ad=S.me&&S.me.role==='admin';var T=[['sum','요약'],['in','입력하기'],['ppl','직원 명단'],['log','입력 기록'],['chk','확인 필요']];if(ad){T.push(['hist','반영 이력']);T.push(['admin','관리'])}return T}
+function go(t,view){S.tab=t;if(view)S.view=view;try{sessionStorage.setItem('utca_hrcard_tab',t)}catch(e){}render();window.scrollTo(0,0)}
+function goPpl(v){S.q='';go('ppl',v)}
+function chkCount(){var a=S.list.filter(needChk).length,b=S.d.entries.filter(function(e){return e.status==='확인 필요'}).length,c=(S.d.pending||[]).length;return{ppl:a,ent:b,pend:c}}
 function render(){
-  var me=S.me;$('who').textContent=me.name+(me.role==='admin'?' (관리자)':'');$('btnOut').style.display='';$('btnAdmin').style.display=me.role==='admin'?'':'none';
-  var c=counts(),v=S.view;
-  var h='<div class="basis">명단 기준: 인사 원본 '+esc(S.d.masterUpdated||'-')+' · 입력은 바로 보이고, 원본에는 10분 안에 반영됩니다</div>';
-  h+='<div class="stats">'+
-   st('all','재직',c.all)+st('away','휴가 출국 중',c.away)+st('jn','이번 달 입사',c.jn)+st('lv','이번 달 퇴사',c.lv)+'</div>';
-  h+='<div class="acts">'+
+  var me=S.me;$('who').textContent=me.name+(me.role==='admin'?' (관리자)':'');$('btnOut').style.display='';$('btnReload').style.display='';
+  $('dataChip').textContent='자료 기준 '+(S.d.masterUpdated||'-');
+  if(!tabs().some(function(x){return x[0]===S.tab}))S.tab='sum';
+  var cc=chkCount();
+  $('nav').innerHTML=tabs().map(function(x){var nb=x[0]==='chk'&&(cc.ppl+cc.ent)?'<span class="nb">'+(cc.ppl+cc.ent)+'</span>':'';return'<button class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+nb+'</button>'}).join('');
+  var f={sum:vSum,'in':vIn,ppl:vPpl,log:vLog,chk:vChk,hist:vHist,admin:vAdmin}[S.tab]||vSum;
+  $('app').innerHTML=f();
+  if(S.tab==='ppl'&&S._focus){var q=$('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}S._focus=false}
+}
+function bar(t,right){return'<div class="bar"><h2>'+t+'</h2><span class="sp"></span>'+(right||'')+'</div>'}
+function acts(){return'<div class="acts">'+
    '<button class="act a1" onclick="formJoin()">신규 입사<small>사진 첨부</small></button>'+
    '<button class="act a2" onclick="formLeave()">퇴사<small>퇴사일 입력</small></button>'+
    '<button class="act a3" onclick="formOut()">휴가 출국<small>출국일·복귀 예정</small></button>'+
-   '<button class="act a4" onclick="formBack()">휴가 복귀<small>복귀일 입력</small></button></div>';
-  var L=S.list.filter(function(p){
-    if(v==='all'&&!isOn(p))return false;
-    if(v==='away'&&!(isOn(p)&&p._away&&!p._awaySoon))return false;
-    if(v==='jn'&&(p.join||'').slice(0,7)!==ym())return false;
-    if(v==='lv'&&(p.leave||'').slice(0,7)!==ym())return false;
-    if(v==='left'&&isOn(p))return false;
+   '<button class="act a4" onclick="formBack()">휴가 복귀<small>복귀일 입력</small></button></div>'}
+function kpi(cls,lb,val,unit,sub,on,extra){return'<button class="card kpi '+cls+'" onclick="'+on+'">'+(extra||'')+'<div class="lb">'+lb+'</div><div class="vl">'+val+'<small>'+unit+'</small></div><div class="sub">'+sub+'</div></button>'}
+
+/* ---------- 요약 ---------- */
+function vSum(){
+  var L=S.list,m=ym(),t=today(),c=counts(),cc=chkCount(),ad=S.me.role==='admin';
+  var on=L.filter(isOn),u=on.filter(function(p){return coOf(p)==='UTCA'}),g=on.filter(function(p){return coOf(p)==='GTC'}),nc=on.length-u.length-g.length;
+  var soon=L.filter(function(p){return isOn(p)&&p._awaySoon}).length;
+  var h=bar('요약','<span class="basis">명단 기준: 인사 원본 '+esc(S.d.masterUpdated||'-')+' · 앱 입력은 바로 보이고 원본에는 10분 안에 반영됩니다</span>');
+  h+='<div class="grid k6">'+
+   kpi('','UTCA 재직',u.length,'명','전체 재직 '+on.length+'명 중',"goPpl('utca')",'<span class="tag co-U co">UTCA</span>')+
+   kpi('','GTC 재직',g.length,'명',nc?'회사 미정 '+nc+'명 별도':'회사 미정 없음',"goPpl('gtc')",'<span class="tag co-G co">GTC</span>')+
+   kpi(c.jn?'g':'','이번 달 입사',c.jn,'명',Number(m.slice(5))+'월 · 첫 출근일 기준',"goPpl('jn')")+
+   kpi('','이번 달 퇴사',c.lv,'명',Number(m.slice(5))+'월 · 마지막 근무일 기준',"goPpl('lv')")+
+   kpi('','휴가 중',c.away,'명',soon?'출국 예정 '+soon+'명':'출국 예정 없음',"goPpl('away')")+
+   kpi(cc.ppl+cc.ent?'w':'g','확인 필요',cc.ppl,'명','빈칸 있는 재직자'+(cc.ent?' · 입력 확인 '+cc.ent+'건':''),"go('chk')")+
+  '</div>';
+  h+='<div class="card gap"><h3>바로 입력 <small>현장에서 휴대폰으로 넣는 4가지</small></h3>'+acts()+'</div>';
+  /* 주의·할 일 */
+  var I=[];
+  L.forEach(function(p){if(isAway(p)&&p._away.plan&&p._away.plan<t)I.push(['t-er','위험',p.name+' 복귀 예정일('+ymd(p._away.plan)+')이 지났습니다','복귀했으면 「휴가 복귀」를 넣어 주세요',"formBack('"+p.id+"')",'복귀 입력'])});
+  S.d.entries.filter(function(e){return e.status==='확인 필요'}).forEach(function(e){I.push(['t-er','확인 필요',e.name+' '+e.kind+' 입력이 원본에 자동 반영되지 않았습니다',(e.result||'')+' · '+entSrc(e),"go('chk')",'보기'])});
+  L.forEach(function(p){if(!isOn(p))return;[['passExp','여권'],['visaExp','비자']].forEach(function(k){var x=p._x[k[0]];if(!x)return;var n=days(t,x);if(n<=90)I.push([n<0?'t-er':'t-wa',n<0?'만료':'주의',p.name+' '+k[1]+' 만료 '+ymd(x)+(n<0?' (이미 지남)':' ('+n+'일 남음)'),'갱신했으면 「정보 고치기」로 새 만료일을 넣어 주세요',"openPerson('"+p.id+"')",'카드 열기'])})});
+  L.forEach(function(p){if(p._new)I.push(['t-wa','반영 대기',p.name+' 새 입사가 원본에 반영되기를 기다립니다','10분마다 자동 반영 · 같은 이름이 있으면 확인 필요로 넘어갑니다',"openPerson('"+p.id+"')",'카드 열기'])});
+  L.forEach(function(p){if(isOn(p)&&p._awaySoon)I.push(['t-in','참고',p.name+' 출국 예정 '+ymd(p._away.out),p._away.plan?'복귀 예정 '+ymd(p._away.plan):'복귀 예정일 미정',"openPerson('"+p.id+"')",'카드 열기'])});
+  if(cc.ppl)I.push(['t-wa','빈칸','재직자 '+cc.ppl+'명에게 빈칸이 있습니다','회사·직급·입사일·근무지·비자 중 빈 곳 · 짐작해 채우지 말고 확인 후 입력',"go('chk')",'목록 보기']);
+  if(ad&&cc.pend)I.push(['t-wa','원본 확인',"인사 원본 확인 대기 "+cc.pend+'건','이사님·대표님 확인이 필요한 항목 (관리자만 보임)',"go('chk')",'목록 보기']);
+  h+='<div class="grid k2 gap"><div class="col"><div class="card"><h3>주의·할 일 <small>'+I.length+'건</small></h3>'+(I.length?I.map(function(x){return'<div class="iss"><span class="tag '+x[0]+'">'+x[1]+'</span><div class="bx"><div class="tt">'+esc(x[2])+'</div><div class="dd">'+esc(x[3])+'</div></div><button onclick="'+x[4]+'">'+x[5]+'</button></div>'}).join(''):'<div class="empty"><span class="tag t-ok">완료</span> 오늘 챙길 일이 없습니다</div>')+'</div>';
+  var LEFT2='';
+  /* 회사별 현황 */
+  var R=[['UTCA','utca'],['GTC','gtc'],['','nco']];
+  function row(nm,F,v){var o=F.filter(isOn);return'<tr class="click" onclick="goPpl(\''+v+'\')"><td>'+nm+'</td><td class="n">'+o.length+'</td><td class="n">'+o.filter(isAway).length+'</td><td class="n">'+F.filter(function(p){return(p.join||'').slice(0,7)===m}).length+'</td><td class="n">'+F.filter(function(p){return(p.leave||'').slice(0,7)===m}).length+'</td><td class="n">'+o.filter(needChk).length+'</td></tr>'}
+  var RIGHT='<div class="card"><h3>회사별 현황 <small>'+Number(m.slice(5))+'월 · 줄을 누르면 명단</small></h3><div class="tw"><table><thead><tr><th>회사</th><th class="n">재직</th><th class="n">휴가 중</th><th class="n">이번 달 입사</th><th class="n">이번 달 퇴사</th><th class="n">빈칸</th></tr></thead><tbody>'+
+   R.map(function(r){return row(r[0]?'<span class="tag '+(r[0]==='UTCA'?'co-U':'co-G')+'">'+r[0]+'</span>':'<span class="tag co-N">회사 미정</span>',L.filter(function(p){return coOf(p)===r[0]}),r[1])}).join('')+
+   '<tr class="tot click" onclick="goPpl(\'all\')"><td>합계</td><td class="n">'+on.length+'</td><td class="n">'+c.away+'</td><td class="n">'+c.jn+'</td><td class="n">'+c.lv+'</td><td class="n">'+cc.ppl+'</td></tr></tbody></table></div>'+
+   '<div class="note">회사 미정은 계약 회사가 자료로 분명하지 않은 사람입니다(인사 원본 규칙: 미정이면 UTCA로 반영). 빈칸 숫자는 빈 칸 수가 아니라 사람 수입니다.</div></div>';
+  /* 이번 달 입사·퇴사 + 최근 입력 */
+  var J=L.filter(function(p){return(p.join||'').slice(0,7)===m}).map(function(p){return['입사',p,p.join]}).concat(L.filter(function(p){return(p.leave||'').slice(0,7)===m}).map(function(p){return['퇴사',p,p.leave]}));
+  J.sort(function(a,b){return a[2]<b[2]?1:-1});
+  h+='<div class="card"><h3>이번 달 입사·퇴사 <small>'+J.length+'명 · 근거 함께</small></h3>'+(J.length?J.map(function(x){var p=x[1];return'<div class="iss"><span class="tag '+(x[0]==='입사'?'t-ok':'t-gr')+'">'+x[0]+' '+md(x[2])+'</span><div class="bx"><div class="tt">'+esc(p.name)+' '+coTag(p)+'</div><div class="dd">'+esc([p.title,p.site||p.country].filter(Boolean).join(' · ')||'정보 입력 전')+'</div>'+srcBox('근거',whySrc(p,x[0]))+'</div><button onclick="openPerson(\''+p.id+'\')">카드</button></div>'}).join(''):'<div class="empty">이번 달 입사·퇴사가 없습니다</div>')+'</div></div>';
+  var E=S.d.entries.slice().reverse().slice(0,5);
+  h+='<div class="col">'+RIGHT+'<div class="card"><h3>최근 입력 <small>최근 '+E.length+'건</small><span class="sp"></span><button class="chip" onclick="go(\'log\')">전체 보기</button></h3><div class="elist">'+(E.length?E.map(erow).join(''):'<div class="empty">아직 입력이 없습니다. 위 「바로 입력」으로 시작하세요.</div>')+'</div></div></div>';
+  return h;
+}
+/* ---------- 입력하기 ---------- */
+function vIn(){
+  var h=bar('입력하기','<span class="basis">누르면 입력 화면이 열립니다 · 저장하면 바로 명단에 보입니다</span>');
+  h+='<div class="card">'+acts()+'</div>';
+  h+='<div class="card gap"><h3>입력 순서</h3><div class="iss"><span class="tag t-in">1</span><div class="bx"><div class="tt">위 버튼 중 하나를 누릅니다</div><div class="dd">퇴사·휴가는 직원 이름을 넣으면 바로 찾습니다</div></div></div>'+
+   '<div class="iss"><span class="tag t-in">2</span><div class="bx"><div class="tt">날짜를 넣습니다</div><div class="dd">「오늘·어제·내일」 버튼으로 한 번에 넣을 수 있습니다 (미국 동부 날짜 기준)</div></div></div>'+
+   '<div class="iss"><span class="tag t-in">3</span><div class="bx"><div class="tt">서류가 있으면 사진을 찍어 붙이고 저장합니다</div><div class="dd">인사 원본에는 10분 안에 자동 반영 · 애매하면 「확인 필요」로 남습니다</div></div></div>'+
+   '<div class="note">🔒 주민번호·계좌·전화·주소는 이 앱에 적지 않습니다. 주민번호가 있는 서류는 사진으로만 올리고, 사진은 관리자만 볼 수 있습니다.</div></div>';
+  return h;
+}
+/* ---------- 직원 명단 ---------- */
+var VIEWS=[['all','재직 전체'],['utca','UTCA'],['gtc','GTC'],['nco','회사 미정'],['away','휴가 중'],['jn','이번 달 입사'],['lv','이번 달 퇴사'],['blank','빈칸 있음'],['left','퇴사자']];
+function viewOk(p,v){var m=ym();
+  if(v==='all')return isOn(p);if(v==='utca')return isOn(p)&&coOf(p)==='UTCA';if(v==='gtc')return isOn(p)&&coOf(p)==='GTC';if(v==='nco')return isOn(p)&&!coOf(p);
+  if(v==='away')return isAway(p);if(v==='jn')return(p.join||'').slice(0,7)===m;if(v==='lv')return(p.leave||'').slice(0,7)===m;if(v==='blank')return needChk(p);if(v==='left')return!isOn(p);return true}
+function pplFiltered(){var v=S.view;var L=S.list.filter(function(p){
+    if(!viewOk(p,v))return false;
     if(S.q){var s=(p.name+' '+p.title+' '+p.site+' '+p.country+' '+p.co+' '+(p._x.eng||'')).toLowerCase();if(s.indexOf(S.q.toLowerCase())<0)return false}
     return true});
-  L.sort(function(a,b){return (a._new?0:1)-(b._new?0:1)||a.name.localeCompare(b.name,'ko')});
-  h+='<div class="sec"><h2>직원 찾기 <span class="cnt">'+L.length+'명</span></h2><input class="search" id="q" placeholder="이름·현장·직급으로 찾기" value="'+esc(S.q)+'" oninput="S.q=this.value;renderList()">'+
-   '<div class="filters">'+fc('all','재직 전체')+fc('away','휴가 출국 중')+fc('jn','이번 달 입사')+fc('lv','이번 달 퇴사')+fc('left','퇴사자')+'</div><div class="plist" id="plist">'+plist(L)+'</div></div>';
-  var E=S.d.entries.slice().reverse().slice(0,12);
-  h+='<div class="sec"><h2>최근 입력 <span class="cnt">최근 '+E.length+'건</span></h2><div class="elist">'+(E.length?E.map(erow).join(''):'<div class="note">아직 입력이 없습니다. 위 큰 버튼으로 시작하세요.</div>')+'</div></div>';
-  $('app').innerHTML=h;
+  L.sort(function(a,b){return (a._new?0:1)-(b._new?0:1)||a.name.localeCompare(b.name,'ko')});return L}
+function vPpl(){
+  if(!VIEWS.some(function(x){return x[0]===S.view}))S.view='all';
+  var L=pplFiltered();
+  var h=bar('직원 명단','<span class="basis" id="pcnt">'+L.length+'명</span>');
+  h+='<div class="card"><input class="search" id="q" placeholder="이름·현장·직급으로 찾기" value="'+esc(S.q)+'" oninput="S.q=this.value;renderList()">'+
+   '<div class="filters">'+VIEWS.map(function(x){var n=S.list.filter(function(p){return viewOk(p,x[0])}).length;return'<button class="chip'+(S.view===x[0]?' on':'')+'" onclick="S.view=\''+x[0]+'\';render()">'+x[1]+'<span class="c">'+n+'</span></button>'}).join('')+'</div>'+
+   '<div class="plist" id="plist">'+plist(L)+'</div></div>';
+  return h;
 }
-function st(k,t,n){return'<button class="st'+(S.view===k?' on':'')+'" onclick="S.view=\''+k+'\';render()"><b>'+n+'</b><span>'+t+'</span></button>'}
-function fc(k,t){return'<button class="chip'+(S.view===k?' on':'')+'" onclick="S.view=\''+k+'\';render()">'+t+'</button>'}
-function renderList(){var y=window.scrollY;render();var q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);window.scrollTo(0,y)}
-function plist(L){if(!L.length)return'<div class="note">해당하는 직원이 없습니다.</div>';return L.map(function(p){
-  return'<button class="pc" onclick="openPerson(\''+p.id+'\')"><span class="nm">'+esc(p.name)+' '+stTag(p)+(p._new?'<span class="tag t-wa">새 입사 · 반영 대기</span>':'')+(p._docs.length?'<span class="tag t-in">서류 '+p._docs.length+'</span>':'')+'</span><span class="mt">'+esc([p.co,p.title,p.site||p.country].filter(Boolean).join(' · ')||'정보 입력 전')+(p.join?' · 입사 '+ymd(p.join):'')+'</span></button>'}).join('')}
+function renderList(){var L=pplFiltered();$('plist').innerHTML=plist(L);$('pcnt').textContent=L.length+'명'}
+function plist(L){if(!L.length)return'<div class="empty">해당하는 직원이 없습니다.</div>';return L.map(function(p){
+  return'<button class="pc" onclick="openPerson(\''+p.id+'\')"><span class="nm">'+esc(p.name)+' '+coTag(p)+stTag(p)+(p._new?'<span class="tag t-wa">새 입사 · 반영 대기</span>':'')+(p._docs.length?'<span class="tag t-in">서류 '+p._docs.length+'</span>':'')+'</span><span class="mt">'+esc([p.title,p.site||p.country].filter(Boolean).join(' · ')||'정보 입력 전')+(p.join?' · 입사 '+ymd(p.join):'')+'</span>'+(isOn(p)&&p._blank.length?'<span class="bk">빈칸(확인 필요): '+esc(p._blank.join(', '))+'</span>':'')+'</button>'}).join('')}
+/* ---------- 입력 기록 ---------- */
 function erow(e){
   var d=e._d||{},t='';
   if(e.kind==='입사')t='입사일 '+ymd(d.join)+(d.site?' · '+d.site:'');
-  if(e.kind==='퇴사')t='퇴사일 '+ymd(d.leave);
+  if(e.kind==='퇴사')t='퇴사일 '+ymd(d.leave)+(d.reason?' · '+d.reason:'');
   if(e.kind==='출국')t='출국 '+ymd(d.out)+(d.plan?' · 복귀 예정 '+ymd(d.plan):'');
   if(e.kind==='복귀')t='복귀 '+ymd(d.back);
-  if(e.kind==='정보수정')t='정보 고침';
+  if(e.kind==='정보수정')t='정보 고침: '+Object.keys(d).map(function(k){return{eng:'영문 이름',title:'직급',site:'근무지',country:'파견국',visa:'비자',join:'입사일',passExp:'여권 만료',visaExp:'비자 만료',co:'회사'}[k]||k}).join(', ');
   if(e.kind==='서류')t='서류 사진 '+(d.count||'')+'장';
-  var can=S.me.role==='admin'&&e.status==='반영 대기';
-  return'<div class="er"><div class="k">'+esc(e.kind)+'</div><div class="b"><div class="l1">'+esc(e.name)+' '+entTag(e)+'</div><div class="l2">'+esc(t)+'</div><div class="l2">입력 '+esc(e.by)+' · '+esc(e.at)+' (한국 시각)'+(e.result?'<br>'+esc(e.result):'')+'</div></div>'+(can?'<button class="chip" onclick="cancelE(\''+e.id+'\')">취소</button>':'')+'</div>';
+  var ad=S.me.role==='admin',can=ad&&e.status==='반영 대기';
+  return'<div class="er"><div class="k">'+esc(e.kind)+'</div><div class="b"><div class="l1">'+esc(e.name)+' '+entTag(e)+'</div><div class="l2">'+esc(t)+'</div>'+
+   srcBox('근거',entSrc(e))+(e.result?'<div class="l2">처리 결과: '+esc(e.result)+(e.doneAt?' ('+esc(e.doneAt)+')':'')+'</div>':'')+(ad&&e.memo?'<div class="l2">메모: '+esc(e.memo)+'</div>':'')+
+   '</div>'+(can?'<button class="chip" onclick="cancelE(\''+e.id+'\')">취소</button>':'')+'</div>';
 }
-function cancelE(id){if(!confirm('이 입력을 취소할까요? (원본에 아직 반영 전인 것만 취소됩니다)'))return;busy(true);call('cancel',{id:id}).then(function(r){busy(false);if(!r.ok)return toast(r.err);toast('취소했습니다');closeSheet();load()}).catch(function(e){busy(false);toast(e.message)})}
+var LOGF=[['all','전체'],['반영 대기','반영 대기'],['확인 필요','확인 필요'],['반영','반영 완료'],['기록만','기록'],['취소','취소']];
+function vLog(){
+  var A=S.d.entries.slice().reverse(),E=A.filter(function(e){return S.logf==='all'||e.status===S.logf});
+  var h=bar('입력 기록','<span class="basis">앱으로 넣은 입사·퇴사·휴가·정보 고침 · 최근 400건</span>');
+  h+='<div class="card"><div class="filters" style="margin-top:0">'+LOGF.map(function(x){var n=x[0]==='all'?A.length:A.filter(function(e){return e.status===x[0]}).length;return'<button class="chip'+(S.logf===x[0]?' on':'')+'" onclick="S.logf=\''+x[0]+'\';render()">'+x[1]+'<span class="c">'+n+'</span></button>'}).join('')+'</div>'+
+   '<div class="elist">'+(E.length?E.map(erow).join(''):'<div class="empty">해당하는 입력이 없습니다.</div>')+'</div></div>';
+  return h;
+}
+/* ---------- 확인 필요 ---------- */
+function vChk(){
+  var ad=S.me.role==='admin',B=S.list.filter(needChk).sort(function(a,b){return b._blank.length-a._blank.length||a.name.localeCompare(b.name,'ko')});
+  var EE=S.d.entries.filter(function(e){return e.status==='확인 필요'}).reverse();
+  var h=bar('확인 필요','<span class="basis">빈칸은 짐작해서 채우지 않습니다 · 확인한 값만 「정보 고치기」로 넣어 주세요</span>');
+  h+='<div class="card"><h3>빈칸 있는 재직자 <small>'+B.length+'명</small></h3>'+(B.length?'<div class="tw"><table><thead><tr><th>이름</th><th>회사</th><th>빈칸(확인 필요)</th><th>지금 기록</th><th></th></tr></thead><tbody>'+
+   B.map(function(p){return'<tr><td><b>'+esc(p.name)+'</b><br>'+stTag(p)+'</td><td>'+coTag(p)+'</td><td><span class="tag t-wa">'+p._blank.length+'칸</span> '+esc(p._blank.join(', '))+'</td><td>'+esc([p.title,p.site||p.country,p.join?'입사 '+ymd(p.join):''].filter(Boolean).join(' · ')||'-')+'</td><td><button class="chip" onclick="formEdit(\''+p.id+'\')">정보 고치기</button></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty"><span class="tag t-ok">완료</span> 빈칸 있는 재직자가 없습니다</div>')+
+   '<div class="note">회사가 비어 있으면 인사 원본 규칙에 따라 UTCA로 보지만, 계약 회사가 확인되면 「정보 고치기」 메모에 근거를 적어 주세요. 「정보 고치기」 입력은 원본에 자동 반영되지 않고 관리자가 확인합니다.</div></div>';
+  h+='<div class="card gap"><h3>자동 반영 안 된 입력 <small>'+EE.length+'건</small></h3><div class="elist">'+(EE.length?EE.map(erow).join(''):'<div class="empty"><span class="tag t-ok">완료</span> 없습니다</div>')+'</div></div>';
+  if(ad){var Q=(S.d.pending||[]).slice().reverse();
+    h+='<div class="card gap"><h3>인사 원본 확인 대기 <small>'+Q.length+'건 · 관리자만 보임</small></h3>'+(Q.length?'<div class="tw"><table><thead><tr><th>번호</th><th>이름</th><th>확인할 내용</th><th>올린 시각</th></tr></thead><tbody>'+Q.map(function(q){return'<tr><td class="num">'+esc(q.id)+'</td><td><b>'+esc(q.name)+'</b></td><td>'+esc(q.text)+'</td><td class="num">'+esc(q.at)+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">없습니다.</div>')+'</div>'}
+  return h;
+}
+/* ---------- 반영 이력 (관리자) ---------- */
+function vHist(){
+  var H=(S.d.history||[]).slice().reverse(),q=(S.hq||'').toLowerCase();
+  var F=H.filter(function(x){return!q||((x.name||'')+' '+(x.field||'')+' '+srcText(x.source)).toLowerCase().indexOf(q)>=0});
+  var h=bar('인사 원본 반영 이력','<span class="basis">최근 '+H.length+'건 · 각 줄의 「근거」가 바뀐 이유입니다</span>');
+  h+='<div class="card"><input class="search" id="hq" placeholder="이름·항목·근거로 찾기" value="'+esc(S.hq)+'" oninput="S.hq=this.value;histList()"><div id="hlist" class="gap">'+histRows(F)+'</div></div>';
+  return h;
+}
+function histList(){var H=(S.d.history||[]).slice().reverse(),q=(S.hq||'').toLowerCase();$('hlist').innerHTML=histRows(H.filter(function(x){return!q||((x.name||'')+' '+(x.field||'')+' '+srcText(x.source)).toLowerCase().indexOf(q)>=0}))}
+function histRows(F){if(!F.length)return'<div class="empty">해당하는 이력이 없습니다.</div>';
+  return'<div class="tw"><table><thead><tr><th class="n">번호</th><th>반영 시각</th><th>이름</th><th>항목</th><th>바뀐 내용</th></tr></thead><tbody>'+F.slice(0,300).map(function(x){return'<tr><td class="n">#'+esc(x.no)+'</td><td class="num">'+esc(x.at)+'</td><td style="min-width:92px"><b>'+esc(x.name)+'</b></td><td class="nw">'+esc(x.field)+'</td><td>'+esc(fv(x.before)||'(없음)')+' → <b>'+esc(fv(x.after))+'</b>'+srcBox('근거',srcText(x.source))+'</td></tr>'}).join('')+'</tbody></table></div>'}
 
 /* ---------- 겹침 화면 ---------- */
 function openSheet(t,html,goText,goFn){$('shT').textContent=t;$('shB').innerHTML=html;$('sheet').classList.add('show');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
@@ -423,45 +653,51 @@ function send(arg,okMsg){
   call('submit',arg).then(function(r){busy(false);$('goBtn').disabled=false;if(!r.ok)return toast(r.err,4000);closeSheet();toast(okMsg+(r.docs?' (사진 '+r.docs+'장)':''));load()}).catch(function(e){busy(false);$('goBtn').disabled=false;toast(e.message,4000)});
 }
 
+
 /* ---------- 개인 카드 ---------- */
 function openPerson(id){
   var p=S.P[id];if(!p)return;var ad=S.me.role==='admin';
-  var h='<div class="f"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="font-size:24px">'+esc(p.name)+'</h2>'+stTag(p)+(p._new?'<span class="tag t-wa">새 입사 · 반영 대기</span>':'')+'</div><dl class="kv">'+
+  var h='<div class="f"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h2 style="font-size:24px">'+esc(p.name)+'</h2>'+coTag(p)+stTag(p)+(p._new?'<span class="tag t-wa">새 입사 · 반영 대기</span>':'')+'</div><dl class="kv">'+
    kv('영문 이름',p._x.eng)+kv('회사',p.co)+kv('직급·직종',p.title)+kv('파견국',p.country)+kv('근무지',p.site)+kv('비자',p.visa)+
    kv('입사일',ymd(p.join))+kv('퇴사일',ymd(p.leave))+kv('여권 만료',ymd(p._x.passExp))+kv('비자 만료',ymd(p._x.visaExp))+
    kv('휴가 기록',[p.out1?'1차 '+ymd(p.out1)+' → '+(p.back1?ymd(p.back1):'복귀 전'):'',p.out2?'2차 '+ymd(p.out2)+' → '+(p.back2?ymd(p.back2):'복귀 전'):'',].concat(p._ent.filter(function(e){return e.status==='반영 대기'&&(e.kind==='출국'||e.kind==='복귀')}).map(function(e){return e.kind==='출국'?'출국 '+ymd(e._d.out)+(e._d.plan?' (복귀 예정 '+ymd(e._d.plan)+')':'')+' · 반영 대기':'복귀 '+ymd(e._d.back)+' · 반영 대기'})).filter(Boolean).join('<br>'),1)+
-   (ad&&p.note?kv('비고',p.note):'')+'</dl>';
+   (ad&&p.note?kv('비고',p.note):'')+'</dl>'+
+   (isOn(p)&&p._blank.length?'<div class="note" style="background:var(--orangebg);color:var(--orange);font-weight:700">빈칸(확인 필요): '+esc(p._blank.join(', '))+' · 확인한 값만 「정보 고치기」로 넣어 주세요</div>':'')+
+   (p.join?srcBox('입사 근거',whySrc(p,'입사')):'')+(p.leave?srcBox('퇴사 근거',whySrc(p,'퇴사')):'');
   h+='<div class="mini">'+(isOn(p)?(p._away?'<button onclick="closeSheet();formBack(\''+p.id+'\')">휴가 복귀</button>':'<button onclick="closeSheet();formOut(\''+p.id+'\')">휴가 출국</button>')+'<button onclick="closeSheet();formLeave(\''+p.id+'\')">퇴사</button>':'')+'<button onclick="formEdit(\''+p.id+'\')">정보 고치기</button><button onclick="formDoc(\''+p.id+'\')">서류 사진 추가</button></div></div>';
-  if(p._pend&&p._pend.length)h+='<div class="f"><label class="t">확인 필요 (관리자만 보임)</label>'+p._pend.map(function(q){return'<div class="note" style="margin-top:6px"><span class="tag t-wa">'+esc(q.id)+'</span> '+esc(q.text)+'</div>'}).join('')+'</div>';
+  if(p._pend&&p._pend.length)h+='<div class="f"><label class="t">확인 필요 (관리자만 보임)</label>'+p._pend.map(function(q){return'<div class="note" style="margin-top:6px"><span class="tag t-wa">'+esc(q.id)+'</span> '+esc(q.text||'(내용 없음 · 원본에서 확인)')+'</div>'}).join('')+'</div>';
   h+='<div class="f"><label class="t">서류 사진 <span class="cnt" style="font-weight:600;color:var(--sub)">'+p._docs.length+'장</span></label>'+(p._docs.length?'<div class="elist">'+p._docs.slice().reverse().map(function(x){return'<div class="er"><div class="k">📄</div><div class="b"><div class="l1">'+esc(x.kind)+'</div><div class="l2">'+esc(x.at)+' · 올린 사람 '+esc(x.by)+'</div></div>'+(ad?'<button class="chip" onclick="viewDoc(\''+x.fid+'\')">보기</button>':'<span class="tag t-ok">첨부됨</span>')+'</div>'}).join('')+'</div>':'<div class="note">아직 올린 서류가 없습니다.</div>')+(ad?'':'<div class="lock">🔒 서류 사진은 관리자만 볼 수 있습니다.</div>')+'</div>';
   var E=p._ent.slice().reverse();
   h+='<div class="f"><label class="t">앱 입력 기록</label>'+(E.length?'<div class="elist">'+E.map(erow).join('')+'</div>':'<div class="note">앱으로 입력한 기록이 없습니다.</div>')+'</div>';
   if(ad){var H=(S.d.history||[]).filter(function(x){return x.name===p.name}).slice(-15).reverse();
-    if(H.length)h+='<div class="f"><label class="t">인사 원본 반영 이력 (최근 '+H.length+'건)</label><div class="elist">'+H.map(function(x){return'<div class="er"><div class="k">#'+x.no+'</div><div class="b"><div class="l1">'+esc(x.field)+': '+esc(x.before||'(없음)')+' → '+esc(x.after)+'</div><div class="l2">'+esc(x.at)+' · '+esc(x.source)+'</div></div></div>'}).join('')+'</div></div>'}
+    if(H.length)h+='<div class="f"><label class="t">인사 원본 반영 이력 (최근 '+H.length+'건)</label><div class="elist">'+H.map(function(x){return'<div class="er"><div class="k">#'+esc(x.no)+'</div><div class="b"><div class="l1">'+esc(x.field)+': '+esc(fv(x.before)||'(없음)')+' → '+esc(fv(x.after))+'</div><div class="l2">'+esc(x.at)+'</div>'+srcBox('근거',srcText(x.source))+'</div></div>'}).join('')+'</div></div>'}
   openSheet('인사기록카드',h);
 }
 function kv(k,v,raw){return'<dt>'+k+'</dt><dd>'+(v?(raw?v:esc(v)):'<span style="color:#6B7280;font-weight:500">-</span>')+'</dd>'}
 function viewDoc(fid){busy(true,'사진을 여는 중입니다…');call('doc',{fid:fid}).then(function(r){busy(false);if(!r.ok)return toast(r.err);$('vimg').src='data:'+r.mime+';base64,'+r.b64;$('viewer').classList.add('show')}).catch(function(e){busy(false);toast(e.message)})}
+function cancelE(id){if(!confirm('이 입력을 취소할까요? (원본에 아직 반영 전인 것만 취소됩니다)'))return;busy(true);call('cancel',{id:id}).then(function(r){busy(false);if(!r.ok)return toast(r.err);toast('취소했습니다');closeSheet();load()}).catch(function(e){busy(false);toast(e.message)})}
 
-/* ---------- 관리 ---------- */
-function openAdmin(){
+/* ---------- 관리 (관리자) ---------- */
+function openAdmin(){go('admin')}
+function vAdmin(){
   var d=S.d,U=d.users||[];
-  var h='<div class="f"><label class="t">입력 담당자</label><div class="elist">'+U.map(function(u){return'<div class="er"><div class="k">'+(u.role==='admin'?'관리':'입력')+'</div><div class="b"><div class="l1">'+esc(u.name)+' '+(u.on?'<span class="tag t-ok">사용 중</span>':'<span class="tag t-gr">사용 중지</span>')+'</div><div class="l2">등록 '+esc(u.at)+'</div></div>'+(u.on?'<button class="chip" onclick="uReset(\''+u.id+'\',\''+esc(u.name)+'\')">PIN 다시 정하기</button>'+(u.name!==S.me.name?'<button class="chip" onclick="uOff(\''+u.id+'\',\''+esc(u.name)+'\')">중지</button>':''):'')+'</div>'}).join('')+'</div>'+
+  var h=bar('관리','<span class="basis">입력 담당자와 PIN · 관리자만 보임</span>');
+  h+='<div class="grid k2"><div class="card"><h3>입력 담당자 <small>'+U.filter(function(u){return u.on}).length+'명 사용 중</small></h3><div class="elist">'+U.map(function(u){return'<div class="er"><div class="k">'+(u.role==='admin'?'관리':'입력')+'</div><div class="b"><div class="l1">'+esc(u.name)+' '+(u.on?'<span class="tag t-ok">사용 중</span>':'<span class="tag t-gr">사용 중지</span>')+'</div><div class="l2">등록 '+esc(u.at)+'</div></div>'+(u.on?'<button class="chip" onclick="uReset(\''+u.id+'\',\''+esc(u.name)+'\')">PIN 다시 정하기</button>'+(u.name!==S.me.name?'<button class="chip" onclick="uOff(\''+u.id+'\',\''+esc(u.name)+'\')">중지</button>':''):'')+'</div>'}).join('')+'</div>'+
    '<div style="margin-top:12px" class="row2"><input class="in" id="uN" placeholder="담당자 이름 (예: 최지훈)"><input class="in" id="uP" type="password" inputmode="numeric" maxlength="8" placeholder="PIN 숫자 4~8자리"></div>'+
    '<div class="qd"><label style="display:flex;gap:6px;align-items:center;font-size:16px"><input type="checkbox" id="uA" style="width:22px;height:22px"> 관리자로 (서류 사진 보기·취소 가능)</label></div>'+
    '<button class="go" style="width:100%;margin-top:10px" onclick="uAdd()">담당자 추가</button><div class="note">PIN은 카톡 1:1로 본인에게만 알려 주세요. 단체방에 올리지 마세요.</div></div>';
-  h+='<div class="f"><label class="t">내 PIN 바꾸기</label><div class="row2"><input class="in" id="pO" type="password" inputmode="numeric" maxlength="8" placeholder="지금 PIN"><input class="in" id="pN" type="password" inputmode="numeric" maxlength="8" placeholder="새 PIN"></div><button class="go" style="width:100%;margin-top:10px" onclick="pinCh()">PIN 바꾸기</button></div>';
-  var Q=d.pending||[];
-  h+='<div class="f"><label class="t">인사 원본 확인 필요 <span style="color:var(--sub);font-weight:600">'+Q.length+'건</span></label>'+(Q.length?'<div class="elist">'+Q.slice().reverse().map(function(q){return'<div class="er"><div class="k">'+esc(q.id)+'</div><div class="b"><div class="l1">'+esc(q.name)+'</div><div class="l2">'+esc(q.text)+'</div><div class="l2">'+esc(q.at)+'</div></div></div>'}).join('')+'</div>':'<div class="note">없습니다.</div>')+'</div>';
-  openSheet('관리',h);
+  h+='<div class="card"><h3>내 PIN 바꾸기</h3><div class="row2"><input class="in" id="pO" type="password" inputmode="numeric" maxlength="8" placeholder="지금 PIN"><input class="in" id="pN" type="password" inputmode="numeric" maxlength="8" placeholder="새 PIN"></div><button class="go" style="width:100%;margin-top:10px" onclick="pinCh()">PIN 바꾸기</button>'+
+   '<div class="note">인사 원본 확인 대기 '+(d.pending||[]).length+'건은 「확인 필요」 탭에서 봅니다. <button class="chip" onclick="go(\'chk\')">확인 필요 열기</button></div></div></div>';
+  return h;
 }
 function uAdd(){var n=v('uN'),p=v('uP');if(!n)return toast('이름을 넣어 주세요.');if(!/^\d{4,8}$/.test(p))return toast('PIN은 숫자 4~8자리입니다.');busy(true);call('users',{op:'add',name:n,pin:p,role:$('uA').checked?'admin':'field'}).then(function(r){busy(false);if(!r.ok)return toast(r.err);toast(n+' 담당자를 추가했습니다');reloadAdmin()}).catch(function(e){busy(false);toast(e.message)})}
 function uOff(id,n){if(!confirm(n+' 담당자를 사용 중지할까요? 바로 로그인할 수 없게 됩니다.'))return;busy(true);call('users',{op:'off',id:id}).then(function(r){busy(false);if(!r.ok)return toast(r.err);toast('사용 중지했습니다');reloadAdmin()}).catch(function(e){busy(false);toast(e.message)})}
 function uReset(id,n){var p=prompt(n+' 담당자의 새 PIN (숫자 4~8자리)');if(p==null)return;if(!/^\d{4,8}$/.test(p))return toast('PIN은 숫자 4~8자리입니다.');busy(true);call('users',{op:'reset',id:id,pin:p}).then(function(r){busy(false);toast(r.ok?'PIN을 바꿨습니다':r.err)}).catch(function(e){busy(false);toast(e.message)})}
 function pinCh(){busy(true);call('pin',{old:v('pO'),pin:v('pN')}).then(function(r){busy(false);toast(r.ok?'PIN을 바꿨습니다':r.err)}).catch(function(e){busy(false);toast(e.message)})}
-function reloadAdmin(){call('data').then(function(r){if(r.ok){S.d=r;build();render();openAdmin()}})}
+function reloadAdmin(){call('data').then(function(r){if(r.ok){S.d=r;build();S.tab='admin';render()}})}
 
 /* 시작 */
+try{var _t=sessionStorage.getItem('utca_hrcard_tab');if(_t)S.tab=_t}catch(e){}
 if(S.token)load();else showLogin();
 </script>
 </body>
