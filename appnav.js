@@ -1,4 +1,4 @@
-/* 앱 공통 길잡이 appnav v003 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원)
+/* 앱 공통 길잡이 appnav v004 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원, v004 homeClick 숨은 단추도 누름)
    1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
    2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
    끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
@@ -290,7 +290,10 @@
       if (ov.length && await reach(goal, function () { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true })); })) return;
       /* 나) 그 단계로 들어올 때 누른 것을 다시 누른다 */
       if (t > 0) { var te = findDesc(stack[t].trig); if (te && await reach(goal, function () { te.click(); })) return; }
-      else { var he = findDesc(stack[0].nav); if (he && await reach(goal, function () { he.click(); })) return; }
+      else {
+        if (C.homeClick) { var hk = document.querySelector(C.homeClick); if (hk && await reach(goal, function () { hk.click(); })) return; }
+        var he = findDesc(stack[0].nav); if (he && await reach(goal, function () { he.click(); })) return;
+      }
       /* 다) 화면 안의 ← 뒤로·목록·닫기 단추 */
       var bk = backButtons(document);
       for (var q = 0; q < bk.length; q++) if (await reach(goal, function () { bk[q].click(); })) return;
@@ -360,7 +363,7 @@
   async function homeFix() {
     busy = true;
     try {
-      if (C.homeClick) { var hc = document.querySelector(C.homeClick); if (hc && rectOf(hc)) { hc.click(); await wait(400); } return; }
+      if (C.homeClick) { var hc = document.querySelector(C.homeClick); if (hc) { hc.click(); await wait(400); } return; }
       var html = await (await fetch(location.href, { cache: 'force-cache' })).text();
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var defs = navOf(doc.querySelectorAll(ACT_SEL)).map(navText).filter(Boolean);
@@ -393,7 +396,7 @@
     setTimeout(markTitle, 3500);
     document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
   }
-  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v003' };
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v004' };
   if (document.readyState === 'complete') setTimeout(boot, 300);
   else window.addEventListener('load', function () { setTimeout(boot, 300); });
 })();
