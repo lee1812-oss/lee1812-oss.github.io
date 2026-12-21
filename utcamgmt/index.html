@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1B2540">
+<title>UTCA 경영관리 본부</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--navy:#1B2540;--navy2:#2A3A5E;--navy3:#41557F;--ink:#1A1F2B;--ink2:#3A4252;--line:#D9DEE7;--bg:#F3F5F8;--card:#fff;--soft:#EEF1F6;
+--green:#1E7B4C;--greenbg:#E5F4EC;--orange:#B85E00;--orangebg:#FFF1DF;--red:#B3261E;--redbg:#FCE8E6;--blue:#2457A6;--bluebg:#E7EFFB;--gold:#A87A2A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'IBM Plex Sans KR',system-ui,sans-serif;font-size:17px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3,.ttl{font-family:'IBM Plex Sans KR',Pretendard,sans-serif;text-wrap:balance}
+.num,td.n,.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;cursor:pointer}
+/* 머리 */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hd{display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 14px 'IBM Plex Sans KR';letter-spacing:-.5px}
+.brand h1{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
+.ver{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip.v{background:#fff;color:var(--navy)}
+.chip.d{background:var(--navy3);color:#fff}
+.hd .sp{flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:15px}
+.who button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px;padding:6px 12px;min-height:38px}
+nav{display:flex;gap:4px;padding:0 12px;overflow-x:auto;background:var(--navy2);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:transparent;border:0;color:#C9D3E6;padding:12px 16px;min-height:50px;font-size:16.5px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:#E8C77A}
+main{max-width:1320px;margin:0 auto;padding:18px 16px 60px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{margin:0;font-size:23px;font-weight:700;color:var(--navy)}
+.bar .sp{flex:1}
+select,input{font:inherit;font-size:17px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.btn{min-height:48px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--navy2);background:#fff;color:var(--navy);font-weight:700}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+/* 카드 */
+.grid{display:grid;gap:12px}
+.k5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.k2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media(max-width:520px){.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card h3{margin:0 0 10px;font-size:18.5px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font:500 14px Pretendard;color:var(--ink2)}
+.kpi{cursor:pointer;position:relative;transition:box-shadow .15s}
+.kpi:hover{box-shadow:0 4px 14px rgba(27,37,64,.12)}
+.kpi .lb{font-size:15.5px;font-weight:600;color:var(--ink2)}
+.kpi .vl{font:700 30px 'IBM Plex Sans KR',Pretendard;color:var(--navy);margin:4px 0 2px;letter-spacing:-.5px;white-space:nowrap}
+.kpi .sub{font-size:14.5px;color:var(--ink2)}
+.up{color:var(--red)} .dn{color:var(--blue)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:7px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--greenbg);color:var(--green)} .b-chk{background:var(--orangebg);color:var(--orange)} .b-bad{background:var(--redbg);color:var(--red)} .b-ref{background:var(--bluebg);color:var(--blue)} .b-gray{background:var(--soft);color:var(--ink2)}
+/* 표 */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy);font-weight:700;font-size:15px;white-space:nowrap;position:sticky;top:0}
+td.n,th.n{text-align:right}
+tr.tot td{font-weight:700;background:#F7F8FB;border-top:2px solid var(--navy3)}
+tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
+.empty{padding:18px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink2);text-align:center;background:#FBFCFD}
+.note{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.sec{margin-top:18px}
+.lst{margin:0;padding-left:22px} .lst li{margin:4px 0}
+.iss{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.iss:last-child{border-bottom:0}
+.iss .dt{font:600 14px 'IBM Plex Mono';color:var(--ink2);white-space:nowrap;min-width:84px}
+.iss .tt{font-weight:700}
+.iss .dd{font-size:15px;color:var(--ink2)}
+.src{font-size:13px;color:#59627A}
+.svgc{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.flow{display:flex;gap:8px;flex-wrap:wrap}
+.step{flex:1 1 150px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.step .no{font:700 13px 'IBM Plex Mono';color:var(--navy3)}
+.step .nm{font-weight:700;margin:2px 0 4px}
+/* 로그인 */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#1B2540,#2A3A5E)}
+.lg{background:#fff;border-radius:18px;padding:28px 26px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.lg h1{margin:0 0 4px;color:var(--navy);font-size:24px}
+.lg p{margin:0 0 18px;color:var(--ink2);font-size:15.5px}
+.lg label{display:block;font-weight:700;margin:12px 0 6px}
+.lg input,.lg select{width:100%}
+.lg .btn{width:100%;margin-top:18px;min-height:54px;font-size:18px}
+.err{color:var(--red);font-weight:700;margin-top:10px;min-height:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+#toast.on{opacity:1}
+.hide{display:none!important}
+@media(max-width:600px){header{position:static}.brand h1{font-size:18px}}
+/* 인쇄: A4 세로, 월 집계표 */
+@page{size:A4;margin:9mm}
+@media print{
+ header,nav,.bar .btn,.bar select,.noprint,#toast{display:none!important}
+ body{background:#fff;font-size:12.5px}
+ main{max-width:none;padding:0}
+ .card{border:1px solid #BFC6D3;break-inside:avoid;padding:10px 12px;border-radius:8px}
+ th{position:static} thead{display:table-header-group} tr{break-inside:avoid}
+ .kpi .vl{font-size:21px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .printhead{display:flex!important}
+ .k2{grid-template-columns:1fr 1fr}
+ .k5{grid-template-columns:repeat(5,1fr)}
+}
+.printhead{display:none;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:10px}
+.printhead b{font-size:20px;color:var(--navy)}
+</style>
+</head>
+<body>
+<div id="login" class="hide">
+ <div class="lg">
+  <h1>UTCA 경영관리 본부</h1>
+  <p>(주)유티씨에이솔루션 · (주)지티씨엔지니어링코리아<br>임원 전용 화면입니다. 이름과 PIN으로 들어오세요.</p>
+  <label for="lgName">이름</label><input id="lgName" autocomplete="username" placeholder="예: 이혜영">
+  <label for="lgPin">PIN (숫자 4~8자리)</label><input id="lgPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
+  <button class="btn pri" id="lgBtn">들어가기</button>
+  <div class="err" id="lgErr"></div>
+  <p class="note" style="margin-top:14px">PIN을 5번 틀리면 10분 잠깁니다. 이 기기에서는 30일 동안 로그인이 유지됩니다.</p>
+ </div>
+</div>
+
+<div id="app" class="hide">
+<header>
+ <div class="hd">
+  <div class="brand"><div class="logo">UTCA</div><h1>UTCA 경영관리 본부</h1></div>
+  <div class="ver"><span class="chip v" id="verChip"></span><span class="chip d" id="dataChip">자료 기준 -</span></div>
+  <div class="sp"></div>
+  <div class="who"><span id="whoName"></span><button id="btnReload" title="새 자료 받기">새로고침</button><button id="btnOut">나가기</button></div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+</div>
+<div id="toast"></div>
+
+<script>
+var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
+var APP_VER='v001', APP_BUILT='2026.12.22 03:38', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2400)}
+function isNum(v){return typeof v==='number'&&isFinite(v)}
+function W(v){return isNum(v)?Math.round(v).toLocaleString('ko-KR')+'원':'-'}
+function Wn(v){return isNum(v)?Math.round(v).toLocaleString('ko-KR'):'-'}
+function big(v){if(!isNum(v))return '-';var s=v<0?'−':'',a=Math.abs(v);if(a>=1e8){var e=Math.floor(a/1e8),m=Math.round((a%1e8)/1e4);if(m>=10000){e++;m=0}return s+e+'억'+(m?' '+m.toLocaleString('ko-KR')+'만':'')+'원'}if(a>=1e4)return s+Math.round(a/1e4).toLocaleString('ko-KR')+'만원';return s+Math.round(a).toLocaleString('ko-KR')+'원'}
+function pct(a,b){return isNum(a)&&isNum(b)&&b?(a/b*100):null}
+function P1(v){return isNum(v)?(Math.round(v*10)/10)+'%':'-'}
+function ymLabel(ym){if(!ym)return'-';var p=ym.split('-');return p[0]+'년 '+(+p[1])+'월'}
+function prevYm(ym){var p=ym.split('-').map(Number);p[1]--;if(!p[1]){p[1]=12;p[0]--}return p[0]+'-'+String(p[1]).padStart(2,'0')}
+function sum(a,f){var t=0,h=false;(a||[]).forEach(function(x){var v=f?f(x):x;if(isNum(v)){t+=v;h=true}});return h?t:null}
+function badge(st){var m={'완료':'b-ok','정상':'b-ok','반영':'b-ok','발행':'b-ok','수금':'b-ok','마감':'b-ok','진행':'b-ref','초안':'b-chk','발행전':'b-chk','확인 필요':'b-chk','미마감':'b-chk','일부':'b-chk','결정 필요':'b-bad','미수':'b-bad','미반영':'b-bad','급함':'b-bad','자료 없음':'b-gray'};return '<span class="badge '+(m[st]||'b-gray')+'">'+esc(st)+'</span>'}
+
+/* ---------- 서버 ---------- */
+function call(o){o=o||{};if(S.token&&!o.token)o.token=S.token;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){return{ok:false,err:'서버 응답을 읽지 못했습니다.'}}}).catch(function(){return{ok:false,err:'인터넷 연결을 확인해 주세요.'}})}
+function showLogin(msg){$('app').classList.add('hide');$('login').classList.remove('hide');$('lgErr').textContent=msg||'';var n=LS.getItem('utcamgmt_n');if(n)$('lgName').value=n;setTimeout(function(){(n?$('lgPin'):$('lgName')).focus()},50)}
+function doLogin(){var name=$('lgName').value.trim(),pin=$('lgPin').value.trim();if(!name||!pin){$('lgErr').textContent='이름과 PIN을 넣어 주세요.';return}
+ $('lgBtn').disabled=true;$('lgBtn').textContent='확인 중…';
+ call({op:'login',name:name,pin:pin}).then(function(r){$('lgBtn').disabled=false;$('lgBtn').textContent='들어가기';
+  if(!r.ok){$('lgErr').textContent=r.err||'로그인하지 못했습니다.';return}
+  S.token=r.token;LS.setItem('utcamgmt_t',r.token);LS.setItem('utcamgmt_n',name);$('lgPin').value='';load()})}
+function load(){
+ if(!S.token){showLogin();return}
+ $('main').innerHTML='<div class="empty">자료를 불러오는 중입니다…</div>';
+ call({op:'data'}).then(function(r){
+  if(!r.ok){if(r.err==='login'){LS.removeItem('utcamgmt_t');S.token='';showLogin('다시 로그인해 주세요.')}else{$('main').innerHTML='<div class="empty">'+esc(r.err)+'</div>'}return}
+  S.me=r.me;S.P=r.parts||{};S.users=r.users||null;S.log=r.log||null;S.serverAt=r.serverAt;
+  $('login').classList.add('hide');$('app').classList.remove('hide');
+  $('whoName').textContent=r.me.name+' · '+({admin:'관리',exec:'임원',view:'요약 보기'}[r.me.role]||'');
+  var meta=S.P.meta||{};$('dataChip').textContent='자료 기준 '+(meta.dataAt||'-');
+  var ms=allMonths();if(!S.ym||ms.indexOf(S.ym)<0)S.ym=meta.reportYm&&ms.indexOf(meta.reportYm)>=0?meta.reportYm:ms[ms.length-1];
+  var em=Object.keys((S.P.estimate||{}).months||{}).sort();if(!S.estYm||em.indexOf(S.estYm)<0)S.estYm=em[em.length-1];
+  buildNav();render()})}
+
+/* ---------- 자료 모으기 ---------- */
+function allMonths(){var set={};var P=S.P;
+ function add(o){Object.keys(o||{}).forEach(function(k){if(/^\d{4}-\d{2}$/.test(k))set[k]=1})}
+ add((P.payroll_actual||{}).months);add((P.revenue||{}).months);add((P.expense||{}).personal);add((P.issues||{}).months);add((P.gongsu_monthly||{}).months||P.gongsu_monthly);
+ ['UTCA','GTC'].forEach(function(c){add((((P.ecount||{})[c])||{}).pl)});
+ var a=Object.keys(set).sort();if(!a.length){var d=new Date();a=[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')]}return a}
+function payM(ym){var m=((S.P.payroll_actual||{}).months||{})[ym];if(!m)return null;
+ function g(c){var x=m[c]||{};var gross=sum([x.labor&&x.labor.gross,x.biz&&x.biz.gross]);var tax=sum([x.labor&&sum([x.labor.incomeTax,x.labor.localTax]),x.biz&&x.biz.tax]);var n=sum([x.labor&&x.labor.n,x.biz&&x.biz.n]);var net=sum([x.labor&&x.labor.net,x.biz&&x.biz.net]);return{gross:gross,tax:tax,n:n,net:net,labor:x.labor||{},biz:x.biz||{}}}
+ var u=g('UTCA'),t=g('GTC');var tot=m.total||{};
+ return{UTCA:u,GTC:t,gross:isNum(tot.gross)?tot.gross:sum([u.gross,t.gross]),n:isNum(tot.n)?tot.n:sum([u.n,t.n]),tax:isNum(tot.tax)?tot.tax:sum([u.tax,t.tax]),net:isNum(tot.net)?tot.net:sum([u.net,t.net]),fx:m.fx,note:m.note,src:m.src}}
+function revM(ym){var a=((S.P.revenue||{}).months||{})[ym]||[];var iss=a.filter(function(x){return !!x.issueDate&&x.status!=='발행전'}),pend=a.filter(function(x){return !(x.issueDate&&x.status!=='발행전')&&isNum(x.supplyKRW)});return{list:a,supply:sum(iss,function(x){return x.supplyKRW}),total:sum(iss,function(x){return x.totalKRW}),pending:sum(pend,function(x){return x.supplyKRW}),pendN:pend.length}}
+function plM(ym,c){return((((S.P.ecount||{})[c]||{}).pl)||{})[ym]||null}
+function cashM(ym){var t=null,list=[];['UTCA','GTC'].forEach(function(c){var cs=((S.P.ecount||{})[c]||{}).cash||{};var ks=Object.keys(cs).filter(function(k){return k.slice(0,7)===ym}).sort();if(ks.length){var a=cs[ks[ks.length-1]]||[];a.forEach(function(x){list.push({c:c,d:ks[ks.length-1],a:x})});var s=sum(a.filter(function(x){return !/참고/.test(x.account||'')}),function(x){return x.balanceKRW});if(isNum(s))t=(t||0)+s}});return{total:t,list:list}}
+function expM(ym){var e=((S.P.expense||{}).personal||{})[ym]||null;var cc=((S.P.expense||{}).corpCard||{})[ym]||null;return{p:e,c:cc,total:sum([e&&e.totalKRW,cc&&cc.totalKRW])}}
+function gsM(ym){var g=S.P.gongsu_monthly||{};return(g.months||g)[ym]||null}
+function issM(ym){return((S.P.issues||{}).months||{})[ym]||[]}
+
+/* ---------- 그래프(SVG) ---------- */
+function barChart(rows,series,opt){opt=opt||{};var w=760,h=opt.h||250,pl=64,pr=12,pt=14,pb=34;var max=0;rows.forEach(function(r){series.forEach(function(s){var v=r[s.k];if(isNum(v)&&v>max)max=v})});if(!max)return '<div class="empty">그래프로 그릴 숫자가 아직 없습니다.</div>';
+ var top=niceTop(max);var gw=(w-pl-pr)/rows.length,bw=Math.min(28,(gw-10)/series.length);
+ var s='<svg class="svgc" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opt.label||'그래프')+'">';
+ for(var i=0;i<=4;i++){var y=pt+(h-pt-pb)*(1-i/4);s+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#E3E7EE"/><text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="#5A6377">'+esc(short(top*i/4))+'</text>'}
+ rows.forEach(function(r,ri){var x0=pl+gw*ri+(gw-bw*series.length)/2;series.forEach(function(se,si){var v=r[se.k];if(!isNum(v))return;var bh=(h-pt-pb)*(v/top);s+='<rect x="'+(x0+bw*si)+'" y="'+(h-pb-bh)+'" width="'+(bw-3)+'" height="'+bh+'" rx="3" fill="'+se.c+'"><title>'+esc(r.lb+' '+se.n+' '+W(v))+'</title></rect>'});s+='<text x="'+(pl+gw*ri+gw/2)+'" y="'+(h-12)+'" font-size="13" text-anchor="middle" fill="#3A4252">'+esc(r.lb)+'</text>'});
+ return s+'</svg><div class="legend">'+series.map(function(se){return '<span><i style="background:'+se.c+'"></i>'+esc(se.n)+'</span>'}).join('')+'</div>'}
+function niceTop(m){var p=Math.pow(10,Math.floor(Math.log10(m)));var c=[1,2,2.5,4,5,8,10];for(var i=0;i<c.length;i++){if(c[i]*p>=m)return c[i]*p}return 10*p}
+function short(v){if(v>=1e8)return(Math.round(v/1e7)/10)+'억';if(v===0)return '0';if(v>=1e4)return Math.round(v/1e4).toLocaleString()+'만';return Math.round(v)}
+function lineChart(pts,opt){opt=opt||{};var w=760,h=opt.h||260,pl=64,pr=16,pt=14,pb=30;var vs=[];pts.forEach(function(p){(opt.keys||[]).forEach(function(k){if(isNum(p[k.k]))vs.push(p[k.k])})});if(!vs.length)return '<div class="empty">아직 계산된 날짜가 없습니다.</div>';
+ var max=Math.max.apply(null,vs.concat(opt.ref||0));var top=niceTop(max);var n=opt.days||pts.length;var gx=function(i){return pl+(w-pl-pr)*(n>1?i/(n-1):0)},gy=function(v){return h-pb-(h-pt-pb)*(v/top)};
+ var s='<svg class="svgc" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opt.label||'추이')+'">';
+ for(var i=0;i<=4;i++){var y=pt+(h-pt-pb)*(1-i/4);s+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#E3E7EE"/><text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="12" text-anchor="end" fill="#5A6377">'+esc(short(top*i/4))+'</text>'}
+ if(isNum(opt.ref)){s+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+gy(opt.ref)+'" y2="'+gy(opt.ref)+'" stroke="#A87A2A" stroke-dasharray="6 5" stroke-width="2"/><text x="'+(w-pr)+'" y="'+(gy(opt.ref)-6)+'" font-size="12.5" text-anchor="end" fill="#A87A2A">'+esc(opt.refLb||'')+'</text>'}
+ (opt.keys||[]).forEach(function(k){var d='';pts.forEach(function(p,i){if(isNum(p[k.k]))d+=(d?'L':'M')+gx(i).toFixed(1)+' '+gy(p[k.k]).toFixed(1)});s+='<path d="'+d+'" fill="none" stroke="'+k.c+'" stroke-width="'+(k.w||3)+'" '+(k.dash?'stroke-dasharray="7 5"':'')+'/>'});
+ var stp=Math.ceil(n/10);pts.forEach(function(p,i){var last=i===pts.length-1;if((i%stp===0&&(last||i<pts.length-1-stp/2))||last)s+='<text x="'+gx(i)+'" y="'+(h-10)+'" font-size="12.5" text-anchor="middle" fill="#3A4252">'+esc(String(p.date||'').slice(8)+'일')+'</text>'});
+ return s+'</svg><div class="legend">'+(opt.keys||[]).map(function(k){return '<span><i style="background:'+k.c+'"></i>'+esc(k.n)+'</span>'}).join('')+(isNum(opt.ref)?'<span><i style="background:#A87A2A"></i>'+esc(opt.refLb)+'</span>':'')+'</div>'}
+
+/* ---------- 화면 틀 ---------- */
+var TABS=[['home','경영 요약'],['month','월 집계표'],['est','일별 예상급여'],['pay','인건비 상세'],['ecount','이카운트·월마감'],['issue','이슈·결정'],['src','자료 출처'],['set','설정']];
+function buildNav(){$('nav').innerHTML=TABS.filter(function(t){return t[0]!=='set'||S.me.role==='admin'||true}).map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')}
+$('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.tab=b.dataset.t;buildNav();render();window.scrollTo(0,0);history.replaceState(null,'','#'+S.tab)};
+function monthSel(){return '<select id="ymSel" aria-label="달 고르기">'+allMonths().slice().reverse().map(function(m){return '<option value="'+m+'"'+(m===S.ym?' selected':'')+'>'+ymLabel(m)+'</option>'}).join('')+'</select>'}
+function bindMonth(){var e=$('ymSel');if(e)e.onchange=function(){S.ym=e.value;render()}}
+function render(){var f={home:vHome,month:vMonth,est:vEst,pay:vPay,ecount:vEcount,issue:vIssue,src:vSrc,set:vSet}[S.tab]||vHome;$('main').innerHTML=f();bindMonth();var h=$('main').querySelectorAll('[data-go]');h.forEach(function(x){x.onclick=function(){S.tab=x.dataset.go;buildNav();render();window.scrollTo(0,0)}});if(S.tab==='set')bindSet();if(S.tab==='est')bindEst()}
+
+/* ---------- 1. 경영 요약 ---------- */
+function kpis(ym){var pay=payM(ym)||{},rev=revM(ym),pu=plM(ym,'UTCA'),pg=plM(ym,'GTC'),cash=cashM(ym),ex=expM(ym);
+ var sales=isNum(rev.supply)?rev.supply:sum([pu&&pu.sales,pg&&pg.sales]);var op=sum([pu&&pu.opProfit,pg&&pg.opProfit]);
+ var pending=rev.pending;var g=gsM(ym);var gsTot=g?(isNum((g.totals||{}).totalKRW)?g.totals.totalKRW:sum(g.people,function(x){return x.totalKRW})):null;return{pending:pending,gsTot:gsTot,sales:sales,salesSrc:isNum(rev.supply)?'세금계산서·기성':'이카운트',pay:pay.gross,n:pay.n,op:op,cash:cash.total,exp:ex.total,ratio:pct(pay.gross,sales)}}
+function kcard(lb,v,sub,go,st){return '<div class="card kpi" data-go="'+go+'"><div class="lb">'+lb+(st?' '+badge(st):'')+'</div><div class="vl">'+v+'</div><div class="sub">'+sub+'</div></div>'}
+function diffTxt(a,b){if(!isNum(a)||!isNum(b)||!b)return '지난달 자료 없음';var d=a-b,p=d/Math.abs(b)*100;return '지난달보다 <b class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+big(Math.abs(d))+' ('+(Math.round(Math.abs(p)*10)/10)+'%)</b>'}
+function vHome(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym));var est=curEst();var opn=((S.P.issues||{}).open||[]);
+ var h='<div class="bar"><h2>경영 요약</h2>'+monthSel()+'<div class="sp"></div><span class="note">카드를 누르면 자세한 화면으로 갑니다.</span></div>';
+ h+='<div class="grid k5">'+kcard('매출 (공급가)',big(k.sales),diffTxt(k.sales,kp.sales)+'<br>기준: '+k.salesSrc+(k.pending?'<br><b style="color:var(--orange)">발행 확인 필요 '+big(k.pending)+'</b>':''),'month',isNum(k.sales)?'':'자료 없음')
+  +kcard('인건비 (급여 총지급)',big(k.pay),diffTxt(k.pay,kp.pay)+'<br>지급 인원 '+(isNum(k.n)?k.n+'명':'-')+(isNum(k.gsTot)?' · 공수표 급여합계 '+big(k.gsTot):''),'pay',isNum(k.pay)?'':'자료 없음')
+  +kcard('매출 대비 인건비',P1(k.ratio),'인건비 ÷ 매출(공급가)','month',isNum(k.ratio)?(k.ratio>85?'급함':k.ratio>70?'확인 필요':'정상'):'자료 없음')
+  +kcard('영업손익 (이카운트)',big(k.op),'UTCA + GTC 합계 · 전표 반영분 기준','ecount',isNum(k.op)?'':'자료 없음')
+  +kcard('월말 통장 잔액',big(k.cash),'이카운트 통장 잔액 합계','ecount',isNum(k.cash)?'':'자료 없음')+'</div>';
+ if(est){var last=est.days&&est.days[est.days.length-1]||{};h+='<div class="card sec kpi" data-go="est"><h3>이번 달 급여 미리보기 <small>'+ymLabel(est.ym)+' · '+esc(est.asOf||'')+' 출력일보까지</small></h3><div class="grid k5" style="gap:8px">'
+  +mini('오늘까지 쌓인 급여',big(last.cumTotalKRW))+mini('월말 예상 급여',big(last.projMonthEndKRW))+mini('지난달 실제 지급',big((payM(prevYm(est.ym))||{}).gross))+mini('보고된 OT 누계',isNum(est.otTotal)?est.otTotal+'시간':'-')+mini('적용 환율',isNum(est.fxUsed)?est.fxUsed.toLocaleString()+'원/$':'-')+'</div><div class="note">특별추가·개인경비·식대선지급은 출력일보로 알 수 없어 빠져 있습니다. 「일별 예상급여」에서 날짜별로 봅니다.</div></div>'}
+ var ms=allMonths().slice(-8);h+='<div class="grid k2 sec"><div class="card"><h3>월별 매출과 인건비 <small>최근 '+ms.length+'개월</small></h3>'+barChart(ms.map(function(m){var x=kpis(m);return{lb:(+m.slice(5))+'월',a:x.sales,b:x.pay,c:x.exp}}),[{k:'a',n:'매출(공급가)',c:'#2A3A5E'},{k:'b',n:'인건비',c:'#C08A2B'},{k:'c',n:'개인경비·법인카드',c:'#8FA3C8'}],{label:'월별 매출 인건비'})+'</div>';
+ h+='<div class="card"><h3>지금 결정·확인이 필요한 일 <small>'+opn.length+'건</small></h3>'+(opn.length?opn.slice(0,8).map(function(o){return '<div class="iss"><div class="dt">'+esc(o.since||'')+'</div><div><div class="tt">'+badge(o.area||'운영')+' '+esc(o.title)+'</div><div class="dd">'+esc(o.needs||'')+'</div></div></div>'}).join('')+(opn.length>8?'<div class="note"><a href="#" data-go="issue">나머지 '+(opn.length-8)+'건 보기</a></div>':''):'<div class="empty">열린 일이 없습니다.</div>')+'</div></div>';
+ h+='<div class="card sec"><h3>월 마감 흐름 <small>매일 받고, 매주 확정하고, 월말에는 합치기만</small></h3>'+flowHtml(ym)+'</div>';
+ return h}
+function mini(lb,v){return '<div style="background:var(--soft);border-radius:10px;padding:10px 12px"><div class="lb" style="font-size:14.5px;font-weight:600;color:var(--ink2)">'+lb+'</div><div style="font:700 23px \'IBM Plex Sans KR\';color:var(--navy);white-space:nowrap">'+v+'</div></div>'}
+function flowHtml(ym){var ck=((S.P.checklist||{}).months||{})[ym]||{};var steps=(S.P.checklist||{}).steps||[];if(!steps.length)return '<div class="empty">월 마감 점검 자료가 아직 없습니다.</div>';
+ return '<div class="flow">'+steps.map(function(s,i){var c=ck[s.id]||{};return '<div class="step"><div class="no">'+String(i+1).padStart(2,'0')+'</div><div class="nm">'+esc(s.name)+'</div>'+badge(c.st||'확인 필요')+(c.note?'<div class="note" style="margin-top:4px">'+esc(c.note)+'</div>':'')+'</div>'}).join('')+'</div>'}
+
+/* ---------- 2. 월 집계표 (대표님 보고용, 인쇄 A4) ---------- */
+function vMonth(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym)),pay=payM(ym),rev=revM(ym),ex=expM(ym),gs=gsM(ym),iss=issM(ym);
+ var h='<div class="bar"><h2>월 집계표</h2>'+monthSel()+'<div class="sp"></div><button class="btn pri" onclick="window.print()">A4로 인쇄·PDF 저장</button></div>';
+ h+='<div class="printhead"><div><b>UTCA·GTC 월 경영 집계 '+ymLabel(ym)+'</b><div style="font-size:12px">(주)유티씨에이솔루션 · (주)지티씨엔지니어링코리아</div></div><div style="text-align:right;font-size:12px">'+APP_VER+' · 자료 기준 '+esc((S.P.meta||{}).dataAt||'')+'<br>작성: 이혜영 부장</div></div>';
+ h+='<div class="grid k5">'+kcard('매출 (공급가)',big(k.sales),diffTxt(k.sales,kp.sales),'month')+kcard('인건비',big(k.pay),diffTxt(k.pay,kp.pay),'pay')+kcard('매출 대비 인건비',P1(k.ratio),'인건비 ÷ 매출','month')+kcard('개인경비·법인카드',big(k.exp),diffTxt(k.exp,kp.exp),'month')+kcard('영업손익 (이카운트)',big(k.op),'전표 반영분 기준','ecount')+'</div>';
+ // 1 매출
+ h+='<div class="card sec"><h3>1. 매출 · 기성 · 세금계산서 <small>'+rev.list.length+'건</small></h3>';
+ if(rev.list.length){h+='<div class="tw"><table><thead><tr><th>법인</th><th>거래처 · 현장</th><th>구분</th><th>발행일</th><th class="n">공급가</th><th class="n">부가세</th><th class="n">외화</th><th>상태</th></tr></thead><tbody>'+rev.list.map(function(r){return '<tr><td>'+esc(r.company)+'</td><td>'+esc(r.client)+(r.site?' · '+esc(r.site):'')+'</td><td>'+esc(r.kind||'')+'</td><td class="mono">'+esc(r.issueDate||'')+'</td><td class="n">'+Wn(r.supplyKRW)+'</td><td class="n">'+Wn(r.vatKRW)+'</td><td class="n">'+(isNum(r.amountFX)?esc(r.currency||'')+' '+r.amountFX.toLocaleString():'')+'</td><td>'+badge(r.status||'확인 필요')+'</td></tr>'}).join('')+'<tr class="tot"><td colspan="4">발행 합계 (매출 기준)</td><td class="n">'+Wn(rev.supply)+'</td><td class="n">'+Wn(rev.total!=null&&rev.supply!=null?rev.total-rev.supply:null)+'</td><td></td><td></td></tr>'+(rev.pendN?'<tr><td colspan="4" style="color:var(--orange);font-weight:700">발행일 확인 필요 '+rev.pendN+'건 (합계에서 뺌)</td><td class="n" style="color:var(--orange);font-weight:700">'+Wn(rev.pending)+'</td><td colspan="3"></td></tr>':'')+'</tbody></table></div>'}else h+='<div class="empty">이 달 매출 자료가 아직 없습니다.</div>';
+ h+='</div>';
+ // 2 인건비
+ h+='<div class="card sec"><h3>2. 인건비 (한성회계법인 원천신고 기준) '+(pay?'':badge('자료 없음'))+'</h3>';
+ if(pay){h+='<div class="tw"><table><thead><tr><th>법인</th><th>구분</th><th class="n">인원</th><th class="n">총지급</th><th class="n">세금(소득·지방)</th><th class="n">4대보험(본인)</th><th class="n">실지급</th></tr></thead><tbody>';
+  ['UTCA','GTC'].forEach(function(c){var x=pay[c];[['labor','근로소득'],['biz','사업소득 3.3%']].forEach(function(t){var y=x[t[0]]||{};if(!isNum(y.gross)&&!isNum(y.n))return;h+='<tr><td>'+c+'</td><td>'+t[1]+'</td><td class="n">'+(isNum(y.n)?y.n:'-')+'</td><td class="n">'+Wn(y.gross)+'</td><td class="n">'+Wn(t[0]==='labor'?sum([y.incomeTax,y.localTax]):y.tax)+'</td><td class="n">'+Wn(y.empIns)+'</td><td class="n">'+Wn(y.net)+'</td></tr>'})});
+  h+='<tr class="tot"><td colspan="2">합계</td><td class="n">'+(isNum(pay.n)?pay.n:'-')+'</td><td class="n">'+Wn(pay.gross)+'</td><td class="n">'+Wn(pay.tax)+'</td><td></td><td class="n">'+Wn(pay.net)+'</td></tr></tbody></table></div>'+(pay.note?'<div class="note">※ '+esc(pay.note)+'</div>':'')}
+ else h+='<div class="empty">한성회계법인 자료가 아직 없습니다. (보통 다음 달 10일 전후 도착)</div>';
+ h+='</div>';
+ // 3 공수
+ h+='<div class="card sec"><h3>3. 공수 · OT (이명진 이사님 공수현황표 기준)</h3>';
+ if(gs){var tt=gs.totals||{};var grp={};(gs.people||[]).forEach(function(p){var g=p.group||'기타';grp[g]=grp[g]||{n:0,days:0,ot:0,tot:0};grp[g].n++;if(isNum(p.days))grp[g].days+=p.days;if(isNum(p.otH))grp[g].ot+=p.otH;if(isNum(p.totalKRW))grp[g].tot+=p.totalKRW});
+  h+='<div class="tw"><table><thead><tr><th>구분</th><th class="n">인원</th><th class="n">인정일수 합</th><th class="n">OT 시간</th><th class="n">급여 합계(세전)</th></tr></thead><tbody>'+Object.keys(grp).map(function(g){var x=grp[g];return '<tr><td>'+esc(g)+'</td><td class="n">'+x.n+'</td><td class="n">'+Wn(x.days)+'</td><td class="n">'+Wn(x.ot)+'</td><td class="n">'+Wn(x.tot)+'</td></tr>'}).join('')+'<tr class="tot"><td>합계</td><td class="n">'+(gs.people||[]).length+'</td><td class="n">'+Wn(sum(gs.people,function(p){return p.days}))+'</td><td class="n">'+Wn(sum(gs.people,function(p){return p.otH}))+'</td><td class="n">'+Wn(isNum(tt.totalKRW)?tt.totalKRW:sum(gs.people,function(p){return p.totalKRW}))+'</td></tr></tbody></table></div><div class="note">기준일수 '+(gs.baseDays||'-')+'일 · 환율 '+(isNum(gs.fx)?gs.fx.toLocaleString()+'원/$':'-')+' · OT 단가 $'+(gs.otRateUSD||45)+' · 출처 '+esc(String(gs.file||'').split('\\').pop())+'</div>'}
+ else h+='<div class="empty">이 달 공수현황표 자료가 없습니다.</div>';
+ h+='</div>';
+ // 4 경비
+ h+='<div class="card sec"><h3>4. 개인경비(지출결의서) · 법인카드</h3>';
+ if(ex.p||ex.c){h+='<div class="tw"><table><thead><tr><th>구분</th><th class="n">건수</th><th class="n">금액</th><th>마감</th><th>이카운트</th></tr></thead><tbody>';if(ex.p)h+='<tr><td>개인경비 (지출결의서)</td><td class="n">'+(ex.p.count==null?'-':ex.p.count)+'</td><td class="n">'+Wn(ex.p.totalKRW)+'</td><td>'+badge(ex.p.status||'확인 필요')+'</td><td>'+badge(ex.p.ecount&&ex.p.ecount.reflected===true?'반영':ex.p.ecount&&ex.p.ecount.reflected==='일부'?'일부':'미반영')+'</td></tr>';if(ex.c)h+='<tr><td>법인카드</td><td class="n">'+(ex.c.count==null?'-':ex.c.count)+'</td><td class="n">'+Wn(ex.c.totalKRW)+'</td><td></td><td></td></tr>';h+='</tbody></table></div>';if(ex.p&&(ex.p.byCategory||[]).length)h+='<div class="note">항목별: '+ex.p.byCategory.map(function(c){return esc(c.category)+' '+Wn(c.amountKRW)+'원'}).join(' · ')+'</div>';if(ex.p&&(ex.p.excluded||[]).length)h+='<div class="note">UTCA 비용에서 뺀 것(협력사 등): '+ex.p.excluded.length+'건 '+Wn(sum(ex.p.excluded,function(x){return x.amountKRW}))+'원</div>'}
+ else h+='<div class="empty">이 달 지출결의·법인카드 자료가 없습니다.</div>';
+ h+='</div>';
+ // 5 이카운트 손익·자금
+ h+='<div class="card sec"><h3>5. 손익 · 자금 (이카운트 전표 기준)</h3>'+plTable([ym])+cashTable(ym)+'</div>';
+ // 6 이슈
+ h+='<div class="card sec"><h3>6. 이달 주요 이슈 · 결정 <small>'+iss.length+'건</small></h3>'+issList(iss)+'</div>';
+ return h}
+function plTable(ms){var rows=[];['UTCA','GTC'].forEach(function(c){ms.forEach(function(m){var p=plM(m,c);if(p)rows.push({c:c,m:m,p:p})})});if(!rows.length)return '<div class="empty">이카운트 손익 자료가 아직 없습니다.</div>';
+ return '<div class="tw"><table><thead><tr><th>법인</th><th>달</th><th class="n">매출</th><th class="n">매출원가</th><th class="n">판매관리비</th><th class="n">영업손익</th><th>큰 비용 3개</th></tr></thead><tbody>'+rows.map(function(r){var p=r.p,cg=sum(Object.keys(p.cogs||{}).map(function(k){return p.cogs[k]})),sg=sum(Object.keys(p.sga||{}).map(function(k){return p.sga[k]}));var all=[];[p.cogs||{},p.sga||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(isNum(o[k]))all.push([k,o[k]])})});all.sort(function(a,b){return b[1]-a[1]});return '<tr><td>'+r.c+'</td><td>'+(+r.m.slice(5))+'월</td><td class="n">'+Wn(p.sales)+'</td><td class="n">'+Wn(cg)+'</td><td class="n">'+Wn(sg)+'</td><td class="n" style="color:'+(isNum(p.opProfit)&&p.opProfit<0?'var(--red)':'inherit')+'">'+Wn(p.opProfit)+'</td><td style="font-size:14.5px">'+all.slice(0,3).map(function(x){return esc(x[0])+' '+big(x[1])}).join('<br>')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function cashTable(ym){var c=cashM(ym);if(!c.list.length)return '<div class="note">월말 통장 잔액 자료 없음</div>';return '<div class="tw sec"><table><thead><tr><th>법인</th><th>통장</th><th>기준일</th><th class="n">잔액</th></tr></thead><tbody>'+c.list.map(function(x){var a=x.a;return '<tr><td>'+x.c+'</td><td>'+esc(a.account||'')+'</td><td class="mono">'+esc(x.d)+'</td><td class="n">'+(isNum(a.balanceKRW)?Wn(a.balanceKRW)+'원':isNum(a.balanceFX)?esc(a.currency||'')+' '+a.balanceFX.toLocaleString():'-')+'</td></tr>'}).join('')+'<tr class="tot"><td colspan="3">원화 합계</td><td class="n">'+Wn(c.total)+'원</td></tr></tbody></table></div>'}
+function issList(a){if(!a.length)return '<div class="empty">정리된 이슈가 없습니다.</div>';var o={'결정 필요':0,'진행':1,'완료':2};a=a.slice().sort(function(x,y){return (o[x.status]||1)-(o[y.status]||1)||String(y.date).localeCompare(String(x.date))});return a.map(function(x){return '<div class="iss"><div class="dt">'+esc(String(x.date||'').slice(5))+'</div><div><div class="tt">'+badge(x.status||'진행')+' <span class="badge b-gray">'+esc(x.area||'')+'</span> '+esc(x.title)+'</div><div class="dd">'+esc(x.detail||'')+(x.who?' · '+esc(x.who):'')+'</div><div class="src">근거: '+esc(x.src||'')+'</div></div></div>'}).join('')}
+
+/* ---------- 3. 일별 예상급여 ---------- */
+function curEst(){var e=(S.P.estimate||{}).months||{};var k=S.estYm||Object.keys(e).sort().pop();return k?Object.assign({ym:k},e[k]):null}
+function vEst(){var em=Object.keys((S.P.estimate||{}).months||{}).sort();var est=curEst();
+ var h='<div class="bar"><h2>일별 예상급여</h2>'+(em.length?'<select id="estSel">'+em.slice().reverse().map(function(m){return '<option value="'+m+'"'+(m===S.estYm?' selected':'')+'>'+ymLabel(m)+'</option>'}).join('')+'</select>':'')+'<div class="sp"></div><span class="note">매일 밤 출력일보가 반영되면 다음 날 아침 숫자가 바뀝니다.</span></div>';
+ if(!est||!(est.days||[]).length)return h+'<div class="empty">아직 계산된 예상급여가 없습니다.</div>';
+ var d=est.days,last=d[d.length-1],prevPay=(payM(prevYm(est.ym))||{}).gross,bt=((S.P.backtest||{}).months||{});
+ h+='<div class="grid k5">'+kcard('오늘까지 쌓인 급여',big(last.cumTotalKRW),esc(last.date)+'까지 · '+(last.headcount?'그날 출근 '+last.headcount+'명':'그날 출력일보 반영 전'),'est')+kcard('월말 예상 급여',big(last.projMonthEndKRW),'재직 기간 만근 + 보고된 OT 기준','est')+kcard('지난달 실제 지급',big(prevPay),isNum(prevPay)&&isNum(last.projMonthEndKRW)?diffTxt(last.projMonthEndKRW,prevPay).replace('지난달보다','이번 달 예상이'):'한성 자료 기준','pay')+kcard('예상 세금 (3.3% 등)',big(est.taxKRW),'실지급 예상 '+big(isNum(est.taxKRW)&&isNum(last.projMonthEndKRW)?last.projMonthEndKRW-est.taxKRW:null),'est')+kcard('적용 환율',isNum(est.fxUsed)?est.fxUsed.toLocaleString()+'원':'-',esc(est.fxNote||'급여 환율은 다음 달 5일 환율로 확정'),'est')+'</div>';
+ var dim=new Date(+est.ym.slice(0,4),+est.ym.slice(5),0).getDate();
+ h+='<div class="card sec"><h3>날짜별 누적과 월말 예상 <small>점선 = 지난달 실제 지급</small></h3>'+lineChart(d,{days:dim,keys:[{k:'cumTotalKRW',n:'누적 급여(오늘까지)',c:'#2A3A5E'},{k:'projMonthEndKRW',n:'그날 기준 월말 예상',c:'#1E7B4C',dash:1,w:2.5}],ref:prevPay,refLb:'지난달 실제 '+big(prevPay),label:'일별 예상급여'})+'</div>';
+ // 법인별·현장별
+ var bc=est.byCompany||{};h+='<div class="grid k2 sec"><div class="card"><h3>법인별 월말 예상</h3><div class="tw"><table><thead><tr><th>법인</th><th class="n">인원</th><th class="n">월말 예상</th><th class="n">세금</th></tr></thead><tbody>'+Object.keys(bc).map(function(c){var x=bc[c]||{};return '<tr><td>'+esc(c)+'</td><td class="n">'+(x.n==null?'-':x.n)+'</td><td class="n">'+Wn(x.projTotalKRW)+'</td><td class="n">'+Wn(x.taxKRW)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ var bs=est.bySite||[];h+='<div class="card"><h3>현장별 인원·OT·예상</h3><div class="tw"><table><thead><tr><th>현장</th><th class="n">인원</th><th class="n">OT(h)</th><th class="n">지금까지</th><th class="n">월말 예상</th></tr></thead><tbody>'+bs.map(function(x){return '<tr><td>'+esc(x.site)+'</td><td class="n">'+(x.n==null?'-':x.n)+'</td><td class="n">'+(x.otH||'')+'</td><td class="n">'+Wn(x.totalKRW)+'</td><td class="n"><b>'+Wn(x.projTotalKRW)+'</b></td></tr>'}).join('')+'</tbody></table></div></div></div>';
+ // 날짜표
+ h+='<div class="card sec"><h3>날짜별 집계표</h3><div class="tw"><table><thead><tr><th>날짜</th><th class="n">출근 인원</th><th class="n">보고 OT(h)</th><th class="n">기본급 누적</th><th class="n">OT 누적</th><th class="n">식대·경비 누적</th><th class="n">누적 합계</th><th class="n">월말 예상</th></tr></thead><tbody>'+d.slice().reverse().map(function(x){var wd='일월화수목금토'[new Date(x.date+'T12:00:00').getDay()];return '<tr><td class="mono">'+esc(x.date.slice(5))+' ('+wd+')</td><td class="n">'+(x.headcount==null?'-':x.headcount)+'</td><td class="n">'+(x.reportedOT?x.reportedOT:'')+'</td><td class="n">'+Wn(x.cumBaseKRW)+'</td><td class="n">'+Wn(x.cumOtKRW)+'</td><td class="n">'+Wn(x.cumMealKRW)+'</td><td class="n"><b>'+Wn(x.cumTotalKRW)+'</b></td><td class="n">'+Wn(x.projMonthEndKRW)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ if(est.people&&est.people.length){h+='<div class="card sec"><h3>사람별 예상 <small>'+est.people.length+'명 · 관리·임원만 보임</small></h3><div class="tw"><table><thead><tr><th>이름</th><th>구분</th><th>법인</th><th class="n">일수(지금/월말)</th><th class="n">OT(h)</th><th class="n">기본급</th><th class="n">OT</th><th class="n">식대·경비</th><th class="n">월말 예상</th><th>확인</th></tr></thead><tbody>'+est.people.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.group||'')+'</td><td>'+esc(p.company||'-')+'</td><td class="n">'+(p.daysSoFar==null?'-':p.daysSoFar)+' / '+(p.daysProjected==null?'-':p.daysProjected)+'</td><td class="n">'+(p.otH||'')+'</td><td class="n">'+Wn(isNum(p.projBaseKRW)?p.projBaseKRW:p.baseKRW)+'</td><td class="n">'+Wn(isNum(p.projOtKRW)?p.projOtKRW:p.otKRW)+'</td><td class="n">'+Wn(isNum(p.projMealKRW)?p.projMealKRW:p.mealKRW)+'</td><td class="n"><b>'+Wn(p.projTotalKRW)+'</b></td><td>'+(p.flags||[]).map(function(f){return badge(f)}).join(' ')+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+ var btk=Object.keys(bt).sort();if(btk.length)h+='<div class="card sec"><h3>이 계산이 얼마나 맞았나 <small>지난 달에 같은 계산을 돌려 실제와 비교(소급)</small></h3><div class="tw"><table><thead><tr><th>달</th><th class="n">실제(이사님 공수표)</th><th class="n">직전 단가로 예측</th><th class="n">차이</th><th class="n">그 달 단가로 계산</th><th class="n">차이</th><th>설명</th></tr></thead><tbody>'+btk.map(function(m){var x=bt[m];var f=function(v){return isNum(v)?(v>0?'+':'')+(Math.round(v*10)/10)+'%':'-'};return '<tr><td>'+ymLabel(m)+'</td><td class="n">'+Wn(x.actualKRW)+'</td><td class="n">'+Wn(x.estA)+'</td><td class="n">'+f(x.diffA)+'</td><td class="n">'+Wn(x.estB)+'</td><td class="n"><b>'+f(x.diffB)+'</b></td><td style="font-size:14.5px">'+esc(x.note||'')+'</td></tr>'}).join('')+'</tbody></table></div><div class="note">「그 달 단가로 계산」이 출력일보 집계의 정확도입니다. 「직전 단가로 예측」은 신규 입사·월급 변경을 미리 알 수 없어 차이가 더 큽니다.</div></div>';
+ if((est.notes||[]).length)h+='<div class="card sec"><h3>계산 기준과 빠진 것</h3><ol class="lst">'+est.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ol></div>';
+ return h}
+function bindEst(){var e=$('estSel');if(e)e.onchange=function(){S.estYm=e.value;render()}}
+
+/* ---------- 4. 인건비 상세 ---------- */
+function vPay(){var ms=allMonths().filter(function(m){return payM(m)||gsM(m)});var h='<div class="bar"><h2>인건비 상세</h2>'+monthSel()+'</div>';
+ h+='<div class="card"><h3>월별 인건비 추이 <small>한성회계법인 원천신고 기준</small></h3>'+barChart(ms.map(function(m){var p=payM(m)||{};return{lb:(+m.slice(5))+'월',a:p.UTCA&&p.UTCA.gross,b:p.GTC&&p.GTC.gross}}),[{k:'a',n:'UTCA',c:'#2A3A5E'},{k:'b',n:'GTC',c:'#8FA3C8'}],{label:'월별 인건비'})+'</div>';
+ h+='<div class="card sec"><h3>월별 표</h3><div class="tw"><table><thead><tr><th>달</th><th class="n">인원</th><th class="n">UTCA 총지급</th><th class="n">GTC 총지급</th><th class="n">합계</th><th class="n">세금</th><th class="n">공수표 급여합계</th><th class="n">공수표 OT(h)</th></tr></thead><tbody>'+ms.slice().reverse().map(function(m){var p=payM(m)||{},g=gsM(m);return '<tr class="click" onclick="S.ym=\''+m+'\';render()"><td>'+ymLabel(m)+'</td><td class="n">'+(isNum(p.n)?p.n:'-')+'</td><td class="n">'+Wn(p.UTCA&&p.UTCA.gross)+'</td><td class="n">'+Wn(p.GTC&&p.GTC.gross)+'</td><td class="n"><b>'+Wn(p.gross)+'</b></td><td class="n">'+Wn(p.tax)+'</td><td class="n">'+Wn(g&&(isNum((g.totals||{}).totalKRW)?g.totals.totalKRW:sum(g.people,function(x){return x.totalKRW})))+'</td><td class="n">'+Wn(g&&sum(g.people,function(x){return x.otH}))+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ var pp=((S.P.payroll_people||{}).months||{})[S.ym];
+ if(pp&&pp.length){h+='<div class="card sec"><h3>'+ymLabel(S.ym)+' 사람별 <small>'+pp.length+'명 · 관리·임원만 보임</small></h3><div class="tw"><table><thead><tr><th>이름</th><th>법인</th><th>구분</th><th class="n">인정일수</th><th class="n">OT(h)</th><th class="n">총지급</th><th class="n">세금</th><th class="n">실지급</th></tr></thead><tbody>'+pp.slice().sort(function(a,b){return (b.gross||0)-(a.gross||0)}).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.company||'')+'</td><td>'+esc(p.kind||'')+'</td><td class="n">'+(p.days==null?'-':p.days)+'</td><td class="n">'+(p.otH||'')+'</td><td class="n">'+Wn(p.gross)+'</td><td class="n">'+Wn(sum([p.incomeTax,p.localTax]))+'</td><td class="n">'+Wn(p.net)+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+ else if(S.me.role==='view')h+='<div class="note sec">사람별 금액은 관리·임원 권한에서만 보입니다.</div>';
+ return h}
+
+/* ---------- 5. 이카운트·월마감 ---------- */
+function vEcount(){var ms=allMonths().slice(-6);var E=S.P.ecount||{};var h='<div class="bar"><h2>이카운트 · 월마감</h2>'+monthSel()+'</div>';
+ h+='<div class="card"><h3>'+ymLabel(S.ym)+' 월 마감 점검</h3>'+flowHtml(S.ym)+'</div>';
+ ['UTCA','GTC'].forEach(function(c){var x=E[c]||{};var un=x.unposted||{};h+='<div class="card sec"><h3>'+c+' '+(c==='UTCA'?'(주)유티씨에이솔루션':'(주)지티씨엔지니어링코리아')+(isNum(un.count)?' '+badge(un.count?'미반영':'정상')+' <small>통장 미반영 '+un.count+'건 · '+esc(un.asOf||'')+'</small>':'')+'</h3>'+plTable(ms.filter(function(m){return plM(m,c)})).replace(/<td>(UTCA|GTC)<\/td>/g,'<td>$1</td>');
+  if((x.ar||[]).length)h+='<div class="sec"><b>받을 돈 (미수금)</b><div class="tw"><table><thead><tr><th>거래처</th><th class="n">잔액</th><th>기준일</th></tr></thead><tbody>'+x.ar.map(function(a){return '<tr><td>'+esc(a.client)+'</td><td class="n">'+Wn(a.balanceKRW)+'</td><td class="mono">'+esc(a.asOf||'')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  if((x.ap||[]).length)h+='<div class="sec"><b>줄 돈 (미지급금)</b><div class="tw"><table><thead><tr><th>거래처</th><th class="n">잔액</th><th>기준일</th></tr></thead><tbody>'+x.ap.map(function(a){return '<tr><td>'+esc(a.client)+'</td><td class="n">'+Wn(a.balanceKRW)+'</td><td class="mono">'+esc(a.asOf||'')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  if(un.note)h+='<div class="note">'+esc(un.note)+'</div>';h+='</div>'});
+ var G=(S.P.checklist||{}).guide||[];if(G.length)h+='<div class="card sec"><h3>이카운트를 경영관리에 쓰는 방법 <small>전표가 제때 들어가야 손익·자금이 맞습니다</small></h3><div class="tw"><table><thead><tr><th>업무</th><th>이카운트 메뉴</th><th>계정 · 방법</th><th>언제</th></tr></thead><tbody>'+G.map(function(g){return '<tr><td><b>'+esc(g.work)+'</b></td><td>'+esc(g.menu)+'</td><td>'+esc(g.how)+'</td><td>'+esc(g.when)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ return h}
+
+/* ---------- 6. 이슈·결정 ---------- */
+function vIssue(){var I=S.P.issues||{};var opn=I.open||[];var h='<div class="bar"><h2>이슈 · 결정</h2>'+monthSel()+'</div>';
+ h+='<div class="card"><h3>지금 결정·확인이 필요한 일 <small>'+opn.length+'건</small></h3>'+(opn.length?'<div class="tw"><table><thead><tr><th>분야</th><th>내용</th><th>필요한 것</th><th>언제부터</th><th>근거</th></tr></thead><tbody>'+opn.map(function(o){return '<tr><td>'+badge(o.area||'운영')+'</td><td><b>'+esc(o.title)+'</b></td><td>'+esc(o.needs||'')+'</td><td class="mono">'+esc(o.since||'')+'</td><td class="src">'+esc(o.src||'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">없습니다.</div>')+'</div>';
+ if(I.recent22&&(I.recent22.summary||[]).length)h+='<div class="card sec"><h3>업무 공유방(이명진 이사님·정대현 차장님) 최근 내용 <small>'+esc(I.recent22.from||'')+' ~ '+esc(I.recent22.to||'')+'</small></h3><ol class="lst">'+I.recent22.summary.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>';
+ h+='<div class="card sec"><h3>'+ymLabel(S.ym)+' 이슈</h3>'+issList(issM(S.ym))+'</div>';return h}
+
+/* ---------- 7. 자료 출처 ---------- */
+function vSrc(){var P=S.P,names={payroll_actual:'급여 실적(한성회계법인 원천신고)',payroll_people:'사람별 급여',gongsu_monthly:'이사님 공수현황표',revenue:'매출·기성·세금계산서',ecount:'이카운트 손익·자금',expense:'지출결의서·법인카드',issues:'메일·카톡 이슈',estimate:'일별 예상급여',backtest:'예상급여 소급 검증',pay_master:'급여 단가표',checklist:'월 마감 점검',meta:'전체 정보'};
+ var h='<div class="bar"><h2>자료 출처</h2></div><div class="card"><h3>어디서 온 숫자인가요</h3><div class="tw"><table><thead><tr><th>자료</th><th>갱신</th><th>담긴 달</th><th>상태</th></tr></thead><tbody>';
+ Object.keys(names).forEach(function(k){var d=P[k];var ms=d?Object.keys(d.months||d.personal||{}).filter(function(x){return /^\d{4}-\d{2}$/.test(x)}).sort():[];h+='<tr><td><b>'+names[k]+'</b></td><td class="mono">'+esc(d&&d.updated||'-')+'</td><td>'+(ms.length?ms[0].replace('-','.')+' ~ '+ms[ms.length-1].replace('-','.')+' ('+ms.length+'개월)':'-')+'</td><td>'+(d?badge('반영'):(S.me.role==='view'&&(k==='payroll_people'||k==='pay_master')?badge('권한 밖'):badge('자료 없음')))+'</td></tr>'});
+ h+='</tbody></table></div><div class="note">숫자는 원본 파일·이카운트·메일에서 그대로 옮겼고, 모르는 값은 빈칸(-)으로 두었습니다. 계산으로 메우지 않습니다.</div></div>';
+ var m=P.meta||{};if((m.sources||[]).length)h+='<div class="card sec"><h3>원본 위치</h3><ol class="lst">'+m.sources.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>';
+ if((m.rules||[]).length)h+='<div class="card sec"><h3>집계 기준</h3><ol class="lst">'+m.rules.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>';
+ return h}
+
+/* ---------- 8. 설정 ---------- */
+function vSet(){var h='<div class="bar"><h2>설정</h2></div><div class="card"><h3>내 PIN 바꾸기</h3><div class="grid k5"><input id="pOld" type="password" inputmode="numeric" placeholder="지금 PIN"><input id="pNew" type="password" inputmode="numeric" placeholder="새 PIN (숫자 4~8)"><button class="btn pri" id="pBtn">바꾸기</button></div></div>';
+ if(S.me.role==='admin'){h+='<div class="card sec"><h3>사용자 · 권한 <small>관리 = 모두 + 사용자 관리 · 임원 = 모두 보기 · 요약 보기 = 사람별 금액 없음</small></h3><div class="tw"><table><thead><tr><th>이름</th><th>권한</th><th>상태</th><th>바꾼 때</th><th></th></tr></thead><tbody>'+(S.users||[]).map(function(u){return '<tr><td><b>'+esc(u.name)+'</b></td><td><select data-role="'+u.id+'">'+['admin','exec','view'].map(function(r){return '<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+{admin:'관리',exec:'임원',view:'요약 보기'}[r]+'</option>'}).join('')+'</select></td><td>'+badge(u.on?'정상':'자료 없음').replace('자료 없음','꺼짐')+'</td><td class="mono">'+esc(u.at||'')+'</td><td><button class="btn sm" data-pin="'+u.id+'">PIN 새로</button> <button class="btn sm" data-tog="'+u.id+'" data-on="'+(u.on?1:0)+'">'+(u.on?'끄기':'켜기')+'</button></td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<div class="grid k5 sec"><input id="uName" placeholder="이름 (예: 정종은)"><select id="uRole"><option value="exec">임원</option><option value="view">요약 보기</option><option value="admin">관리</option></select><input id="uPin" type="password" inputmode="numeric" placeholder="처음 PIN (숫자 4~8)"><button class="btn pri" id="uAdd">사용자 추가</button></div><div class="note">PIN은 카톡·문자로 보내지 말고 직접 전해 주세요. 받은 분은 「설정 → 내 PIN 바꾸기」로 바꿉니다.</div></div>';
+  if(S.log)h+='<div class="card sec"><h3>최근 기록</h3><div class="tw"><table><thead><tr><th>때</th><th>누가</th><th>무엇</th><th>내용</th></tr></thead><tbody>'+S.log.map(function(l){return '<tr><td class="mono">'+esc(l[0])+'</td><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td>'+esc(l[3])+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+ return h}
+function bindSet(){var pb=$('pBtn');if(pb)pb.onclick=function(){call({op:'pin',old:$('pOld').value,pin:$('pNew').value}).then(function(r){toast(r.ok?'PIN을 바꿨습니다.':r.err)})};
+ var ua=$('uAdd');if(ua)ua.onclick=function(){call({op:'users',mode:'add',name:$('uName').value.trim(),role:$('uRole').value,pin:$('uPin').value.trim()}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;toast('추가했습니다.');render()})};
+ document.querySelectorAll('[data-role]').forEach(function(s){s.onchange=function(){call({op:'users',mode:'role',id:s.dataset.role,role:s.value}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;toast('권한을 바꿨습니다.')})}});
+ document.querySelectorAll('[data-tog]').forEach(function(b){b.onclick=function(){call({op:'users',mode:b.dataset.on==='1'?'off':'on',id:b.dataset.tog}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;render()})}});
+ document.querySelectorAll('[data-pin]').forEach(function(b){b.onclick=function(){var p=prompt('새 PIN (숫자 4~8자리)');if(!p)return;call({op:'users',mode:'pin',id:b.dataset.pin,pin:p}).then(function(r){toast(r.ok?'PIN을 새로 정했습니다.':r.err)})}})}
+
+/* ---------- 시작 ---------- */
+$('verChip').textContent=APP_VER+' · '+APP_BUILT;
+$('lgBtn').onclick=doLogin;$('lgPin').onkeydown=function(e){if(e.key==='Enter')doLogin()};
+$('btnOut').onclick=function(){call({op:'logout'});LS.removeItem('utcamgmt_t');S.token='';showLogin('나갔습니다.')};
+$('btnReload').onclick=function(){load();toast('새 자료를 받았습니다.')};
+var hs=(location.hash||'').slice(1);if(TABS.some(function(t){return t[0]===hs}))S.tab=hs;
+load();
+</script>
+</body>
+</html>
