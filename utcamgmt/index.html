@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer}
 /* 머리 */
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .hd{display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.lgw{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 10px;height:40px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.lgw img{height:30px;width:auto;display:block}.lglogo{display:block;height:52px;width:auto;margin:0 0 10px}
 .logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 14px 'IBM Plex Sans KR';letter-spacing:-.5px}
 .brand h1{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
 .ver{display:flex;gap:6px;flex-wrap:wrap}
@@ -161,6 +161,10 @@ mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}.sft{font-
 .km{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;padding:9px 6px;border-bottom:1px solid var(--soft)}.km .tm{color:#444;font-size:14.5px;font-variant-numeric:tabular-nums;padding-top:2px}.km .who{font-weight:800;font-size:15.5px;color:var(--ink)}.km .rm{font-size:13.5px;color:var(--blue);margin-left:8px;cursor:pointer;text-decoration:underline;background:none;border:0;padding:0}.km .tx{grid-column:2;font-size:16.5px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;color:var(--ink)}.km.me .who{color:var(--navy)}.km.ask{background:#FFF8EC}.km.focus{outline:3px solid var(--orange);outline-offset:-3px}
 .ktag{display:inline-block;font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:9px;margin-left:6px;vertical-align:1px}.ktag.ok{background:#E6F4EA;color:#1E7B34}.ktag.no{background:#FDECEA;color:#B3261E}.ktag.q{background:#FFF0D6;color:#8A5300}
 .kmore{display:block;margin:12px auto}
+.bthink{color:#555;font-size:15px}.bthink:after{content:'';display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid var(--navy);border-right-color:transparent;border-radius:50%;animation:bsp .8s linear infinite;vertical-align:-2px}@keyframes bsp{to{transform:rotate(360deg)}}
+.scite{display:inline-block;min-width:22px;height:20px;padding:0 5px;margin:0 1px;border:0;border-radius:6px;background:#E8EEF8;color:var(--navy);font-size:12px;font-weight:800;line-height:20px;vertical-align:2px;cursor:pointer}.scite:hover{background:var(--navy);color:#fff}
+.baisrc{margin-top:8px;font-size:14px}.baisrc summary{cursor:pointer;color:var(--blue);font-weight:700}.baisrc li{margin:3px 0}.aitag{display:inline-block;font-size:12px;font-weight:800;background:#EEF2FF;color:#3730A3;border-radius:8px;padding:1px 7px;margin-bottom:4px}
+.bm.bot h4{margin:6px 0 2px;font-size:16px}
 .bm.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:3px}.bm.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:3px}
 .bm .lst{padding-left:20px;margin:4px 0}.bsrc{font-size:13.5px;color:var(--blue);margin-top:4px}.bcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#FBFCFE}
 .bt{width:100%;font-size:14.5px;margin:6px 0;border-collapse:collapse}.bt th,.bt td{padding:5px 6px;border-bottom:1px solid var(--line)}.bt th{background:var(--soft);font-size:13.5px}
@@ -183,10 +187,14 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 </style>
 <script>window.APPNAV=window.APPNAV||{title:'.brand'}</script>
 <script src="https://lee1812-oss.github.io/appnav.js?v=003" defer></script>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://utca-ai.pages.dev" crossorigin>
 </head>
 <body>
 <div id="login" class="hide">
  <div class="lg">
+  <img src="utca-logo.png" alt="UTCA SOLUTION" class="lglogo" width="180" height="52">
   <h1>UTCA 경영관리 본부</h1>
   <p>(주)유티씨에이솔루션 · (주)지티씨엔지니어링코리아<br>임원 전용 화면입니다. 이름과 PIN으로 들어오세요.</p>
   <label for="lgName">이름</label><input id="lgName" autocomplete="username" placeholder="예: 이혜영">
@@ -200,7 +208,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 <div id="app" class="hide">
 <header>
  <div class="hd">
-  <div class="brand"><div class="logo">UTCA</div><h1>UTCA 경영관리 본부</h1></div>
+  <div class="brand"><span class="lgw"><img src="utca-logo.png" alt="UTCA SOLUTION" width="104" height="30"></span><h1>경영관리 본부</h1></div>
   <div class="ver"><span class="chip v" id="verChip"></span><span class="chip d" id="dataChip">자료 기준 -</span></div>
   <div class="sp"></div>
   <div class="who"><button id="btnFind" class="findb" title="사이트 안 찾기 (단축키 /)">🔍 찾기</button><span id="whoName"></span><button id="btnReload" title="새 자료 받기">새로고침</button><button id="btnOut">나가기</button></div>
@@ -218,7 +226,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v006', APP_BUILT='2026.12.22 07:07', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v007', APP_BUILT='2026.12.22 07:27', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -247,7 +255,7 @@ function load(){
  $('main').innerHTML='<div class="empty">자료를 불러오는 중입니다…</div>';
  call({op:'data'}).then(function(r){
   if(!r.ok){if(r.err==='login'){LS.removeItem('utcamgmt_t');S.token='';showLogin('다시 로그인해 주세요.')}else{$('main').innerHTML='<div class="empty">'+esc(r.err)+'</div>'}return}
-  S.me=r.me;S.P=r.parts||{};S.users=r.users||null;S.log=r.log||null;S.serverAt=r.serverAt;
+  S.me=r.me;S.P=r.parts||{};S.ai=r.ai||{on:false};S.users=r.users||null;S.log=r.log||null;S.serverAt=r.serverAt;
   $('login').classList.add('hide');$('app').classList.remove('hide');
   $('whoName').textContent=r.me.name+' · '+({admin:'관리',exec:'임원',view:'요약 보기'}[r.me.role]||'');
   var meta=S.P.meta||{};$('dataChip').textContent='자료 기준 '+(meta.dataAt||'-');
@@ -409,8 +417,8 @@ function kPeople(){if(KK._ppl)return KK._ppl;var P={};
  KK.rooms.forEach(function(r){add(r.nm)});KK.msgs.forEach(function(m){add(m[3])});return KK._ppl=P}
 function kTerms(q){q=String(q||'');var ppl=kPeople(),who=Object.keys(ppl).filter(function(n){return q.indexOf(n)>=0}).sort(function(a,b){return b.length-a.length});
  var rest=q;who.forEach(function(n){rest=rest.split(n).join(' ')});
- rest=rest.replace(/[?!.,"'「」()\[\]~]/g,' ').replace(/카카오톡|카톡방|카톡|톡방|대화방|대화|단톡|문의했던|문의한|문의하신|문의|질문했던|질문|기록|메시지|주고받았던|주고받은|주고받|보냈던|보낸|받은|연락|답장|회신|내용|관련된|관련|모든|모두|전부|전체|찾아줘|찾아|찾기|보여줘|보여|알려줘|알려|정리해줘|정리|했던|하신|에서|에게|한테|하고|이랑|랑|좀|글|것|거|목록|리스트/g,' ');
- var kw=rest.split(/\s+/).map(function(w){return w.replace(K_TITLE,'').replace(/(은|는|이|가|을|를|의|에|로|와|과|도)$/,'')}).filter(function(w){return w.length>=2||/^\d+$/.test(w)}).map(function(w){return w.toLowerCase()});
+ rest=rest.replace(/[?!.,"'「」()\[\]~]/g,' ').replace(/카카오톡|카톡방|카톡|톡방|대화방|대화|단톡|문의했던|문의한|문의하신|문의|질문했던|질문|기록|메시지|주고받았던|주고받은|주고받|보냈던|보낸|받은|연락|답장|회신|내용|관련된|관련|모든|모두|전부|전체|찾아줘|찾아|찾기|보여줘|보여|알려줘|알려|정리해줘|정리|했던|하신|에서|에게|한테|하고|이랑|랑|좀|글|것|거|목록|리스트|했어요|했어|했나요|했나|했는지|했니|됐어|됐나|됐는지|됐|답\s?했|답|어떻게|뭐라고|뭐|무엇|언제|누가|있어|있나요|있나|물어봤어|물어본|물어봤던|물어|질문|말했던|말했어|말한|얘기|이야기|부탁했던|부탁/g,' ');
+ var kw=rest.split(/\s+/).map(function(w){return w.replace(K_TITLE,'').replace(/(은|는|이|가|을|를|의|에|로|와|과|도)$/,'')}).filter(function(w){return (w.length>=2||/^\d+$/.test(w))&&!/^(대표|이사|부장|차장|과장|대리|반장|실장|주임|사장|상무|전무|님|씨)$/.test(w)}).map(function(w){return w.toLowerCase()});
  return {who:who,kw:kw}}
 function kIsAsk(m){if(/^(파일|사진|동영상|이모티콘)\s*[:：]?/.test(m[4])&&m[4].length<120)return false;return /\?|？|부탁|문의|알\s?수\s?있|요청|궁금|어떻게|언제|맞나요|되나요|인가요|있나요|건가요|할까요|될까요|주세요|주실|가능할|확인\s?(해|좀|바|요청|부탁)/.test(m[4])}
 function kMe(m){return /이혜영/.test(m[3])}
@@ -423,7 +431,7 @@ function kSearch(t,o){o=o||{};var R=KK.msgs;return R.filter(function(m){
  if(o.ask&&!(kIsAsk(m)&&!kMe(m)))return false;return true})}
 function kD(d){return (+d.slice(5,7))+'/'+(+d.slice(8,10))}
 function kCut(s,n){s=String(s).replace(/\s+/g,' ');return s.length>n?s.slice(0,n)+'…':s}
-function kIntent(q){return /카톡|카카오|톡방|대화|문의|메시지|주고받|연락|답장|회신|말씀하|요청했|보낸 글|단톡/.test(q)||(/기록/.test(q)&&!/급여|인건비|월급|공수|매출|손익|출근/.test(q))}
+function kIntent(q){return /카톡|카카오|톡방|대화|문의|메시지|주고받|연락|답장|회신|말씀하|요청했|보낸 글|단톡|물어|질문|말했|얘기|이야기|부탁했|답\s?했|답했|보냈/.test(q)||(/기록/.test(q)&&!/급여|인건비|월급|공수|매출|손익|출근/.test(q))}
 function kAnswer(q){if(!KK)return {h:'카톡 기록을 받지 못했습니다. 잠시 뒤 다시 물어봐 주세요.'};
  var rng=KK.msgs.length?kD(KK.msgs[0][1])+'~'+kD(KK.msgs[KK.msgs.length-1][1]):'';
  var src='<div class="bsrc">근거: UTCA 업무 카톡방 '+KK.rooms.length+'개 · '+KK.msgs.length.toLocaleString()+'건 (내보낸 파일 기준 '+esc(KK.updated)+', 주민번호·전화·계좌는 가림)</div>';
@@ -434,14 +442,15 @@ function kAnswer(q){if(!KK)return {h:'카톡 기록을 받지 못했습니다. �
   return {h:'최근 45일, <b>아직 답을 못 드린 카톡 문의 '+L.length+'건</b> (최근 순, 출력일보방 제외)<table class="bt"><tr><th>날짜</th><th>방·보낸 사람</th><th>내용</th><th>상태</th></tr>'+L.map(function(m){var g=kTag(m);return '<tr><td>'+kD(m[1])+' '+m[2]+'</td><td>'+esc(kShort(KK.rooms[m[0]].nm))+'<br><b>'+esc(m[3])+'</b></td><td>'+esc(kCut(m[4],90))+'</td><td><span class="ktag '+g.c+'">'+g.t+'</span></td></tr>'}).join('')+'</table><div class="note">※ 같은 방에서 5일 안에 이혜영 부장 글이 없으면 「답 없음」, 「확인 후 회신드리겠습니다」만 있으면 「회신 약속만」으로 봅니다. 전화·다른 방으로 답한 것은 알 수 없습니다.</div>'+src,go:[['kakao','','카톡 기록 화면','','?문의']]}}
  var t=kTerms(q);
  if(!t.who.length&&!t.kw.length)return {h:'누구의, 어떤 카톡을 찾을까요?<ol class="lst"><li>사람: 「정서진 부장 문의」 「이명진 이사님 카톡」</li><li>낱말: 「시급 60 카톡」 「중원 세금계산서 대화」</li><li>「답 안 한 카톡 문의」</li></ol>'+src,go:[['kakao','','카톡 기록 화면']]};
- var R=kSearch(t),lab=(t.who.join('·')+(t.who.length&&t.kw.length?' + ':'')+t.kw.join(' '));
+ var R=kSearch(t),lab=(t.who.join('·')+(t.who.length&&t.kw.length?' + ':'')+t.kw.join(' ')),wide='';
+ if(!R.length&&t.who.length&&t.kw.length){R=kSearch({who:t.who,kw:[]});if(R.length){wide='<div class="note">「'+esc(t.kw.join(' '))+'」이(가) 들어간 글은 없어 '+esc(t.who.join('·'))+' 님 기록 전체로 보여 드립니다.</div>';lab=t.who.join('·');t={who:t.who,kw:[]}}}
  if(!R.length)return {h:'카톡 기록에서 「'+esc(lab)+'」을(를) 찾지 못했습니다.<br>※ 들어 있는 것은 UTCA 업무 카톡방 '+KK.rooms.length+'개('+rng+')입니다. 빵을그리다·개인 방은 넣지 않았습니다.'+src,go:[['kakao','','카톡 기록 화면','',q]]};
- var h='<b>'+esc(lab)+'</b> 카톡 기록 <b>'+R.length+'건</b> ('+kD(R[0][1])+'~'+kD(R[R.length-1][1])+')';
+ var h=wide+'<b>'+esc(lab)+'</b> 카톡 기록 <b>'+R.length+'건</b> ('+kD(R[0][1])+'~'+kD(R[R.length-1][1])+')';
  if(t.who.length){var n=t.who[0],own=R.filter(function(m){return KK.rooms[m[0]].nm.indexOf(n)>=0}),said=R.filter(function(m){return m[3].indexOf(n)>=0}),men=R.filter(function(m){return m[3].indexOf(n)<0&&KK.rooms[m[0]].nm.indexOf(n)<0});
   var rooms={};R.forEach(function(m){rooms[m[0]]=(rooms[m[0]]||0)+1});
-  h+='<ol class="lst"><li>'+esc(n)+' 님이 쓴 글 '+said.length+'건</li><li>'+esc(n)+' 님 방('+Object.keys(rooms).filter(function(ri){return KK.rooms[ri].nm.indexOf(n)>=0}).map(function(ri){return esc(kShort(KK.rooms[ri].nm))}).join(', ')+') '+own.length+'건</li><li>다른 방에서 이름이 나온 글 '+men.length+'건</li></ol>';
-  var asks=said.filter(kIsAsk);
-  if(asks.length){h+='<b>'+esc(n)+' 님이 문의·요청한 글 '+asks.length+'건</b> (최근 순)<table class="bt"><tr><th>날짜</th><th>내용</th><th>답</th></tr>'+asks.slice().reverse().slice(0,15).map(function(m){var g=kTag(m),r=g.r;return '<tr><td>'+kD(m[1])+'<br>'+m[2]+'</td><td>'+esc(kCut(m[4],110))+'</td><td><span class="ktag '+g.c+'">'+g.t+'</span>'+(r?'<br><small>'+kD(r[1])+' '+r[2]+' '+esc(r[3])+'<br>'+esc(kCut(r[4],40))+'</small>':'')+'</td></tr>'}).join('')+'</table>'}
+  h+='<ol class="lst"><li>'+esc(n)+' 님이 쓴 글 '+said.length+'건</li>'+(own.length?'<li>'+esc(n)+' 님 방('+Object.keys(rooms).filter(function(ri){return KK.rooms[ri].nm.indexOf(n)>=0}).map(function(ri){return esc(kShort(KK.rooms[ri].nm))}).join(', ')+') '+own.length+'건</li>':'')+'<li>다른 방에서 이름이 나온 글 '+men.length+'건</li></ol>';
+  var asks=R.filter(function(m){return !kMe(m)&&kIsAsk(m)});
+  if(asks.length){h+='<b>관련 문의·요청 '+asks.length+'건</b> (최근 순)<table class="bt"><tr><th>날짜</th><th>내용</th><th>답</th></tr>'+asks.slice().reverse().slice(0,15).map(function(m){var g=kTag(m),r=g.r;return '<tr><td>'+kD(m[1])+'<br>'+m[2]+(m[3].indexOf(n)<0?'<br><small>'+esc(m[3])+'</small>':'')+'</td><td>'+esc(kCut(m[4],110))+'</td><td><span class="ktag '+g.c+'">'+g.t+'</span>'+(r?'<br><small>'+kD(r[1])+' '+r[2]+' '+esc(r[3])+'<br>'+esc(kCut(r[4],40))+'</small>':'')+'</td></tr>'}).join('')+'</table>'}
   else h+='<div class="note">문의·요청으로 보이는 글은 없습니다.</div>'}
  else{h+=' (최근 순 10건)<table class="bt"><tr><th>날짜</th><th>방·보낸 사람</th><th>내용</th></tr>'+R.slice(-10).reverse().map(function(m){return '<tr><td>'+kD(m[1])+' '+m[2]+'</td><td>'+esc(kShort(KK.rooms[m[0]].nm))+'<br><b>'+esc(m[3])+'</b></td><td>'+esc(kCut(m[4],100))+'</td></tr>'}).join('')+'</table>'}
  return {h:h+src,go:[['kakao','','카톡 기록에서 '+R.length+'건 모두 보기','',(t.who.concat(t.kw)).join(' ')]]}}
@@ -471,13 +480,68 @@ function bindKakao(){var i=$('kQ');if(!i)return;var tm;i.oninput=function(){clea
  $('main').querySelectorAll('[data-kc]').forEach(function(b){b.onclick=function(){var m=KK.msgs[+b.dataset.kc];S.kRoom=String(m[0]);S.kQ='';S.kFocus=m.i;S.kStart=null;render();var e=$('km'+m.i);if(e)e.scrollIntoView({block:'center'})}});
  $('main').querySelectorAll('[data-kr]').forEach(function(a){a.onclick=function(e){e.preventDefault();S.kRoom=a.dataset.kr;S.kQ='';S.kFocus=null;S.kStart=null;render();window.scrollTo(0,document.body.scrollHeight)}});
  if(S.kFocus!=null){var e=$('km'+S.kFocus);if(e)setTimeout(function(){e.scrollIntoView({block:'center'})},30)}}
+/* ---------- 통합 검색 · AI 도우미 ---------- */
+var SYN=[['ot','오티','잔업','연장근무','연장'],['급여','월급','임금','봉급','인건비','페이','명세서'],['매출','기성','세금계산서','청구','인보이스'],['시급','시간당','단가'],['환율','달러','usd'],['세금','원천','세전','세후','공제','4대보험','보험료'],['출근','공수','출력','근무일'],['입사','신규','채용'],['퇴사','그만','복귀','출국'],['통장','잔액','잔고','자금'],['손익','이익','적자','흑자','영업손익'],['이슈','문제','결정','미결'],['식대','식비'],['경비','지출','영수증','결의서'],['휴일','공휴일','일요일','주휴']];
+var QSTOP=/^(알려줘|알려|줘|뭐야|뭐|무엇|얼마|얼마야|얼마나|어떻게|왜|언제|누가|누구|있어|있나|있나요|해줘|보여줘|정리|정리해줘|좀|그리고|그럼|요약|전체|모든|모두|관련|대해|대한|확인|내용|해|하는|했어|했나|어때|이야|인가|될까|되나|같아|궁금|질문|문의)$/;
+function qTok(q){var w=String(q||'').toLowerCase().replace(/[?!.,"'「」()\[\]~:;/]/g,' ').split(/\s+/).map(function(x){return x.replace(/(은|는|이|가|을|를|의|에|에서|에게|로|으로|와|과|도|만|까지|부터|이랑|랑|하고|님|요)$/,'')}).filter(function(x){return x.length>=2&&!QSTOP.test(x)});
+ var G=[];w.forEach(function(x){var g=[x];SYN.forEach(function(s){if(s.some(function(y){return y===x||(x.length>=2&&y.length>=2&&(x.indexOf(y)>=0||y.indexOf(x)>=0))}))s.forEach(function(y){if(g.indexOf(y)<0)g.push(y)})});G.push(g)});return G}
+function qScore(k,G){var sc=0,hit=0;G.forEach(function(g){for(var i=0;i<g.length;i++){if(k.indexOf(g[i])>=0){sc+=Math.min(6,g[0].length)+(i===0?2:0);hit++;return}}});return hit?sc+hit*3:0}
+function uniSearch(q,lim){var G=qTok(q);if(!G.length)return [];var I=IDX||buildIdx(),out=[];
+ I.forEach(function(x){var s=qScore(x.k,G);if(s)out.push({src:'idx',x:x,sc:s+(x.kind==='메뉴'?-2:0)})});
+ if(KK&&isAdm()){var kt=kTerms(q),R=(kt.who.length||kt.kw.length)?kSearch(kt):[];
+  if(R.length)R.slice(-60).forEach(function(m){out.push({src:'kk',m:m,sc:8+qScore(m.l,G)})});
+  else KK.msgs.forEach(function(m){var s=qScore(m.l+' '+KK.rooms[m[0]].l,G);if(s>=6)out.push({src:'kk',m:m,sc:s-1})})}
+ out.sort(function(a,b){return b.sc-a.sc||(b.m&&a.m?(b.m[1]+b.m[2]>a.m[1]+a.m[2]?1:-1):0)});return out.slice(0,lim||60)}
+function h2t(h){var d=document.createElement('textarea');d.innerHTML=String(h||'').replace(/<\/(tr|li|div|p|h\d|ol|ul|table)>|<br\s*\/?>/gi,'\n').replace(/<\/t[dh]>/gi,' | ').replace(/<[^>]+>/g,'');return d.value.replace(/\n{3,}/g,'\n\n').trim()}
+function uniAnswer(q){var R=uniSearch(q,40);if(!R.length)return {h:'이 사이트 자료에서는 답을 찾지 못했습니다. 「도움말」이라고 쓰시면 물어볼 수 있는 것을 알려 드립니다.'};
+ var idx=R.filter(function(r){return r.src==='idx'}).slice(0,8),kk=R.filter(function(r){return r.src==='kk'}).slice(0,6),h='관련된 자료를 모았습니다.';
+ if(idx.length)h+='<ol class="lst">'+idx.map(function(r){var x=r.x;return '<li><span class="st b" style="margin:0">'+esc(x.kind)+'</span> <b>'+esc(x.t)+'</b><div class="bsrc">'+esc(String(x.s).slice(0,110))+'</div></li>'}).join('')+'</ol>';
+ if(kk.length)h+='<b>카톡 기록</b><ol class="lst">'+kk.map(function(r){var m=r.m;return '<li>'+kD(m[1])+' '+m[2]+' <b>'+esc(m[3])+'</b> <small>'+esc(KK.rooms[m[0]].s)+'</small><div class="bsrc" style="color:var(--ink)">'+esc(kCut(m[4],110))+'</div></li>'}).join('')+'</ol>';
+ if(!(S.ai&&S.ai.on))h+='<div class="note">※ AI 답 모드를 켜면 이 자료를 읽고 문장으로 정리해 답합니다(설정 › AI 도우미).</div>';
+ var go=idx.slice(0,3).map(function(r){var x=r.x;return [x.tab,x.ym,x.t.slice(0,14),x.ex&&x.ex.evQ]});if(kk.length)go.push(['kakao','','카톡 기록에서 보기','',q]);return {h:h,go:go}}
+function ctxBuild(q,rule){var L=[],src=[],n=0,P=S.P;
+ function put(kind,title,text,go){n++;src.push({n:n,kind:kind,t:title,go:go});L.push('[S'+n+'] ('+kind+') '+title+'\n'+String(text).slice(0,1600))}
+ if(rule&&rule.h&&!/찾지 못했습니다|관련된 자료를 모았습니다/.test(rule.h))put('사이트 계산 결과','질문에 대한 사이트 자동 계산',h2t(rule.h),rule.go&&rule.go[0]);
+ var ms=allMonths().slice(-8);put('월별 숫자','최근 '+ms.length+'개월 경영 숫자',ms.map(function(m){return ymLb(m)+': '+MET.map(function(mt){var v;try{v=mt[3](m)}catch(e){v=null}return mt[2]+' '+(isNum(v)?Math.round(v).toLocaleString()+(mt[0]==='ratio'?'%':'원'):'자료 없음')}).join(' / ')}).join('\n'),['year']);
+ ['이번 달 예상급여','재직 인원','결정 필요한 일'].forEach(function(cq){try{var r=botAnswer(cq);if(r&&r.h)put('사이트 계산 결과',cq,h2t(r.h),r.go&&r.go[0])}catch(e){}});
+ // 이름이 나온 사람: 급여·단가·이달 예상
+ var names={};Object.keys((P.payroll_people||{}).months||{}).forEach(function(m){(P.payroll_people.months[m]||[]).forEach(function(x){if(x.name)names[x.name]=1})});
+ ((P.pay_master||{}).people||[]).forEach(function(x){if(x.name)names[x.name]=1});
+ Object.keys(names).filter(function(nm){return nm.length>=2&&q.indexOf(nm)>=0}).slice(0,4).forEach(function(nm){var rows=[];Object.keys(P.payroll_people.months||{}).sort().forEach(function(m){(P.payroll_people.months[m]||[]).filter(function(x){return x.name===nm}).forEach(function(x){rows.push(ymLb(m)+' '+JSON.stringify(x))})});
+  var pm=((P.pay_master||{}).people||[]).filter(function(x){return x.name===nm})[0];var es=null;Object.keys((P.estimate||{}).months||{}).sort().slice(-1).forEach(function(m){(((P.estimate.months[m]||{}).people)||[]).forEach(function(x){if(x.name===nm)es=ymLb(m)+' 예상 '+JSON.stringify(x)})});
+  put('사람별 자료',nm+' 님 급여·단가',(rows.join('\n')||'급여 실적 없음')+'\n단가(공수표 기준): '+(pm?JSON.stringify(pm):'없음')+(es?'\n'+es:''),['pay'])});
+ if(P.pay_master)put('급여 기준','공통 급여 기준값','OT 시급(USD) '+P.pay_master.otRateUSD+' / 환율 '+JSON.stringify(P.pay_master.fx)+' / 환율 출처 '+JSON.stringify(P.pay_master.fxSrc)+' / 공휴일 '+JSON.stringify(P.pay_master.holidays)+' / '+(P.pay_master.extraRule?JSON.stringify(P.pay_master.extraRule).slice(0,600):''),['evid']);
+ var R=uniSearch(q,70),ki=0,ii=0;
+ R.forEach(function(r){if(r.src==='idx'&&ii<22){ii++;var x=r.x;put(x.kind,x.t,(x.s||'')+(x.ym?' ('+ymLb(x.ym)+')':''),[x.tab,x.ym,x.t.slice(0,14),x.ex&&x.ex.evQ])}
+  else if(r.src==='kk'&&ki<45){ki++;var m=r.m,g=(!kMe(m)&&kIsAsk(m))?kTag(m):null;put('카톡',m[1]+' '+m[2]+' '+m[3]+' · 방 「'+KK.rooms[m[0]].s+'」',m[4]+(g?'\n(답 상태: '+g.t+(g.r?' — '+g.r[1]+' '+g.r[2]+' '+g.r[3]+': '+kCut(g.r[4],80):'')+')':''),{kk:m.i})}});
+ var txt=L.join('\n\n');if(txt.length>85000)txt=txt.slice(0,85000);
+ return {text:txt,src:src}}
+function aiHtml(t,src){var e=esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[S(\d+)(?:\s*,\s*S?(\d+))*\]/g,function(all){return all.replace(/\[|\]/g,'').split(/\s*,\s*/).map(function(s){var k=s.replace(/\D/g,'');return '<button type="button" class="scite" data-sc="'+k+'">'+k+'</button>'}).join('')});
+ var out=[],tbl=[],list=null;function flushT(){if(!tbl.length)return;var rows=tbl.filter(function(r){return !/^\|?\s*:?-{2,}/.test(r)});out.push('<table class="bt">'+rows.map(function(r,i){var c=r.replace(/^\||\|$/g,'').split('|');return '<tr>'+c.map(function(x){return i===0?'<th>'+x.trim()+'</th>':'<td>'+x.trim()+'</td>'}).join('')+'</tr>'}).join('')+'</table>');tbl=[]}
+ function flushL(){if(list){out.push('<'+list.t+' class="lst">'+list.i.map(function(x){return '<li>'+x+'</li>'}).join('')+'</'+list.t+'>');list=null}}
+ e.split('\n').forEach(function(l){var s=l.trim();if(/^\|.*\|$/.test(s)){flushL();tbl.push(s);return}flushT();var m;
+  if((m=s.match(/^[-*•]\s+(.*)$/))){if(!list||list.t!=='ul'){flushL();list={t:'ul',i:[]}}list.i.push(m[1]);return}
+  if((m=s.match(/^\d+[.)]\s+(.*)$/))){if(!list||list.t!=='ol'){flushL();list={t:'ol',i:[]}}list.i.push(m[1]);return}
+  flushL();if((m=s.match(/^#{1,4}\s+(.*)$/))){out.push('<h4>'+m[1]+'</h4>');return}if(s)out.push('<div>'+s+'</div>')});flushT();flushL();
+ var used={};(t.match(/S\d+/g)||[]).forEach(function(s){used[+s.slice(1)]=1});var us=src.filter(function(s){return used[s.n]});
+ return '<span class="aitag">AI 답 · 사이트 자료 '+src.length+'건 읽음</span>'+out.join('')+(us.length?'<details class="baisrc"><summary>근거 자료 '+us.length+'건</summary><ol class="lst">'+us.map(function(s){return '<li><button type="button" class="scite" data-sc="'+s.n+'">'+s.n+'</button> <small>'+esc(s.kind)+'</small> '+esc(kCut(s.t,70))+'</li>'}).join('')+'</ol></details>':'')}
+var AI_URL='https://utca-ai.pages.dev/ask';
+function aiCall(o){o.token=S.token;return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).catch(function(){return {ok:false,err:'AI 중계 연결 실패'}})}
+function aiGo(s){if(!s||!s.go)return;var g=s.go;if(g.kk!=null){var m=KK.msgs[g.kk];S.kRoom=String(m[0]);S.kQ='';S.kFocus=m.i;S.kStart=null;goTab('kakao');return}if(g[1])S.ym=g[1];if(g[3]){S.evQ=g[3];S.evA='';S.evS=''}goTab(g[0]);if(window.innerWidth<700)botOpen()}
 /* ---------- 챗봇 (사이트 자료로만 답함, 바깥 AI로 자료가 나가지 않음) ---------- */
 var BOT={open:false,hist:[]};
 var BCHIPS=['정서진 부장 카톡 문의','답 안 한 카톡 문의','지난달 경영 요약','11월 인건비','10월과 11월 매출 비교','이번 달 예상급여','재직 인원','킹스턴 보고 없는 날','OT 계산 기준은?','결정 필요한 일'];
-function botOpen(){BOT.open=!BOT.open;$('bot').classList.toggle('hide',!BOT.open);$('botBtn').classList.toggle('hide',BOT.open);if(BOT.open){if(!BOT.hist.length)botSay('bot','안녕하세요, 부장님. 이 사이트에 있는 숫자·기준·이슈로 바로 답합니다.<br>예) 「11월 매출」 「10월과 11월 손익 비교」 「김OO 11월 급여」 「주휴 기준 근거」'+(isAdm()?'<br>카톡 대화도 찾습니다: 「정서진 부장 카톡 문의」 「답 안 한 카톡 문의」':''),null);$('bChips').innerHTML=BCHIPS.map(function(c){return '<button type="button" data-bq="'+esc(c)+'">'+esc(c)+'</button>'}).join('');setTimeout(function(){$('bQ').focus()},30)}}
-function botSay(who,html,go){BOT.hist.push(1);var d=document.createElement('div');d.className='bm '+who;d.innerHTML=html+(go&&go.length?'<div class="bgo">'+go.map(function(g){return '<button type="button" data-bt="'+g[0]+'" data-bym="'+(g[1]||'')+'" data-bev="'+(g[3]||'')+'" data-bk="'+esc(g[4]||'')+'">'+esc(g[2])+' →</button>'}).join('')+'</div>':'');$('bMsgs').appendChild(d);$('bMsgs').scrollTop=1e6;
+function botOpen(){BOT.open=!BOT.open;$('bot').classList.toggle('hide',!BOT.open);$('botBtn').classList.toggle('hide',BOT.open);if(BOT.open){if(!BOT.hist.length)botSay('bot','안녕하세요, 부장님. '+(S.ai&&S.ai.on?'<b>AI 답 모드</b>입니다. 궁금한 것을 문장으로 물어보세요. 사이트 자료(숫자·기준·이슈·급여'+(isAdm()?'·카톡':'')+')를 찾아 읽고 근거 번호와 함께 답합니다.<br>':'이 사이트에 있는 숫자·기준·이슈로 바로 답합니다.<br>')+'예) 「11월 매출」 「10월과 11월 손익 비교」 「김OO 11월 급여」 「주휴 기준 근거」'+(isAdm()?'<br>카톡 대화도 찾습니다: 「정서진 부장 카톡 문의」 「답 안 한 카톡 문의」':''),null);$('bChips').innerHTML=BCHIPS.map(function(c){return '<button type="button" data-bq="'+esc(c)+'">'+esc(c)+'</button>'}).join('');setTimeout(function(){$('bQ').focus()},30)}}
+function botSay(who,html,go){BOT.hist.push(1);var d=document.createElement('div');d.className='bm '+who;d.innerHTML=html+(go&&go.length?'<div class="bgo">'+go.map(function(g){return '<button type="button" data-bt="'+g[0]+'" data-bym="'+(g[1]||'')+'" data-bev="'+(g[3]||'')+'" data-bk="'+esc(g[4]||'')+'">'+esc(g[2])+' →</button>'}).join('')+'</div>':'');$('bMsgs').appendChild(d);$('bMsgs').scrollTop=1e6;d.querySelectorAll('[data-sc]').forEach(function(b){b.onclick=function(){aiGo((d._src||[]).filter(function(s){return s.n===+b.dataset.sc})[0])}});
  d.querySelectorAll('[data-bt]').forEach(function(b){b.onclick=function(){if(b.dataset.bym)S.ym=b.dataset.bym;if(b.dataset.bev){S.evQ=b.dataset.bev;S.evA='';S.evS=''}if(b.dataset.bt==='kakao'){S.kQ=b.dataset.bk||'';S.kRoom='';S.kFocus=null;S.kStart=null;S.kLim=150}goTab(b.dataset.bt);if(window.innerWidth<700)botOpen()}})}
-function botAsk(q){q=String(q||'').trim();if(!q)return;botSay('me',esc(q));if(isAdm()&&kIntent(q)){if(!KK)botSay('bot','카톡 기록을 불러오는 중입니다…');kLoad().then(function(){var r;try{r=kAnswer(q)}catch(e){r={h:'카톡 기록을 찾다 문제가 생겼습니다. ('+esc(e.message)+')'}}botSay('bot',r.h,r.go)});return}var r;try{r=botAnswer(q)}catch(e){r={h:'답을 만들다 문제가 생겼습니다. 다르게 물어봐 주세요. ('+esc(e.message)+')'}}setTimeout(function(){botSay('bot',r.h,r.go)},120)}
+function botAsk(q,quick){q=String(q||'').trim();if(!q)return;botSay('me',esc(q));BOT.h2=BOT.h2||[];
+ var pre=(isAdm()&&!KK)?kLoad():Promise.resolve(KK);
+ function rule(){var r;try{r=(isAdm()&&KK&&kIntent(q))?kAnswer(q):botAnswer(q)}catch(e){r={h:'답을 만들다 문제가 생겼습니다. 다르게 물어봐 주세요. ('+esc(e.message)+')'}}return r}
+ if(quick||!(S.ai&&S.ai.on)){if(isAdm()&&!KK&&kIntent(q))botSay('bot','<span class="bthink">카톡 기록을 불러오는 중입니다</span>');pre.then(function(){var r=rule();botSay('bot',r.h,r.go)});return}
+ var th=document.createElement('div');th.className='bm bot';th.innerHTML='<span class="bthink">사이트 자료를 찾아 답을 만드는 중입니다</span>';$('bMsgs').appendChild(th);$('bMsgs').scrollTop=1e6;
+ pre.then(function(){var r=rule(),c=ctxBuild(q,r);return aiCall({q:q,ctx:c.text,hist:BOT.h2.slice(-6)}).then(function(a){th.remove();
+  if(a&&a.ok){BOT.h2.push({r:'me',t:q});BOT.h2.push({r:'bot',t:a.a.slice(0,2500)});botSay('bot',aiHtml(a.a,c.src),null);var last=$('bMsgs').lastChild;last._src=c.src;S.ai.today=(S.ai.today||0)+1}
+  else{var why=a&&a.err==='nokey'?'AI 답 모드가 꺼져 있어':'AI 답을 받지 못해('+esc((a&&a.err)||'연결 오류')+')';botSay('bot',r.h+'<div class="note">※ '+why+' 사이트 계산으로 답했습니다.</div>',r.go)}})}).catch(function(e){th.remove();var r=rule();botSay('bot',r.h,r.go)})}
 function kNow(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,7)}
 function qMonths(q){var all=allMonths(),out=[],m,re=/(20\d{2})\s*[.\-년]\s*(\d{1,2})|(\d{1,2})\s*월/g;
  while((m=re.exec(q))){var y=m[1]?+m[1]:null,mo=+(m[2]||m[3]);if(mo<1||mo>12)continue;if(!y){var c=all.filter(function(k){return +k.slice(5)===mo}).pop();y=c?+c.slice(0,4):+kNow().slice(0,4)}var k=y+'-'+String(mo).padStart(2,'0');if(out.indexOf(k)<0)out.push(k)}
@@ -544,14 +608,11 @@ function botAnswer(q){var P=S.P,F=FD(),E=(P.meta||{}).evidence||{},ms=qMonths(q)
    var pm=payM(m);if(mets.some(function(mt){return mt[0]==='pay'})&&pm&&pm.note)h+='<div class="bsrc" style="color:var(--orange)">※ '+esc(pm.note)+'</div>';
    go.push(['month',m,ymLb(m)+' 월 집계표'])}
   h+='<div class="bsrc">근거: '+mets.map(function(mt){return mt[2].replace(/\(.*\)/,'')+' = '+mt[5]}).join(' · ')+'</div>';return {h:h,go:go}}
- // 9) 찾기로 넘김
- var res=findIdx(q,8);if(!res.length){var ws=q.split(/\s+/).filter(function(w){return w.length>=2});ws.forEach(function(w){findIdx(w,6).forEach(function(x){if(res.indexOf(x)<0&&res.length<8)res.push(x)})})}
- if(res.length){return {h:'바로 답할 숫자는 없지만, 사이트에서 관련된 것을 찾았습니다.<ol class="lst">'+res.slice(0,6).map(function(x){return '<li><span class="st b" style="margin:0">'+esc(x.kind)+'</span> <b>'+esc(x.t)+'</b><div class="bsrc">'+esc(String(x.s).slice(0,90))+'</div></li>'}).join('')+'</ol>',go:res.slice(0,3).map(function(x){return [x.tab,x.ym,x.t.slice(0,14),x.ex&&x.ex.evQ]})}}
- return {h:'이 사이트 자료에서는 답을 찾지 못했습니다. 「도움말」이라고 쓰시면 물어볼 수 있는 것을 알려 드립니다. 사이트에 없는 내용은 조조(Aside)에게 따로 물어봐 주세요.'}}
+ return uniAnswer(q)}
 function bindFindBot(){$('btnFind').onclick=openFind;$('sX').onclick=function(){$('srch').classList.add('hide')};$('srch').onclick=function(e){if(e.target.id==='srch')$('srch').classList.add('hide')};
  $('sQ').oninput=drawFind;$('sR').addEventListener('click',function(e){var a=e.target.closest('[data-fq]');if(a){e.preventDefault();$('sQ').value=a.dataset.fq;drawFind()}});
  document.addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();if((e.key==='/'&&t!=='input'&&t!=='textarea')||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openFind()}if(e.key==='Escape'){$('srch').classList.add('hide')}});
- $('botBtn').onclick=botOpen;$('bX').onclick=botOpen;$('bF').onsubmit=function(e){e.preventDefault();var q=$('bQ').value;$('bQ').value='';botAsk(q)};$('bChips').onclick=function(e){var b=e.target.closest('[data-bq]');if(b)botAsk(b.dataset.bq)};$('botBtn').classList.remove('hide')}
+ $('botBtn').onclick=botOpen;$('bX').onclick=botOpen;$('bF').onsubmit=function(e){e.preventDefault();var q=$('bQ').value;$('bQ').value='';botAsk(q)};$('bChips').onclick=function(e){var b=e.target.closest('[data-bq]');if(b)botAsk(b.dataset.bq,true)};$('botBtn').classList.remove('hide')}
 /* ---------- 현장별 출근 (법인 관리 플랫폼 숫자만) ---------- */
 function FD(){return (S.P.meta||{}).field||{}}
 function ccLine(){var c=FD().cc;return c?'법인 관리 플랫폼 '+esc(c.ver||'')+' ('+esc(c.fileDate||'')+' 판, '+esc(c.read||'')+' 읽음)':'법인 관리 플랫폼 자료 없음'}
@@ -724,10 +785,15 @@ function vSrc(){var P=S.P,names={payroll_actual:'급여 실적(한성회계법�
 /* ---------- 8. 설정 ---------- */
 function vSet(){var h='<div class="bar"><h2>설정</h2></div><div class="card"><h3>내 PIN 바꾸기</h3><div class="grid k5"><input id="pOld" type="password" inputmode="numeric" placeholder="지금 PIN"><input id="pNew" type="password" inputmode="numeric" placeholder="새 PIN (숫자 4~8)"><button class="btn pri" id="pBtn">바꾸기</button></div></div>';
  if(S.me.role==='admin'){h+='<div class="card sec"><h3>사용자 · 권한 <small>관리 = 모두 + 사용자 관리 · 임원 = 모두 보기 · 요약 보기 = 사람별 금액 없음</small></h3><div class="tw"><table><thead><tr><th>이름</th><th>권한</th><th>상태</th><th>바꾼 때</th><th></th></tr></thead><tbody>'+(S.users||[]).map(function(u){return '<tr><td><b>'+esc(u.name)+'</b></td><td><select data-role="'+u.id+'">'+['admin','exec','view'].map(function(r){return '<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+{admin:'관리',exec:'임원',view:'요약 보기'}[r]+'</option>'}).join('')+'</select></td><td>'+badge(u.on?'정상':'자료 없음').replace('자료 없음','꺼짐')+'</td><td class="mono">'+esc(u.at||'')+'</td><td><button class="btn sm" data-pin="'+u.id+'">PIN 새로</button> <button class="btn sm" data-tog="'+u.id+'" data-on="'+(u.on?1:0)+'">'+(u.on?'끄기':'켜기')+'</button></td></tr>'}).join('')+'</tbody></table></div>';
-  h+='<div class="grid k5 sec"><input id="uName" placeholder="이름 (예: 정종은)"><select id="uRole"><option value="exec">임원</option><option value="view">요약 보기</option><option value="admin">관리</option></select><input id="uPin" type="password" inputmode="numeric" placeholder="처음 PIN (숫자 4~8)"><button class="btn pri" id="uAdd">사용자 추가</button></div><div class="note">PIN은 카톡·문자로 보내지 말고 직접 전해 주세요. 받은 분은 「설정 → 내 PIN 바꾸기」로 바꿉니다.</div></div>';
+  h+='<div class="grid k5 sec"><input id="uName" placeholder="이름 (예: 정종은)"><select id="uRole"><option value="exec">임원</option><option value="view">요약 보기</option><option value="admin">관리</option></select><input id="uPin" type="password" inputmode="numeric" placeholder="처음 PIN (숫자 4~8)"><button class="btn pri" id="uAdd">사용자 추가</button></div><div class="note">PIN은 카톡·문자로 보내지 말고 직접 전해 주세요. 받은 분은 「설정 → 내 PIN 바꾸기」로 바꿉니다.</div></div>'+aiCard();
   if(S.log)h+='<div class="card sec"><h3>최근 기록</h3><div class="tw"><table><thead><tr><th>때</th><th>누가</th><th>무엇</th><th>내용</th></tr></thead><tbody>'+S.log.map(function(l){return '<tr><td class="mono">'+esc(l[0])+'</td><td>'+esc(l[1])+'</td><td>'+esc(l[2])+'</td><td>'+esc(l[3])+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
  return h}
-function bindSet(){var pb=$('pBtn');if(pb)pb.onclick=function(){call({op:'pin',old:$('pOld').value,pin:$('pNew').value}).then(function(r){toast(r.ok?'PIN을 바꿨습니다.':r.err)})};
+function aiCard(){var a=S.ai||{},mo=a.month||{};var st=a.on?'<span class="st g" style="margin:0">켜짐</span>':(a.hasKey?'<span class="st o" style="margin:0">꺼짐</span>':'<span class="st o" style="margin:0">키 없음 (사이트 계산 답만)</span>');
+ return '<div class="card sec"><h3>AI 도우미 (Gemini) <small>이카운트 「AI 문의하기」처럼 문장으로 묻고, 사이트 자료를 읽어 답합니다</small></h3>'+
+ '<ol class="lst"><li>상태 '+st+(a.model?' · 모델 <b>'+esc(a.model)+'</b>':'')+'</li><li>오늘 <b>'+(a.today||0)+'</b> / '+(a.max||300)+'번 · 이번 달 '+(mo.n||0)+'번 (읽은 글자 단위 '+(mo.tin||0).toLocaleString()+' · 쓴 글자 단위 '+(mo.tout||0).toLocaleString()+')</li></ol>'+
+ '<div class="grid k5 sec"><input id="aiKey" type="password" autocomplete="off" placeholder="Gemini API 키 붙여넣기 (유료 결제 연결된 키)"><button class="btn pri" id="aiSave">키 저장·켜기</button>'+(a.hasKey?'<button class="btn" id="aiTog" data-on="'+(a.on?1:0)+'">'+(a.on?'AI 끄기':'AI 켜기')+'</button><button class="btn" id="aiDel">키 지우기</button>':'')+'</div>'+
+ '<div class="note"><ol class="lst"><li>질문할 때 보내는 것: 질문과 관련된 사이트 자료(월별 숫자·기준·이슈·이름이 나온 사람 급여·카톡 기록 일부). 주민번호·전화·계좌는 이미 가려진 상태입니다.</li><li>결제가 연결된 <b>유료 키</b>만 쓰세요. 무료 키는 보낸 자료가 구글 서비스 개선에 쓰일 수 있습니다.</li><li>키는 서버(스크립트 속성)에만 저장되고 화면·자료·기록에 다시 나오지 않습니다. 하루 300번까지만 묻습니다.</li><li>AI가 꺼져 있거나 답을 못 받으면 사이트 계산 답으로 자동 대신합니다. 아래 자주 묻는 질문 버튼은 AI 없이 바로 답합니다.</li></ol></div></div>'}
+function bindSet(){var as=$("aiSave");if(as)as.onclick=function(){var k=$("aiKey").value.trim();if(!k){toast("키를 붙여 넣어 주세요.");return}as.disabled=true;call({op:"ai",mode:"key",key:k}).then(function(r){as.disabled=false;$("aiKey").value="";if(r.ai)S.ai=r.ai;toast(r.ok?"AI 도우미를 켰습니다.":r.err);render()})};var at=$("aiTog");if(at)at.onclick=function(){call({op:"ai",mode:at.dataset.on==="1"?"off":"on"}).then(function(r){if(r.ai)S.ai=r.ai;toast(r.ok?"바꿨습니다.":r.err);render()})};var ad=$("aiDel");if(ad)ad.onclick=function(){if(!confirm("AI 키를 지울까요?"))return;call({op:"ai",mode:"del"}).then(function(r){if(r.ai)S.ai=r.ai;render()})};var pb=$('pBtn');if(pb)pb.onclick=function(){call({op:'pin',old:$('pOld').value,pin:$('pNew').value}).then(function(r){toast(r.ok?'PIN을 바꿨습니다.':r.err)})};
  var ua=$('uAdd');if(ua)ua.onclick=function(){call({op:'users',mode:'add',name:$('uName').value.trim(),role:$('uRole').value,pin:$('uPin').value.trim()}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;toast('추가했습니다.');render()})};
  document.querySelectorAll('[data-role]').forEach(function(s){s.onchange=function(){call({op:'users',mode:'role',id:s.dataset.role,role:s.value}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;toast('권한을 바꿨습니다.')})}});
  document.querySelectorAll('[data-tog]').forEach(function(b){b.onclick=function(){call({op:'users',mode:b.dataset.on==='1'?'off':'on',id:b.dataset.tog}).then(function(r){if(!r.ok){toast(r.err);return}S.users=r.users;render()})}});
