@@ -100,8 +100,11 @@ tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
 /* 인쇄: A4 세로, 월 집계표 */
 @page{size:A4;margin:9mm}
 @media print{
- header,nav,.bar .btn,.bar select,.noprint,#toast{display:none!important}
- body{background:#fff;font-size:12.5px}
+ header,nav,.bar,.noprint,#toast{display:none!important}
+ .kpi .vl{font-size:17px!important} .pl3{font-size:11px!important} .sumbox li{font-size:11.5px;margin:2px 0}
+ html,body{background:#fff!important;font-size:12px}
+ table{font-size:11.5px} th{font-size:11px;padding:5px 7px} td{padding:5px 7px}
+ .card{break-inside:auto!important} .kpi{break-inside:avoid!important} .iss{break-inside:avoid;padding:6px 0} .iss .dd{font-size:11.5px} .src{font-size:10px} .card h3{font-size:14px;margin-bottom:6px} .sec{margin-top:10px} .note{font-size:10.5px} .kpi .lb{font-size:11.5px} .kpi .sub{font-size:10.5px} .badge{font-size:10px;padding:1px 6px}
  main{max-width:none;padding:0}
  .card{border:1px solid #BFC6D3;break-inside:avoid;padding:10px 12px;border-radius:8px}
  th{position:static} thead{display:table-header-group} tr{break-inside:avoid}
@@ -144,7 +147,7 @@ tr.click{cursor:pointer} tr.click:hover td{background:#F8FAFD}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v001', APP_BUILT='2026.12.22 03:38', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v001', APP_BUILT='2026.12.22 03:41', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -236,7 +239,7 @@ function vHome(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym));var est=curEst();var
   +kcard('인건비 (급여 총지급)',big(k.pay),diffTxt(k.pay,kp.pay)+'<br>지급 인원 '+(isNum(k.n)?k.n+'명':'-')+(isNum(k.gsTot)?' · 공수표 급여합계 '+big(k.gsTot):''),'pay',isNum(k.pay)?'':'자료 없음')
   +kcard('매출 대비 인건비',P1(k.ratio),'인건비 ÷ 매출(공급가)','month',isNum(k.ratio)?(k.ratio>85?'급함':k.ratio>70?'확인 필요':'정상'):'자료 없음')
   +kcard('영업손익 (이카운트)',big(k.op),'UTCA + GTC 합계 · 전표 반영분 기준','ecount',isNum(k.op)?'':'자료 없음')
-  +kcard('월말 통장 잔액',big(k.cash),'이카운트 통장 잔액 합계','ecount',isNum(k.cash)?'':'자료 없음')+'</div>';
+  +kcard('월말 통장 잔액',big(k.cash),'이카운트 통장 잔액 합계','ecount',isNum(k.cash)?'':'자료 없음')+'</div>'+sumBox(ym);
  if(est){var last=est.days&&est.days[est.days.length-1]||{};h+='<div class="card sec kpi" data-go="est"><h3>이번 달 급여 미리보기 <small>'+ymLabel(est.ym)+' · '+esc(est.asOf||'')+' 출력일보까지</small></h3><div class="grid k5" style="gap:8px">'
   +mini('오늘까지 쌓인 급여',big(last.cumTotalKRW))+mini('월말 예상 급여',big(last.projMonthEndKRW))+mini('지난달 실제 지급',big((payM(prevYm(est.ym))||{}).gross))+mini('보고된 OT 누계',isNum(est.otTotal)?est.otTotal+'시간':'-')+mini('적용 환율',isNum(est.fxUsed)?est.fxUsed.toLocaleString()+'원/$':'-')+'</div><div class="note">특별추가·개인경비·식대선지급은 출력일보로 알 수 없어 빠져 있습니다. 「일별 예상급여」에서 날짜별로 봅니다.</div></div>'}
  var ms=allMonths().slice(-8);h+='<div class="grid k2 sec"><div class="card"><h3>월별 매출과 인건비 <small>최근 '+ms.length+'개월</small></h3>'+barChart(ms.map(function(m){var x=kpis(m);return{lb:(+m.slice(5))+'월',a:x.sales,b:x.pay,c:x.exp}}),[{k:'a',n:'매출(공급가)',c:'#2A3A5E'},{k:'b',n:'인건비',c:'#C08A2B'},{k:'c',n:'개인경비·법인카드',c:'#8FA3C8'}],{label:'월별 매출 인건비'})+'</div>';
@@ -247,11 +250,20 @@ function mini(lb,v){return '<div style="background:var(--soft);border-radius:10p
 function flowHtml(ym){var ck=((S.P.checklist||{}).months||{})[ym]||{};var steps=(S.P.checklist||{}).steps||[];if(!steps.length)return '<div class="empty">월 마감 점검 자료가 아직 없습니다.</div>';
  return '<div class="flow">'+steps.map(function(s,i){var c=ck[s.id]||{};return '<div class="step"><div class="no">'+String(i+1).padStart(2,'0')+'</div><div class="nm">'+esc(s.name)+'</div>'+badge(c.st||'확인 필요')+(c.note?'<div class="note" style="margin-top:4px">'+esc(c.note)+'</div>':'')+'</div>'}).join('')+'</div>'}
 
+function sumLines(ym){var k=kpis(ym),kp=kpis(prevYm(ym)),L=[];var ch=function(a,b){return isNum(a)&&isNum(b)&&b?(a>=b?'지난달보다 '+big(a-b)+' 늘었습니다':'지난달보다 '+big(b-a)+' 줄었습니다'):'지난달 자료가 없습니다'};
+ if(isNum(k.sales))L.push(['매출','발행 기준 매출(공급가)은 '+big(k.sales)+'이며 '+ch(k.sales,kp.sales)+'.'+(k.pending?' 발행 확인이 필요한 청구 '+big(k.pending)+'은 합계에서 뺐습니다.':'')]);
+ if(isNum(k.pay))L.push(['인건비','한성회계법인 신고 기준 인건비는 '+big(k.pay)+'('+(isNum(k.n)?k.n+'명':'')+')이며 '+ch(k.pay,kp.pay)+'.'+(isNum(k.ratio)?' 매출 대비 '+P1(k.ratio)+'입니다.':'')+(isNum(k.gsTot)?' 이사님 공수표 급여합계는 '+big(k.gsTot)+'(차이 '+big(k.gsTot-k.pay)+', 미국 지급분 등 확인 필요)입니다.':'')]);
+ if(isNum(k.op))L.push(['손익','이카운트 영업손익은 '+big(k.op)+'입니다. 이카운트는 급여를 지급일 기준으로 잡아, 전월분 급여가 이달 비용으로 들어갑니다.']);
+ var un=(((S.P.ecount||{}).UTCA||{}).unposted)||{};if(isNum(k.cash))L.push(['자금','월말 신한 법인통장 잔액은 '+big(k.cash)+'입니다.'+(isNum(un.count)?' 이카운트에 전표가 없는 통장 거래가 '+un.count+'건('+esc(String(un.asOf||'').slice(5,10))+' 기준) 남아 있습니다.':'')]);
+ var dn=issM(ym).filter(function(x){return x.status==='결정 필요'});var opn=((S.P.issues||{}).open||[]);if(opn.length)L.push(['결정',''+opn.length+'건이 결정·확인을 기다리고 있습니다. '+opn.slice(0,3).map(function(o){return esc(o.title)}).join(' / ')+(opn.length>3?' 외':'')]);
+ var e=curEst();if(e&&e.days&&e.days.length){var l=e.days[e.days.length-1];L.push(['예상급여',ymLabel(e.ym)+' 급여는 출력일보 기준 월말 '+big(l.projMonthEndKRW)+'로 예상됩니다('+esc(e.asOf||'')+' 기준, 특별추가·개인경비 제외).'])}
+ return L}
+function sumBox(ym){var L=sumLines(ym);if(!L.length)return '';return '<div class="card sec sumbox"><h3>이달 핵심 <small>자료에서 자동으로 정리한 문장입니다</small></h3><ol class="lst">'+L.map(function(x){return '<li><span class="badge b-ref">'+x[0]+'</span> '+x[1]+'</li>'}).join('')+'</ol></div>'}
 /* ---------- 2. 월 집계표 (대표님 보고용, 인쇄 A4) ---------- */
 function vMonth(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym)),pay=payM(ym),rev=revM(ym),ex=expM(ym),gs=gsM(ym),iss=issM(ym);
  var h='<div class="bar"><h2>월 집계표</h2>'+monthSel()+'<div class="sp"></div><button class="btn pri" onclick="window.print()">A4로 인쇄·PDF 저장</button></div>';
  h+='<div class="printhead"><div><b>UTCA·GTC 월 경영 집계 '+ymLabel(ym)+'</b><div style="font-size:12px">(주)유티씨에이솔루션 · (주)지티씨엔지니어링코리아</div></div><div style="text-align:right;font-size:12px">'+APP_VER+' · 자료 기준 '+esc((S.P.meta||{}).dataAt||'')+'<br>작성: 이혜영 부장</div></div>';
- h+='<div class="grid k5">'+kcard('매출 (공급가)',big(k.sales),diffTxt(k.sales,kp.sales),'month')+kcard('인건비',big(k.pay),diffTxt(k.pay,kp.pay),'pay')+kcard('매출 대비 인건비',P1(k.ratio),'인건비 ÷ 매출','month')+kcard('개인경비·법인카드',big(k.exp),diffTxt(k.exp,kp.exp),'month')+kcard('영업손익 (이카운트)',big(k.op),'전표 반영분 기준','ecount')+'</div>';
+ h+='<div class="grid k5">'+kcard('매출 (공급가)',big(k.sales),diffTxt(k.sales,kp.sales),'month')+kcard('인건비',big(k.pay),diffTxt(k.pay,kp.pay),'pay')+kcard('매출 대비 인건비',P1(k.ratio),'인건비 ÷ 매출','month')+kcard('개인경비·법인카드',big(k.exp),diffTxt(k.exp,kp.exp),'month')+kcard('영업손익 (이카운트)',big(k.op),'전표 반영분 기준','ecount')+'</div>'+sumBox(ym);
  // 1 매출
  h+='<div class="card sec"><h3>1. 매출 · 기성 · 세금계산서 <small>'+rev.list.length+'건</small></h3>';
  if(rev.list.length){h+='<div class="tw"><table><thead><tr><th>법인</th><th>거래처 · 현장</th><th>구분</th><th>발행일</th><th class="n">공급가</th><th class="n">부가세</th><th class="n">외화</th><th>상태</th></tr></thead><tbody>'+rev.list.map(function(r){return '<tr><td>'+esc(r.company)+'</td><td>'+esc(r.client)+(r.site?' · '+esc(r.site):'')+'</td><td>'+esc(r.kind||'')+'</td><td class="mono">'+esc(r.issueDate||'')+'</td><td class="n">'+Wn(r.supplyKRW)+'</td><td class="n">'+Wn(r.vatKRW)+'</td><td class="n">'+(isNum(r.amountFX)?esc(r.currency||'')+' '+r.amountFX.toLocaleString():'')+'</td><td>'+badge(r.status||'확인 필요')+'</td></tr>'}).join('')+'<tr class="tot"><td colspan="4">발행 합계 (매출 기준)</td><td class="n">'+Wn(rev.supply)+'</td><td class="n">'+Wn(rev.total!=null&&rev.supply!=null?rev.total-rev.supply:null)+'</td><td></td><td></td></tr>'+(rev.pendN?'<tr><td colspan="4" style="color:var(--orange);font-weight:700">발행일 확인 필요 '+rev.pendN+'건 (합계에서 뺌)</td><td class="n" style="color:var(--orange);font-weight:700">'+Wn(rev.pending)+'</td><td colspan="3"></td></tr>':'')+'</tbody></table></div>'}else h+='<div class="empty">이 달 매출 자료가 아직 없습니다.</div>';
@@ -280,7 +292,7 @@ function vMonth(){var ym=S.ym,k=kpis(ym),kp=kpis(prevYm(ym)),pay=payM(ym),rev=re
  h+='<div class="card sec"><h3>6. 이달 주요 이슈 · 결정 <small>'+iss.length+'건</small></h3>'+issList(iss)+'</div>';
  return h}
 function plTable(ms){var rows=[];['UTCA','GTC'].forEach(function(c){ms.forEach(function(m){var p=plM(m,c);if(p)rows.push({c:c,m:m,p:p})})});if(!rows.length)return '<div class="empty">이카운트 손익 자료가 아직 없습니다.</div>';
- return '<div class="tw"><table><thead><tr><th>법인</th><th>달</th><th class="n">매출</th><th class="n">매출원가</th><th class="n">판매관리비</th><th class="n">영업손익</th><th>큰 비용 3개</th></tr></thead><tbody>'+rows.map(function(r){var p=r.p,cg=sum(Object.keys(p.cogs||{}).map(function(k){return p.cogs[k]})),sg=sum(Object.keys(p.sga||{}).map(function(k){return p.sga[k]}));var all=[];[p.cogs||{},p.sga||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(isNum(o[k]))all.push([k,o[k]])})});all.sort(function(a,b){return b[1]-a[1]});return '<tr><td>'+r.c+'</td><td>'+(+r.m.slice(5))+'월</td><td class="n">'+Wn(p.sales)+'</td><td class="n">'+Wn(cg)+'</td><td class="n">'+Wn(sg)+'</td><td class="n" style="color:'+(isNum(p.opProfit)&&p.opProfit<0?'var(--red)':'inherit')+'">'+Wn(p.opProfit)+'</td><td style="font-size:14.5px">'+all.slice(0,3).map(function(x){return esc(x[0])+' '+big(x[1])}).join('<br>')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+ return '<div class="tw"><table><thead><tr><th>법인</th><th>달</th><th class="n">매출</th><th class="n">매출원가</th><th class="n">판매관리비</th><th class="n">영업손익</th><th>큰 비용 3개</th></tr></thead><tbody>'+rows.map(function(r){var p=r.p,cg=sum(Object.keys(p.cogs||{}).map(function(k){return p.cogs[k]})),sg=sum(Object.keys(p.sga||{}).map(function(k){return p.sga[k]}));var all=[];[p.cogs||{},p.sga||{}].forEach(function(o){Object.keys(o).forEach(function(k){if(isNum(o[k]))all.push([k,o[k]])})});all.sort(function(a,b){return b[1]-a[1]});return '<tr><td>'+r.c+'</td><td>'+(+r.m.slice(5))+'월</td><td class="n">'+Wn(p.sales)+'</td><td class="n">'+Wn(cg)+'</td><td class="n">'+Wn(sg)+'</td><td class="n" style="color:'+(isNum(p.opProfit)&&p.opProfit<0?'var(--red)':'inherit')+'">'+Wn(p.opProfit)+'</td><td class="pl3" style="font-size:14.5px">'+all.slice(0,3).map(function(x){return esc(x[0])+' '+big(x[1])}).join('<br>')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function cashTable(ym){var c=cashM(ym);if(!c.list.length)return '<div class="note">월말 통장 잔액 자료 없음</div>';return '<div class="tw sec"><table><thead><tr><th>법인</th><th>통장</th><th>기준일</th><th class="n">잔액</th></tr></thead><tbody>'+c.list.map(function(x){var a=x.a;return '<tr><td>'+x.c+'</td><td>'+esc(a.account||'')+'</td><td class="mono">'+esc(x.d)+'</td><td class="n">'+(isNum(a.balanceKRW)?Wn(a.balanceKRW)+'원':isNum(a.balanceFX)?esc(a.currency||'')+' '+a.balanceFX.toLocaleString():'-')+'</td></tr>'}).join('')+'<tr class="tot"><td colspan="3">원화 합계</td><td class="n">'+Wn(c.total)+'원</td></tr></tbody></table></div>'}
 function issList(a){if(!a.length)return '<div class="empty">정리된 이슈가 없습니다.</div>';var o={'결정 필요':0,'진행':1,'완료':2};a=a.slice().sort(function(x,y){return (o[x.status]||1)-(o[y.status]||1)||String(y.date).localeCompare(String(x.date))});return a.map(function(x){return '<div class="iss"><div class="dt">'+esc(String(x.date||'').slice(5))+'</div><div><div class="tt">'+badge(x.status||'진행')+' <span class="badge b-gray">'+esc(x.area||'')+'</span> '+esc(x.title)+'</div><div class="dd">'+esc(x.detail||'')+(x.who?' · '+esc(x.who):'')+'</div><div class="src">근거: '+esc(x.src||'')+'</div></div></div>'}).join('')}
 
