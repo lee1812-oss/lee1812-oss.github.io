@@ -3,46 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#1B2540">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UTCA 소통">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <title>UTCA 음성 소통</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-:root{--nv:#0E3A63;--nv2:#1A5A8A;--nv3:#4C7FAE;--cr:#EAF3FB;--gd:#2E86C1;--bg:#F1F4F8;--tx:#121A26;--sub:#4A5568;--ln:#D6DEE8;--red:#D32F2F;--or:#C25E00;--gr:#1F7A45;--bl:#1F5FA8}
+:root{--nv:#1B2540;--nv2:#2A3A5E;--nv3:#41557F;--cr:#EEF1F6;--gd:#2457A6;--bg:#F3F5F8;--tx:#1A1F2B;--sub:#3A4252;--ln:#D9DEE7;--red:#B3261E;--or:#B85E00;--gr:#1E7B4C;--bl:#2457A6;--soft:#EEF1F6;--greenbg:#E5F4EC;--orangebg:#FFF1DF;--redbg:#FCE8E6;--bluebg:#E7EFFB;--gold:#E8C77A}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:100%;overflow-x:hidden}
 html.fs1{font-size:17px}html.fs2{font-size:19px}html.fs3{font-size:22px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;width:100%;max-width:100vw;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;width:100%;max-width:100vw;background:var(--bg);color:var(--tx);font-family:Pretendard,"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:54px;padding:0 16px;font-weight:700}
 input,textarea,select{font:inherit;color:var(--tx);max-width:100%}
 img{max-width:100%}
-.wrap{max-width:680px;width:100%;margin:0 auto}
-header{background:#fff;color:var(--tx);padding:calc(env(safe-area-inset-top) + 8px) 0 0;box-shadow:0 2px 10px rgba(14,58,99,.10);position:relative;z-index:5;flex:none}
-.hd1{display:flex;align-items:center;gap:10px;padding:0 14px}
-.logo{height:2.4rem;width:auto;flex:none;display:block}
-.ttl{flex:1;min-width:0;border-left:2px solid #E1E7EF;padding-left:10px;line-height:1.25}
-.ttl b{display:block;font-size:1.08rem;color:var(--nv);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttl small{display:block;font-size:.74rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.net{flex:none;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#E5F4EA;color:var(--gr);white-space:nowrap}
-.net.off{background:#FDE7E7;color:var(--red)}
-.ib{flex:none;min-height:44px;min-width:44px;padding:0;background:#EEF3F9;color:var(--nv);border-radius:12px;font-size:1.05rem}
-.clk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 14px 8px}
-.ck{background:linear-gradient(135deg,#0E3A63,#1A5A8A);color:#fff;border-radius:14px;padding:7px 12px;overflow:hidden}
-.ck.us{background:linear-gradient(135deg,#123052,#2C4F78)}
-.ck span{display:block;font-size:.74rem;color:#CFE0F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ck b{display:block;font-size:1.15rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 14px 10px;padding:4px;background:#EEF2F7;border-radius:14px}
-.tabs button{background:none;color:var(--sub);border-radius:11px;min-height:46px;padding:0 6px;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs button.on{background:#fff;color:var(--nv);box-shadow:0 1px 4px rgba(14,58,99,.18)}
-.rooms{display:none;gap:6px;margin:0 14px 8px}.rooms.on{display:grid}
+.wrap{max-width:1100px;width:100%;margin:0 auto}
+#p-chat,#p-todo,#p-set,footer .wrap{max-width:760px;margin-left:auto;margin-right:auto}
+/* ---- 머리 (경영관리 본부와 같은 틀) ---- */
+.plat{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:calc(env(safe-area-inset-top) + 4px) 12px 4px;background:#0F1730;color:#C9D3E6;font-size:.74rem;text-decoration:none;white-space:nowrap;overflow:hidden}
+.plat b{color:#fff;font-weight:700}
+header{background:var(--nv);color:#fff;padding:calc(env(safe-area-inset-top) + 0px) 0 0;box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative;z-index:5;flex:none}
+body.hasplat header{padding-top:0}
+.hd{display:flex;align-items:center;gap:8px 12px;padding:8px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.logo{width:2.1rem;height:2.1rem;flex:none;border-radius:9px;background:#fff;color:var(--nv);display:grid;place-items:center;font:700 .74rem 'IBM Plex Sans KR',Pretendard,sans-serif;letter-spacing:-.5px}
+.ttl{min-width:0;line-height:1.25}
+.ttl b{display:block;font:700 1.08rem 'IBM Plex Sans KR',Pretendard,sans-serif;color:#fff;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-size:.74rem;color:#C9D3E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.hchip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.hchip.v{background:#fff;color:var(--nv)}.hchip.d{background:var(--nv3);color:#fff}
+.hd .sp{flex:1 1 0;min-width:0}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.net{flex:none;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#E5F4EC;color:var(--gr);white-space:nowrap}
+.net.off{background:#FCE8E6;color:var(--red)}
+.ib{flex:none;min-height:42px;min-width:42px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:10px;font-size:1rem}
+.ib.spin{opacity:.5}
+@media(max-width:760px){.ver{order:5;flex-basis:100%}}
+.clk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:0 14px 8px}
+.ck{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:11px;padding:4px 10px;overflow:hidden;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.ck span{display:block;font-size:.7rem;color:#C9D3E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ck em{font-style:normal}
+@media(max-width:520px){.ck em{display:none}.net:not(.off){display:none}.ck{padding:4px 8px;gap:4px}.ck b{font-size:.9rem!important}}
+.ck b{display:block;flex:none;font-size:.98rem;line-height:1.3;white-space:nowrap;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;padding:0 8px;overflow-x:auto;background:var(--nv2);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:#C9D3E6;min-height:48px;padding:0 10px;font-size:.88rem;font-weight:700;white-space:nowrap}
+.tabs button.on{color:#fff;border-bottom-color:var(--gold)}
+@media(min-width:761px){.tabs button{flex:0 0 auto;padding:0 18px}.clk{grid-template-columns:repeat(2,minmax(0,300px))}}
+.rooms{display:none;gap:6px;padding:8px max(14px,calc(50% - 366px));background:#fff;border-bottom:1px solid var(--ln)}.rooms.on{display:grid}
 .rooms button{min-height:50px;padding:2px 6px;border-radius:12px;background:#fff;border:2px solid var(--ln);color:var(--sub);font-size:.9rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rooms button small{display:block;font-size:.7rem;font-weight:500;color:inherit;opacity:.85}
 .rooms button.on{background:var(--nv);border-color:var(--nv);color:#fff}
 .rooms .cnt{margin-left:3px}
+body.embed .plat{display:none}
+body.embed .logo,body.embed .ttl b{display:none}
+body.embed .hd{padding:5px 12px;min-height:46px}
+body.embed .ver{order:0;flex-basis:auto}
 .cnt{display:inline-block;min-width:22px;padding:0 6px;border-radius:12px;background:var(--red);color:#fff;font-size:.72rem;line-height:20px;margin-left:4px;vertical-align:1px}main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .pane{display:none;padding:10px 12px 20px}.pane.on{display:block}
 .srch{display:none;gap:8px;margin-bottom:8px}.srch.on{display:flex}
@@ -50,7 +72,7 @@ header{background:#fff;color:var(--tx);padding:calc(env(safe-area-inset-top) + 8
 .day{text-align:center;margin:14px 0 8px}.day span{background:#DDE1EA;color:var(--sub);font-size:.8rem;padding:3px 12px;border-radius:20px;font-weight:700}
 .row{display:flex;margin:8px 0}.row.me{justify-content:flex-end}
 .bub{position:relative;max-width:88%;min-width:64%;background:#fff;border:1px solid var(--ln);border-radius:18px;padding:10px 12px 8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.me .bub{background:#E4EFFA;border-color:#BFD5EC}
+.me .bub{background:#E7EFFB;border-color:#C3D3EE}
 .bub.new{border:2px solid var(--red)}
 .bub.hl{animation:hl 1.6s}@keyframes hl{0%,60%{box-shadow:0 0 0 4px var(--gd)}}
 .who{font-size:.8rem;color:var(--sub);padding-right:40px}.who b{color:var(--nv);font-size:.88rem}
@@ -115,7 +137,7 @@ footer{flex:none;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2p
 .rbtns button{min-height:66px;font-size:1.06rem;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcan{display:block;width:100%;margin-top:10px;background:#fff;border:1.5px solid #F0B4B4;color:var(--red);min-height:50px;font-size:.95rem}
 .recnote{margin-top:12px;padding:10px 12px;background:#F3F6FA;border-radius:12px;font-size:.8rem;color:var(--sub);text-align:left}.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1F7A45,#BF913C,#C62828);transition:width .08s}
-.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:12px;min-width:0}
 .card h3{margin:0 0 6px;font-size:1.02rem;color:var(--nv)}
 .card p{margin:4px 0;color:var(--sub);font-size:.9rem}
 .card input[type=email],.card input[type=text]{width:100%;min-height:52px;border:2px solid var(--ln);border-radius:12px;padding:0 12px;margin-top:6px}
@@ -123,13 +145,13 @@ footer{flex:none;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2p
 .seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;background:#E4E8F1;color:var(--nv);min-height:50px}.seg button.on{background:var(--nv2);color:#fff}
 .ok{color:var(--gr);font-weight:700}.warn{color:var(--or);font-weight:700}.bad{color:var(--red);font-weight:700}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#1B2333;color:#fff;padding:12px 18px;border-radius:14px;font-size:.92rem;z-index:80;max-width:90%;display:none;text-align:center}.toast.on{display:block}
-.lock{position:fixed;inset:0;background:var(--nv);color:#fff;z-index:90;display:none;align-items:center;justify-content:center;padding:24px}.lock.on{display:flex}
+.lock{position:fixed;inset:0;background:linear-gradient(160deg,#1B2540,#2A3A5E);color:#fff;z-index:90;display:none;align-items:center;justify-content:center;padding:24px}.lock.on{display:flex}
 .lock{overflow-y:auto;align-items:flex-start}
 .lock .in{max-width:440px;width:100%;text-align:center;margin:auto 0;padding:10px 0 30px}
-.who2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lock .who2 button{flex:1 1 40%;margin:0;background:#173062;color:#fff;border:2px solid #3A5590;min-height:62px}.lock .who2 button.on{background:var(--cr);color:var(--nv);border-color:var(--gd)}
+.who2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.lock .who2 button{flex:1 1 40%;margin:0;background:#22305A;color:#fff;border:2px solid #41557F;min-height:62px}.lock .who2 button.on{background:var(--cr);color:var(--nv);border-color:var(--gd)}
 .lerr{color:#FFB4B4!important;font-weight:700;min-height:1.2em}
-.inst2{margin-top:18px;background:#13275A;border-radius:16px;padding:14px;text-align:left}.inst2 h3{margin:0 0 6px;font-size:1.02rem;color:var(--cr)}.inst2 p{margin:4px 0;font-size:.88rem}.inst2 button{margin-top:8px}
-.inst2 .b2{background:#22396F;color:#fff}
+.inst2{margin-top:18px;background:#22305A;border-radius:16px;padding:14px;text-align:left}.inst2 h3{margin:0 0 6px;font-size:1.02rem;color:var(--cr)}.inst2 p{margin:4px 0;font-size:.88rem}.inst2 button{margin-top:8px}
+.inst2 .b2{background:#41557F;color:#fff}
 .ibar{display:none;align-items:center;gap:8px;background:#FFF5DA;color:#5A4500;padding:8px 12px;font-size:.88rem}.ibar.on{display:flex}.ibar span{flex:1}.ibar button{min-height:44px;padding:0 12px;font-size:.88rem}
 .lklogo{display:inline-block;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.lklogo img{height:64px;width:auto;display:block}
 .lock h2{margin:12px 0 4px}.lock p{color:#C9D2E8;font-size:.95rem}
@@ -139,32 +161,78 @@ footer{flex:none;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2p
 .kk button{min-height:46px;margin-top:6px;background:#3C2A00;color:#FEE500;width:100%}
 .tl{font-size:.82rem;color:var(--sub);margin-top:2px}
 .foot{text-align:center;color:var(--sub);font-size:.8rem;padding:6px}
+/* ---- 화면 제목 줄·요약 (본부와 같은 카드) ---- */
+.bar{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;margin:4px 4px 12px}
+.bar h2{margin:0;font:700 1.2rem 'IBM Plex Sans KR',Pretendard,sans-serif;color:var(--nv)}
+.bar .note{font-size:.8rem;color:var(--sub)}
+.grid{display:grid;gap:10px}
+.kg{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px}
+@media(max-width:760px){.kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.k2{grid-template-columns:minmax(0,1fr)}}
+.kpi{cursor:pointer;margin:0;padding:12px 14px;border-left:5px solid var(--ln);transition:box-shadow .15s}
+.kpi:hover{box-shadow:0 4px 14px rgba(27,37,64,.12)}
+.kpi.hot{border-left-color:var(--red)}.kpi.warm{border-left-color:var(--or)}.kpi.calm{border-left-color:var(--gr)}
+.kpi .lb{font-size:.86rem;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .vl{font:700 1.9rem 'IBM Plex Sans KR',Pretendard,sans-serif;color:var(--nv);margin:2px 0 4px;letter-spacing:-.5px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi.hot .vl{color:var(--red)}.kpi.warm .vl{color:var(--or)}
+.kpi .vl small{font-size:.9rem;font-weight:700;margin-left:2px;color:var(--sub)}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--greenbg);color:var(--gr)}.b-chk{background:var(--orangebg);color:var(--or)}.b-bad{background:var(--redbg);color:var(--red)}.b-ref{background:var(--bluebg);color:var(--bl)}.b-gray{background:var(--soft);color:var(--sub)}
+.card h3 small{font-size:.78rem;font-weight:600;color:var(--sub);margin-left:4px}
+.iss{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mt ac" "tt ac" "dd ac";gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:center}
+.iss:last-child{border-bottom:0}
+.iss .mt{grid-area:mt;display:flex;align-items:center;gap:8px;min-width:0}
+.iss .tt{grid-area:tt}.iss .dd{grid-area:dd}
+@media(max-width:520px){.iss{grid-template-columns:minmax(0,1fr);grid-template-areas:"mt" "tt" "dd" "ac"}.iss .ac{justify-content:flex-end;margin-top:6px}}
+.iss .tt{font-weight:700;font-size:.95rem;color:var(--tx)}
+.iss .dd{font-size:.84rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iss .dt{font-size:.78rem;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iss .ac{grid-area:ac;display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--nv2);background:#fff;color:var(--nv);font-size:.88rem;font-weight:700;white-space:nowrap}
+.btn.pri{background:var(--nv);color:#fff;border-color:var(--nv)}.btn.ok{background:var(--gr);color:#fff;border-color:var(--gr)}
+.bigclk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--soft);margin-bottom:8px}
+.bigclk.us{background:var(--bluebg)}
+.bigclk span{font-weight:700;color:var(--sub);font-size:.9rem}
+.bigclk b{font:700 1.5rem 'IBM Plex Sans KR',Pretendard,sans-serif;color:var(--nv);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bigclk small{display:block;font-size:.76rem;color:var(--sub);text-align:right}
+.tzn{font-size:.86rem;color:var(--tx);background:#FFF8EA;border:1px solid #F1D9A8;border-radius:10px;padding:8px 10px;margin-top:4px}
+.rtab{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px}
+.rtab th,.rtab td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+.rtab th{background:var(--soft);color:var(--nv);font-size:.78rem}
+.rtab td.n,.rtab th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rtab tr[data-roomgo]{cursor:pointer}.rtab tr[data-roomgo]:hover td{background:#F8FAFD}
+.toln{font-size:.78rem;color:var(--sub);margin:0 2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toln b{color:var(--nv)}
+.sum-empty{padding:18px;border:1.5px dashed var(--ln);border-radius:12px;color:var(--sub);text-align:center;background:#FBFCFD}
+.sum-empty b{display:block;color:var(--gr);font-size:1rem;margin-bottom:2px}
 </style>
 <script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
 </head>
 <body>
 <div class="kk" id="kk">카카오톡 안에서 열렸어요. 녹음·설치가 잘 되려면 휴대폰 기본 브라우저(크롬·사파리)로 열어 주세요.<button id="kkOpen">기본 브라우저로 열기</button></div>
 <div class="ibar" id="ibar"><span>📲 앱으로 설치하면 새 녹음이 올 때 알림이 와요</span><button class="b1" id="ibarGo">설치</button><button class="b2" id="ibarX">✕</button></div>
+<a class="plat" id="plat" href="https://lee1812-oss.github.io/utcamgmt/" target="_top" hidden>UTCA 업무 플랫폼 · <b>경영관리 본부로 ↗</b></a>
 <header>
-  <div class="wrap">
-    <div class="hd1">
-      <img class="logo" src="utca-logo.png" alt="UTCA SOLUTION">
-      <div class="ttl"><b>음성 소통</b><small id="hdMe">연결 중…</small></div>
-      <span class="net" id="net">● 연결됨</span>
-      <button class="ib" id="btnSrch" aria-label="찾기">🔍</button>
-    </div>
-    <div class="clk" id="clk"></div>
-    <div class="rooms" id="rooms"></div>
-    <div class="tabs" id="tabs">
-      <button data-tab="chat" class="on">💬 대화<span class="cnt" id="cUn" hidden></span></button>
-      <button data-tab="todo">📌 할 일<span class="cnt" id="cTodo" hidden></span></button>
-      <button data-tab="set">⚙ 설정</button>
-    </div>
+  <div class="hd">
+    <div class="brand"><div class="logo">UTCA</div><div class="ttl"><b>음성 소통</b><small id="hdMe">연결 중…</small></div></div>
+    <div class="ver"><span class="hchip v" id="verChip">v006</span><span class="hchip d" id="dataChip">받은 시각 -</span><span class="net" id="net">● 연결됨</span></div>
+    <div class="sp"></div>
+    <div class="tools"><button class="ib" id="btnSync" aria-label="새로고침" title="새 메시지 받기">↻</button><button class="ib" id="btnSrch" aria-label="찾기" title="글 찾기">🔍</button></div>
   </div>
+  <div class="clk" id="clk"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="sum" class="on">📊 요약</button>
+    <button data-tab="chat">💬 대화<span class="cnt" id="cUn" hidden></span></button>
+    <button data-tab="todo">📌 할 일<span class="cnt" id="cTodo" hidden></span></button>
+    <button data-tab="set">⚙ 설정</button>
+  </nav>
+  <div class="rooms" id="rooms"></div>
 </header>
 <main id="main">
   <div class="wrap">
-    <section class="pane on" id="p-chat">
+    <section class="pane on" id="p-sum"><div id="sumBox"></div></section>
+    <section class="pane" id="p-chat">
       <div class="srch" id="srch"><input id="q" type="search" placeholder="글 내용으로 찾기"><button class="b2" id="qx">닫기</button></div>
       <div id="list"></div>
     </section>
@@ -174,6 +242,7 @@ footer{flex:none;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2p
 </main>
 <footer id="ft">
   <div class="wrap">
+    <div class="toln" id="toLn" hidden></div>
     <button class="unb" id="unb">▶ 안 들은 녹음 차례로 듣기</button>
     <div class="rpl" id="rpl"><span id="rplT"></span><button id="rplX" aria-label="답장 취소">✕</button></div>
     <div class="cmp">
@@ -200,16 +269,18 @@ footer{flex:none;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -2p
 <script>
 'use strict';
 const APK = 'utca-voice.apk';
-const API = 'https://script.google.com/macros/s/AKfycbwoQPipOSJMnrkCI24OsPwjFfx-kiJRuAqPqNEw6Kmn-hVAv2Vju92bMx_ibOgPiLKm/exec', VER = 'v005', BUILT = '2026-11-04';
+const API = 'https://script.google.com/macros/s/AKfycbwoQPipOSJMnrkCI24OsPwjFfx-kiJRuAqPqNEw6Kmn-hVAv2Vju92bMx_ibOgPiLKm/exec', VER = 'v006', BUILT = '2026-12-22 06:28';
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
 const S = { k: localStorage.getItem('utv_k') || '', me: LS.get('utv_me', null), members: LS.get('utv_mem', []), msgs: LS.get('utv_msgs', {}), since: LS.get('utv_since', 0), rooms: LS.get('utv_rooms', []), room: LS.get('utv_room', ''),
-  set: Object.assign({ fs: 2, rate: 1 }, LS.get('utv_set', {})), out: [], tab: 'chat', reply: null, q: '', online: true, vapid: '' };
+  set: Object.assign({ fs: 2, rate: 1 }, LS.get('utv_set', {})), out: [], tab: 'sum', reply: null, syncAt: 0, q: '', online: true, vapid: '' };
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isKakao = /KAKAOTALK/i.test(navigator.userAgent);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+/* 경영관리 본부 안(iframe)에서 열렸는지: 그때는 머리줄을 얇게 */
+var EMBED = (window.self !== window.top) || /[?&]embed=1/.test(location.search);
 
 /* ---------- 휴대폰 안 저장소 (녹음 보관·보내기 대기·녹음 중 조각) ---------- */
 const idb = (() => {
@@ -259,8 +330,13 @@ const durTxt = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s /
 function drawClock() {
   const now = Date.now(), zones = [...new Set(['Asia/Seoul', myTz(), otherTz()])].slice(0, 2);
   $('#clk').innerHTML = zones.map(tz => { const h = hourIn(now, tz), night = h >= 22 || h < 7, kr = tz === 'Asia/Seoul';
-    return `<div class="ck${kr ? '' : ' us'}"><span>${kr ? '🇰🇷' : '🇺🇸'} ${esc(tzName(tz))} · ${esc(fmt(now, tz, { month: 'numeric', day: 'numeric' }).replace(/\s/g, '').replace(/\.$/, ''))}(${esc(fmt(now, tz, { weekday: 'short' }))})${night ? ' 🌙' : ''}</span><b>${esc(hm(now, tz))}</b></div>`; }).join('');
+    return `<div class="ck${kr ? '' : ' us'}" title="${esc(tzName(tz))}"><span>${kr ? '🇰🇷' : '🇺🇸'} <em>${esc(tzName(tz))} </em>${esc(fmt(now, tz, { month: 'numeric', day: 'numeric' }).replace(/\s/g, '').replace(/\.$/, ''))}(${esc(fmt(now, tz, { weekday: 'short' }))})${night ? ' 🌙' : ''}</span><b>${esc(hm(now, tz))}</b></div>`; }).join('');
+  const sc = document.getElementById('sumClk'); if (sc) sc.innerHTML = clockCards();
   autoFit();
+}
+function drawChips() {
+  $('#verChip').textContent = VER + ' · ' + BUILT.replace(/-/g, '.');
+  $('#dataChip').textContent = S.syncAt ? '받은 시각 ' + hm(S.syncAt, myTz()) : '받은 시각 -';
 }
 /* ---------- 화면 자동 맞춤: 글자가 화면 밖으로 넘치면 글자 크기를 조금씩 줄여 한 화면에 맞춘다 ---------- */
 const FS_BASE = { 1: 17, 2: 19, 3: 22 };
@@ -268,7 +344,7 @@ let fitT = 0;
 function overflowing() {
   const W = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > W + 1) return true;
-  const sel = ['.ck b', '.ck span', '.ttl b', '.tabs button', '.cmp button', '.hd1'];
+  const sel = ['.ck b', '.ttl b', '.tabs', '.cmp button', '.hd', '.kpi .vl', '.bigclk b'];
   for (const s of sel) for (const el of document.querySelectorAll(s)) { if (el.offsetParent && el.scrollWidth > el.clientWidth + 1) return true; }
   return false;
 }
@@ -312,7 +388,7 @@ async function doLogin() {
     if (!j.ok) { er.textContent = j.err === 'locked' ? `비밀번호를 여러 번 틀려 잠겼어요. ${j.min || 15}분 뒤에 다시 해 주세요.` : `비밀번호가 맞지 않아요.${j.left ? ' (남은 기회 ' + j.left + '번)' : ''}`; return; }
     S.k = j.k; localStorage.setItem('utv_k', j.k); await idb.set('kv', 'k', j.k).catch(() => { });
     $('#pwIn').value = '';
-    await boot(); $('#lock').classList.remove('on'); recoverDraft();
+    await boot(); $('#lock').classList.remove('on'); firstTab(true); recoverDraft();
     toast('로그인했어요. 이 휴대폰에서는 다시 묻지 않아요.');
   } catch (e) { er.textContent = '연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.'; }
   finally { $('#pwGo').disabled = false; $('#pwGo').textContent = '로그인'; }
@@ -347,6 +423,7 @@ async function sync(first) {
     let freshFrom = ''; (r.msgs || []).forEach(m => { if (!S.msgs[m.id] && S.me && m.from !== S.me.id && S.since > 0) { fresh++; freshFrom = m.from; } S.msgs[m.id] = m; if (m.updated > S.since) S.since = m.updated; });
     if (r.members) { S.members = r.members; LS.set('utv_mem', S.members); }
     if (r.rooms) { S.rooms = r.rooms; LS.set('utv_rooms', S.rooms); }
+    S.syncAt = Date.now(); drawChips();
     saveMsgs();
     if (fresh) { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); beep(); toast('📩 ' + (freshFrom ? nameOf(freshFrom) + '님 ' : '') + '새 메시지 ' + fresh + '개가 왔어요'); }
     if (r.msgs && r.msgs.length || first) render();
@@ -362,7 +439,7 @@ function unseenIn(room) { return Object.values(S.msgs).filter(m => roomOf(m) ===
 function unseenAll() { return Object.values(S.msgs).filter(m => S.me && m.from !== S.me.id && !m.del && !(m.heard || {})[S.me.id]).length; }
 function hdTxt() { const o = others().map(x => nameOf(x.id)).join(', '); return nameOf(S.me.id) + (o ? ' ↔ ' + o : ' · 로그인됨'); }
 function drawRooms() {
-  const rs = S.rooms || [], box = $('#rooms'); box.classList.toggle('on', rs.length > 1);
+  const rs = S.rooms || [], box = $('#rooms'); box.classList.toggle('on', rs.length > 1 && S.tab === 'chat');
   if (rs.length < 2) { box.innerHTML = ''; return; }
   const cur = curRoom(); box.style.gridTemplateColumns = `repeat(${rs.length},minmax(0,1fr))`;
   box.innerHTML = rs.map(r => { const o = roomMate(r.id), n = unseenIn(r.id); return `<button data-room="${esc(r.id)}" class="${r.id === cur ? 'on' : ''}">${esc(o ? o.name : r.id)}${n ? `<span class="cnt">${n}</span>` : ''}<small>${esc(o ? (o.title || '') + (o.tz && o.tz !== 'Asia/Seoul' ? ' · 미국' : '') : '')}</small></button>`; }).join('');
@@ -421,26 +498,110 @@ function render() {
   if (!q) S.out.filter(o => (o.room || DEF_ROOM) === curRoom()).forEach(o => { h += bubble(Object.assign({ from: S.me.id, heard: {} }, o), true); });
   $('#list').innerHTML = h;
   $('#list').querySelectorAll('img[data-img]').forEach(loadImg);
-  const un = unheardVoices().length, uc = unseenCount(), ua = unseenAll(), td = sorted().filter(m => m.todo === 1 && !m.del).length;
+  const un = unheardVoices().length, uc = unseenCount(), ua = unseenAll(), td = Object.values(S.msgs).filter(m => m.todo === 1 && !m.del).length;
   $('#cUn').hidden = !uc; $('#cUn').textContent = uc; drawRooms();
   $('#cTodo').hidden = !td; $('#cTodo').textContent = td;
   $('#unb').classList.toggle('on', un > 0 && S.tab === 'chat'); $('#unb').textContent = '▶ 안 들은 녹음 ' + un + '개 차례로 듣기';
   if (navigator.setAppBadge) { ua ? navigator.setAppBadge(ua).catch(() => { }) : navigator.clearAppBadge().catch(() => { }); }
   document.title = (ua ? '(' + ua + ') ' : '') + 'UTCA 음성 소통';
   if (S.tab === 'todo') renderTodo();
+  if (S.tab === 'sum') renderSum();
+  drawToLine();
   playerUi();
   if (S.tab === 'chat' && (atBottom || render.first !== false)) { main.scrollTop = main.scrollHeight; render.first = false; }
   markSeen(); autoFit();
 }
 function renderTodo() {
-  const all = sorted().filter(m => !m.del), open = all.filter(m => m.todo === 1), done = all.filter(m => m.todo === 2).reverse().slice(0, 30), my = myTz();
-  const card = (m, isOpen) => `<div class="card"><div class="tl"><b>${esc(nameOf(m.from))}</b> · ${esc(md(m.at, my))} ${esc(hm(m.at, my))}</div>
+  const all = Object.values(S.msgs).filter(m => !m.del).sort((a, b) => a.at - b.at), open = all.filter(m => m.todo === 1), done = all.filter(m => m.todo === 2).reverse().slice(0, 30), my = myTz();
+  const multi = (S.rooms || []).length > 1;
+  const card = (m, isOpen) => `<div class="card"><div class="tl"><span class="badge ${isOpen ? 'b-chk' : 'b-ok'}">${isOpen ? '처리 전' : '처리 완료'}</span> <b>${esc(nameOf(m.from))}</b> · ${esc(md(m.at, my))} ${esc(hm(m.at, my))}${multi ? ' · ' + esc(roomName(roomOf(m))) + ' 방' : ''}</div>
     <div style="margin-top:6px">${m.type === 'voice' ? `🎙 녹음 ${durTxt(m.dur)}` : m.type === 'photo' ? '📷 사진' : ''}${m.text ? `<div class="tx">${esc(m.text)}</div>` : ''}</div>
     <div class="btns">${m.type !== 'text' ? `<button class="b2" data-go="${esc(m.id)}">${m.type === 'voice' ? '▶ 듣기' : '보기'}</button>` : `<button class="b2" data-go="${esc(m.id)}">대화에서 보기</button>`}
     ${isOpen ? `<button class="b4" data-todo="${esc(m.id)}" data-v="2">✅ 처리 완료</button>` : `<button class="b2" data-todo="${esc(m.id)}" data-v="1">↺ 다시 확인할 일로</button>`}</div></div>`;
-  $('#todoList').innerHTML = `<div class="card" style="background:#FFF8EE;border-color:#F1C9A0"><h3>📌 확인할 일이란?</h3><p>녹음·글을 보낼 때 「확인할 일로 표시」를 켜거나, 받은 메시지의 ⋯ 에서 표시하면 여기에 모여요. 처리하면 「✅ 처리 완료」를 눌러 주세요. 상대방 화면에도 똑같이 바뀌어요.</p></div>` +
+  $('#todoList').innerHTML = `<div class="bar"><h2>📌 확인할 일</h2><span class="note">처리 전 ${open.length}개 · 처리 완료 ${all.filter(m => m.todo === 2).length}개</span></div><div class="card" style="background:#FFF8EE;border-color:#F1C9A0"><p style="margin:0">녹음·글을 보낼 때 「📌 확인할 일로 표시」를 켜거나, 받은 메시지의 ⋯ 에서 표시하면 여기에 모여요. 처리하면 「✅ 처리 완료」를 눌러 주세요. 상대방 화면에도 똑같이 바뀌어요.</p></div>` +
     (open.length ? `<h3 style="color:var(--or);margin:14px 4px 8px">아직 안 끝난 일 ${open.length}개</h3>` + open.map(m => card(m, true)).join('') : `<div class="empty"><b>남은 확인할 일이 없어요</b>모두 처리됐어요.</div>`) +
     (done.length ? `<h3 style="color:var(--gr);margin:18px 4px 8px">처리 완료 (최근 ${done.length}개)</h3>` + done.map(m => card(m, false)).join('') : '');
+}
+
+/* ---------- 요약: 안 들은 녹음·답할 것·확인할 일을 한눈에 (누르면 해당 화면으로) ---------- */
+function roomIds() { const rs = S.rooms || []; return rs.length ? rs.map(r => r.id) : [DEF_ROOM]; }
+function roomName(id) { const o = roomMate(id) || ((S.rooms || []).length < 2 ? others()[0] : null); return o ? nameOf(o.id) : id; }
+function roomStat(id) {
+  const me = S.me ? S.me.id : '', list = Object.values(S.msgs).filter(m => roomOf(m) === id && !m.del).sort((a, b) => a.at - b.at), fromO = m => m.from !== me;
+  let i = list.length; while (i > 0 && fromO(list[i - 1])) i--;
+  return { id, unV: list.filter(m => fromO(m) && m.type === 'voice' && !(m.heard || {})[me]), unS: list.filter(m => fromO(m) && !(m.heard || {})[me]),
+    rep: list.slice(i), todo: list.filter(m => m.todo === 1), last: list[list.length - 1] };
+}
+function sumStats() {
+  const rs = roomIds().map(roomStat), out = S.out || [];
+  return { rs, unV: [].concat(...rs.map(r => r.unV)), rep: rs.filter(r => r.rep.length), repN: rs.reduce((a, r) => a + r.rep.length, 0), todo: [].concat(...rs.map(r => r.todo)).sort((a, b) => a.at - b.at), out, outErr: out.filter(o => o.err) };
+}
+const preview = m => m.type === 'voice' ? '🎙 녹음 ' + durTxt(m.dur) + (m.text ? ' · ' + m.text.slice(0, 40) : '') : m.type === 'photo' ? '📷 사진' + (m.text ? ' · ' + m.text.slice(0, 40) : '') : (m.text || '').slice(0, 60);
+const tzOff = tz => { const d = new Date(); return (Date.parse(d.toLocaleString('en-US', { timeZone: tz })) - Date.parse(d.toLocaleString('en-US', { timeZone: 'UTC' }))) / 3600000; };
+function clockCards() {
+  const now = Date.now(), zones = [...new Set(['Asia/Seoul', myTz(), otherTz()])].slice(0, 2);
+  return zones.map(tz => { const h = hourIn(now, tz), night = h >= 22 || h < 7, kr = tz === 'Asia/Seoul';
+    return `<div class="bigclk${kr ? '' : ' us'}"><span>${kr ? '🇰🇷' : '🇺🇸'} ${esc(tzName(tz))}</span><div><b>${esc(hm(now, tz))}</b><small>${esc(fmt(now, tz, { month: 'long', day: 'numeric', weekday: 'short' }))}${night ? ' · 🌙 밤' : ''}</small></div></div>`; }).join('');
+}
+function renderSum() {
+  if (!S.me) return;
+  const st = sumStats(), my = myTz(), multi = (S.rooms || []).length > 1, rn = id => multi ? ' · ' + roomName(id) + ' 방' : '';
+  const kp = (key, ic, lb, n, sub, cls) => `<div class="card kpi ${cls}" data-kpi="${key}" role="button" tabindex="0"><div class="lb">${ic} ${lb}</div><div class="vl">${n}<small>개</small></div><div class="sub">${sub}</div></div>`;
+  let h = `<div class="bar"><h2>오늘 요약</h2><span class="note">${esc(fmt(Date.now(), my, { month: 'long', day: 'numeric', weekday: 'short' }))} · 숫자를 누르면 바로 이동해요</span></div><div class="grid kg">`
+    + kp('unheard', '🎙', '안 들은 녹음', st.unV.length, st.unV.length ? '<span class="badge b-bad">▶ 눌러서 듣기</span>' : '<span class="badge b-ok">모두 들었어요</span>', st.unV.length ? 'hot' : 'calm')
+    + kp('reply', '↩', '답할 것', st.repN, st.repN ? '<span class="badge b-chk">아직 답 안 함</span>' : '<span class="badge b-ok">없어요</span>', st.repN ? 'warm' : 'calm')
+    + kp('todo', '📌', '확인할 일', st.todo.length, st.todo.length ? '<span class="badge b-chk">처리 전</span>' : '<span class="badge b-ok">모두 처리됨</span>', st.todo.length ? 'warm' : 'calm')
+    + kp('out', '⏳', '보내기 대기', st.out.length, st.outErr.length ? '<span class="badge b-bad">못 보냄 ' + st.outErr.length + '</span>' : st.out.length ? '<span class="badge b-ref">보내는 중</span>' : '<span class="badge b-ok">모두 보냄</span>', st.outErr.length ? 'hot' : st.out.length ? 'warm' : 'calm')
+    + '</div>';
+  const row = (lab, cls, tt, dd, at, ac) => `<div class="iss"><div class="mt"><span class="badge ${cls}">${lab}</span><span class="dt">${esc(md(at, my).replace(/\s/g, ''))} ${esc(hm(at, my))}</span></div><div class="tt">${esc(tt)}</div>${dd ? `<div class="dd">${esc(dd)}</div>` : ''}<div class="ac">${ac}</div></div>`;
+  const rows = [];
+  if (st.outErr.length) rows.push(row('못 보냄', 'b-bad', '아직 못 보낸 메시지 ' + st.outErr.length + '개', '연결되면 저절로 다시 보내요', st.outErr[0].at, '<button class="btn" data-retry="1">지금 다시</button>'));
+  st.unV.slice(0, 6).forEach(m => rows.push(row('안 들음', 'b-bad', nameOf(m.from) + '님 녹음 ' + durTxt(m.dur), m.text || '', m.at, `<button class="btn pri" data-go="${esc(m.id)}">▶ 듣기</button>`)));
+  st.rep.forEach(r => { const l = r.rep[r.rep.length - 1]; rows.push(row('답할 것', 'b-chk', roomName(r.id) + '님 메시지 ' + r.rep.length + '개에 아직 답하지 않았어요', preview(l), l.at, `<button class="btn" data-go="${esc(r.rep[0].id)}" data-nop="1">대화 열기</button>`)); });
+  st.todo.slice(0, 6).forEach(m => rows.push(row('확인할 일', 'b-chk', (S.me && m.from === S.me.id ? '내가 보냄 → ' + roomName(roomOf(m)) : nameOf(m.from) + rn(roomOf(m))), preview(m), m.at, `<button class="btn" data-go="${esc(m.id)}" data-nop="1">보기</button><button class="btn ok" data-todo="${esc(m.id)}" data-v="2">✅ 처리 완료</button>`)));
+  const more = st.unV.length > 6 || st.todo.length > 6 ? '<p class="note" style="margin:8px 0 0">나머지는 「💬 대화」·「📌 할 일」에서 볼 수 있어요.</p>' : '';
+  const mate = others()[0], mtz = otherTz(), mh = hourIn(Date.now(), mtz), gap = Math.round(Math.abs(tzOff(my) - tzOff(mtz)));
+  const tzNote = mtz === my ? '' : (mh >= 22 || mh < 7)
+    ? `🌙 ${esc(tzName(mtz))}은 지금 밤이에요. 녹음을 보내 두면 아침에 확인하실 거예요.`
+    : `☀ ${esc(tzName(mtz))}은 지금 ${esc(hm(Date.now(), mtz))}이에요. 지금 보내면 바로 확인하실 수 있어요.`;
+  let right = `<div class="card"><h3>🕒 지금 시각<small>${gap ? '시차 ' + gap + '시간' : ''}</small></h3><div id="sumClk">${clockCards()}</div>${tzNote ? `<div class="tzn">${tzNote}</div>` : ''}</div>`;
+  if (multi) right += `<div class="card"><h3>💬 대화방별<small>누르면 그 방으로</small></h3><div style="overflow-x:auto"><table class="rtab"><thead><tr><th>상대</th><th class="n">안 들음</th><th class="n">답할 것</th><th class="n">할 일</th><th>마지막</th></tr></thead><tbody>`
+    + st.rs.map(r => `<tr data-roomgo="${esc(r.id)}"><td><b>${esc(roomName(r.id))}</b></td><td class="n">${r.unS.length ? '<span class="badge b-bad">' + r.unS.length + '</span>' : '0'}</td><td class="n">${r.rep.length ? '<span class="badge b-chk">' + r.rep.length + '</span>' : '0'}</td><td class="n">${r.todo.length || 0}</td><td>${r.last ? esc(md(r.last.at, my)) : '-'}</td></tr>`).join('') + '</tbody></table></div></div>';
+  h += `<div class="grid k2"><div class="card"><h3>✅ 지금 처리할 것<small>${rows.length ? rows.length + '건' : ''}</small></h3>${rows.length ? rows.join('') + more : '<div class="sum-empty"><b>지금 처리할 것이 없어요</b>새 녹음이 오면 여기에 먼저 보여요. 아래 「🎙 녹음하기」로 바로 보낼 수 있어요.</div>'}</div><div>${right}</div></div>`;
+  $('#sumBox').innerHTML = h;
+}
+function kpiGo(k) {
+  const st = sumStats();
+  if (k === 'unheard' && st.unV.length) { const r = roomOf(st.unV[0]); if (r !== curRoom()) setRoom(r); showTab('chat'); playUnheard(); return; }
+  if (k === 'reply' && st.rep.length) { const r = st.rep[0]; if (r.id !== curRoom()) setRoom(r.id); showTab('chat'); setTimeout(() => scrollToMsg(r.rep[0].id), 120); return; }
+  if (k === 'todo') return showTab('todo');
+  showTab('chat');
+}
+/* 처음 열 때 탭: 알림을 눌러 들어오면(방·메시지 지정) 계정과 관계없이 그 대화로, 아니면 계정별(대표님=대화, 그 밖=요약) */
+const OPEN = (() => {
+  const p = new URLSearchParams(location.search), o = { push: p.get('open') === 'chat' || p.has('room') || p.has('msg'), room: p.get('room') || '', msg: p.get('msg') || '', done: false };
+  if (o.push) { ['open', 'room', 'msg'].forEach(k => p.delete(k)); const qs = p.toString(); try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) { } }
+  return o;
+})();
+function goPush(room, msg) {
+  if (!room && msg && S.msgs[msg]) room = roomOf(S.msgs[msg]);
+  if (room && (S.rooms || []).some(r => r.id === room) && room !== curRoom()) setRoom(room);
+  showTab('chat');
+  if (msg && S.msgs[msg]) setTimeout(() => scrollToMsg(msg), 200);
+}
+function firstTab(afterSync) {
+  if (OPEN.done || !S.me) return;
+  if (OPEN.push) { if (!afterSync) return; OPEN.done = true; return goPush(OPEN.room, OPEN.msg); }
+  OPEN.done = true; showTab(S.me.id === 'ceo' ? 'chat' : 'sum');
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const d = e.data || {}; if (d.open === 'chat' && S.me) { OPEN.done = true; sync().then(() => goPush(d.room || '', d.msg || '')); } });
+/* 아래 녹음 단추가 누구에게 가는지 (요약·할 일 화면에서) */
+function drawToLine() {
+  const el = $('#toLn'); if (!el) return;
+  const o = others(); el.hidden = S.tab === 'chat' || !S.me || !o.length;
+  if (el.hidden) return;
+  const tz = o[0].tz || myTz(), h = hourIn(Date.now(), tz);
+  el.innerHTML = '받는 분: <b>' + esc(o.map(x => nameOf(x.id)).join(', ')) + '</b>' + (tz !== myTz() ? ' · ' + (/Seoul/.test(tz) ? '🇰🇷' : '🇺🇸') + ' ' + esc(hm(Date.now(), tz)) + (h >= 22 || h < 7 ? ' 🌙' : '') : '');
 }
 
 /* 글·사진은 대화 화면을 보면 「읽음」 */
@@ -718,7 +879,7 @@ function setReply(m) { S.reply = m; $('#rpl').classList.toggle('on', !!m); if (m
 /* ---------- 설정 ---------- */
 function renderSet() {
   const me = S.me || {}, pushOk = 'PushManager' in window && 'serviceWorker' in navigator, perm = window.Notification ? Notification.permission : 'none';
-  $('#setBox').innerHTML = `
+  $('#setBox').innerHTML = `<div class="bar"><h2>⚙ 설정</h2><span class="note">알림·글자 크기·듣기 속도·비밀번호</span></div>
   <div class="card"><h3>👤 이 휴대폰</h3><p><b style="color:var(--nv);font-size:1.05rem">${esc(nameOf(me.id))}</b> (으)로 연결돼 있어요.</p><p>대화 상대: ${S.members.filter(o => o.id !== me.id).map(o => esc(nameOf(o.id)) + ' · ' + esc(tzName(o.tz))).join(', ') || '-'}</p></div>
   <div class="card"><h3>🔔 휴대폰 알림 (새 녹음이 오면 울림)</h3>
     <p id="pushSt">${!pushOk ? (isIOS && !standalone ? '<span class="warn">아이폰은 먼저 아래 「앱 설치」로 홈 화면에 추가한 뒤, 그 앱에서 켤 수 있어요.</span>' : '<span class="warn">이 브라우저는 알림을 지원하지 않아요. 메일 알림을 켜 주세요.</span>') : perm === 'granted' ? '<span class="ok">알림 허용됨</span>' : perm === 'denied' ? '<span class="bad">알림이 막혀 있어요. 휴대폰 설정 → 앱/사이트 알림에서 허용해 주세요.</span>' : '아직 안 켰어요.'}</p>
@@ -786,15 +947,17 @@ $('#ov').addEventListener('click', e => { if (e.target.id === 'ov' && !$('#ov').
 
 /* ---------- 눌렀을 때 ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-play],[data-more],[data-seek],[data-spd],[data-skip],[data-go],[data-todo],[data-retry],[data-tab],[data-room]'); if (!t) return;
+  const t = e.target.closest('[data-play],[data-more],[data-seek],[data-spd],[data-skip],[data-go],[data-todo],[data-retry],[data-tab],[data-room],[data-roomgo],[data-kpi]'); if (!t) return;
   if (t.dataset.tab) return showTab(t.dataset.tab);
+  if (t.dataset.kpi) return kpiGo(t.dataset.kpi);
+  if (t.dataset.roomgo) { setRoom(t.dataset.roomgo); return showTab('chat'); }
   if (t.dataset.room) return setRoom(t.dataset.room);
   if (t.dataset.play) return play(t.dataset.play);
   if (t.dataset.more) return openMore(t.dataset.more);
   if (t.dataset.spd) { const r = [1, 1.25, 1.5, 2]; S.set.rate = r[(r.indexOf(S.set.rate) + 1) % r.length]; P.a.playbackRate = S.set.rate; LS.set('utv_set', S.set); return playerUi(); }
   if (t.dataset.skip) { if (P.a.src) P.a.currentTime = Math.max(0, Math.min(curDur() || 1e9, P.a.currentTime + Number(t.dataset.skip))); return; }
   if (t.dataset.seek) { if (P.id !== t.dataset.seek) return play(t.dataset.seek); const r = t.getBoundingClientRect(), d = curDur(); if (d) P.a.currentTime = Math.max(0, Math.min(d - .2, (e.clientX - r.left) / r.width * d)); return; }
-  if (t.dataset.go) { const id = t.dataset.go; if (S.tab !== 'chat') showTab('chat'); setTimeout(() => { scrollToMsg(id); if (S.msgs[id] && S.msgs[id].type === 'voice' && t.closest('.card')) play(id); }, 120); return; }
+  if (t.dataset.go) { const id = t.dataset.go, gm = S.msgs[id], inCard = !!t.closest('.card'), nop = !!t.dataset.nop; if (gm && roomOf(gm) !== curRoom()) setRoom(roomOf(gm)); if (S.tab !== 'chat') showTab('chat'); if (gm && gm.type === 'voice' && inCard && !nop) { scrollToMsg(id); play(id); } else setTimeout(() => scrollToMsg(id), 120); return; }
   if (t.dataset.todo) return setTodo(t.dataset.todo, Number(t.dataset.v));
   if (t.dataset.retry) { S.out.forEach(o => o.err = 0); render(); processOut(); }
 });
@@ -802,11 +965,13 @@ function showTab(tab) {
   S.tab = tab; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + tab));
   $('#ft').style.display = tab === 'set' ? 'none' : '';
+  drawRooms(); drawToLine();
   if (tab === 'set') renderSet(); else render();
   if (tab === 'chat') { const m = $('#main'); m.scrollTop = m.scrollHeight; } else $('#main').scrollTop = 0;
 }
 $('#btnRec').onclick = recStart; $('#btnTxt').onclick = () => openText(); $('#btnPlus').onclick = openPlus; $('#unb').onclick = playUnheard;
 $('#rplX').onclick = () => setReply(null);
+$('#btnSync').onclick = async () => { if (!S.k) return; const b = $('#btnSync'); b.classList.add('spin'); await sync(); b.classList.remove('spin'); toast(S.online ? '새 메시지를 확인했어요' : '연결이 안 돼요. 인터넷을 확인해 주세요.'); };
 $('#btnSrch').onclick = () => { showTab('chat'); $('#srch').classList.toggle('on'); if ($('#srch').classList.contains('on')) $('#q').focus(); else { S.q = ''; $('#q').value = ''; render(); } };
 $('#qx').onclick = () => { $('#srch').classList.remove('on'); S.q = ''; $('#q').value = ''; render(); };
 $('#q').oninput = () => { S.q = $('#q').value; render(); };
@@ -822,21 +987,26 @@ async function boot() {
   const r = await api('me', {}, 2);
   S.me = r.me; S.members = r.members; S.vapid = r.vapid; S.rooms = r.rooms || []; LS.set('utv_me', S.me); LS.set('utv_mem', S.members); LS.set('utv_rooms', S.rooms);
   $('#hdMe').textContent = hdTxt();
+  S.syncAt = Date.now(); drawChips();
   drawClock(); render(); await sync(true); autoRoom();
 }
 (async function start() {
   applyFs();
+  if (EMBED) document.body.classList.add('embed');
+  else if (!standalone) { $('#plat').hidden = false; document.body.classList.add('hasplat'); }
+  drawChips();
   if (isKakao) { $('#kk').classList.add('on'); $('#kkOpen').onclick = () => { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); }; }
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  if (!standalone && (isIOS || isAndroid) && Date.now() - LS.get('utv_ibar', 0) > 3 * 86400000) $('#ibar').classList.add('on');
+  if (!EMBED && !standalone && (isIOS || isAndroid) && Date.now() - LS.get('utv_ibar', 0) > 3 * 86400000) $('#ibar').classList.add('on');
   if (S.k) idb.set('kv', 'k', S.k).catch(() => { });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
   drawClock(); setInterval(drawClock, 30000);
   setInterval(() => { if (!document.hidden && S.me && S.k) sync(); }, 15000);
   if (!S.k) { lockShow(); return; }
-  if (S.me) { $('#hdMe').textContent = hdTxt(); render(); }
+  if (S.me) { $('#hdMe').textContent = hdTxt(); render(); firstTab(false); }
   S.out = (await idb.all('out').catch(() => [])) || []; S.out.sort((a, b) => a.at - b.at);
   try { await boot(); } catch (e) { if (!S.me) { if (e.srv) lockShow('key'); else { $('#hdMe').textContent = '연결 안 됨 · 인터넷을 확인해 주세요'; } } }
+  if (S.me) firstTab(true);
   recoverDraft();
 })();
 </script>
