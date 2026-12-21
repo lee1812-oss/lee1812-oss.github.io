@@ -176,6 +176,8 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 .printhead{display:none;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:10px}
 .printhead b{font-size:20px;color:var(--navy)}
 </style>
+<script>window.APPNAV=window.APPNAV||{title:'.brand'}</script>
+<script src="https://lee1812-oss.github.io/appnav.js?v=003" defer></script>
 </head>
 <body>
 <div id="login" class="hide">
@@ -211,7 +213,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v005', APP_BUILT='2026.12.22 06:51', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v005', APP_BUILT='2026.12.22 06:53', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
