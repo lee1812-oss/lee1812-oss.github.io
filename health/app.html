@@ -943,8 +943,19 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
 .grtT .gbx{max-height:96vh;overflow-y:auto}
 .grtT .gbx .dArt{margin-top:12px}
 .grtT .gbx .dArt .dq{font-size:24px}
+.dMood{background:#fff;border-top:1px dashed #e3d4b0;padding:13px 12px 14px}
+.dMood .mq{font-size:19px;font-weight:800;color:#010736;text-align:center}
+.dMood .mb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.dMood button{min-height:66px;border:2px solid #e8dcc0;border-radius:14px;background:#FEF8E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;cursor:pointer;font:inherit}
+.dMood button i{font-style:normal;font-size:28px;line-height:1}
+.dMood button span{font-size:14px;font-weight:800;color:#22396F;word-break:keep-all;line-height:1.15;white-space:nowrap}
+.dMood button.on{border-color:#E8590C;background:#FFE3CC;box-shadow:0 0 0 2px #E8590C33}
+.dMood .mt{font-size:15px;color:#5a4a2a;text-align:center;margin-top:10px;font-weight:700;word-break:keep-all;line-height:1.45}
+.dMood .mt b{color:#E8590C;font-size:17px;white-space:nowrap}
+.grtT .gbx .dMood button i{font-size:34px}
+.grtT .gbx .dMood button{min-height:76px}
 </style><script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
-<script src="daily.js?v=v064"></script>
+<script src="daily.js?v=v065"></script>
 </head><body><div id="boot" class="bootmsg" style="padding:40px 16px;text-align:center;color:var(--sub)">불러오는 중…</div>
 
 <div id="tabletApp" class="hide">
@@ -1040,7 +1051,7 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
 <div class="toast" id="toast"></div>
 <script>"use strict";
 var PHOTO_IDS={"0":"photo-1609178072967-d4279d8babf8","1":"photo-1600245892018-3826141b0822","2":"photo-1629031662322-486399584436","3":"photo-1618707588897-f39b1d11556e","4":"photo-1593455071238-92dd081a39b1","5":"photo-1546746186-bae4b464581d","6":"photo-1603346996604-cd77fc859e1d"};(function(){try{var id=PHOTO_IDS[new Date().getDay()],b="https://images.unsplash.com/"+id+"?auto=format&fit=crop&q=60&w=",r=document.documentElement.style;r.setProperty("--ph",'url("'+b+'900")');r.setProperty("--phL",'url("'+b+'1600")')}catch(e){}})();
-var VER="v064", VUPD="12/22 07:49", PNAME="건강상태확인일지";
+var VER="v065", VUPD="12/22 08:22", PNAME="건강상태확인일지";
 var K="__K__", MODE0="__MODE__", BOOT0="__BOOT__";
 /* v033 빠른 열기: GitHub의 app.html로 열리면(STATIC) 화면은 바로 뜨고, 자료는 아래 주소로 직접 주고받는다. 실패하면 예전 방식 주소로 넘어간다 */
 var EXEC_URL="https://script.google.com/macros/s/AKfycbzNl5rHzO50ma6wfpor9ScTccQkmXTviCfofLdq0E0EV3n1yRaA1lplrtoOgMfTPF0pDQ/exec", STATIC=!/googleusercontent\.com$/.test(location.hostname)&&!(window.google&&window.google.script&&window.google.script.run);
@@ -1644,8 +1655,25 @@ function exportSig(){
 
 /* ---------- v064 오늘의 명화와 한 줄 ---------- */
 function dToday(){try{return (window.HL_DAILY&&TODAY)?HL_DAILY.get(TODAY):null}catch(e){return null}}
-function dArtHtml(D){if(!D)return "";return '<div class="dArt"><div class="dlb">🎁 오늘의 명화와 한 줄</div><img src="'+D.img+'" alt="'+esc(D.t)+'" onerror="this.style.display=\'none\'"><div class="dq">“'+esc(D.q)+'”</div><div class="dqa">— '+esc(D.qa)+'</div><div class="dcap">'+esc(D.t)+' · '+esc(D.a)+' · '+esc(D.y)+(D.kor?' · 우리 옛 그림':'')+'</div></div>'}
-function dShow(){var D=dToday();if(!D)return;var h=$("cfHost");h.innerHTML='<div class="cf"><div class="bx dbx">'+dArtHtml(D)+'<div class="bt"><button type="button" id="cfNo">닫기</button></div></div></div>';$("cfNo").onclick=function(){h.innerHTML=""}}
+function dArtHtml(D,pid){if(!D)return "";return '<div class="dArt"><div class="dlb">🎁 오늘의 명화와 한 줄</div><img src="'+D.img+'" alt="'+esc(D.t)+'" onerror="this.style.display=\'none\'"><div class="dq">“'+esc(D.q)+'”</div><div class="dqa">— '+esc(D.qa)+'</div><div class="dcap">'+esc(D.t)+' · '+esc(D.a)+' · '+esc(D.y)+(D.kor?' · 우리 옛 그림':'')+'</div>'+moodHtml(pid)+'</div>'}
+/* v065 오늘 아침 컨디션(1~5점): 그림을 본 뒤 고른다. 건강일지 기록과 따로 저장, 화면엔 팀 평균·인원만 */
+var MOODS=[["😫","힘들어요"],["😕","지쳐요"],["🙂","보통"],["😊","좋아요"],["😆","최고"]];
+function moodHtml(pid){if(!pid||HLTEST)return "";var mk="";try{mk=localStorage.getItem("hl_mood_"+TODAY+"_"+pid)||""}catch(e){}
+  return '<div class="dMood" data-pid="'+esc(pid)+'"><div class="mq">오늘 아침 내 컨디션은?</div><div class="mb">'+MOODS.map(function(m,i){return '<button type="button" data-s="'+(i+1)+'"'+(mk==String(i+1)?' class="on"':'')+' onclick="moodPick(event,this)"><i>'+m[0]+'</i><span>'+m[1]+'</span></button>'}).join("")+'</div><div class="mt">'+(mk?'고른 뒤에도 다시 누르면 바뀌어요':'그림을 보고 오늘 기분을 골라 주세요 · 내 점수는 공개되지 않아요')+'</div></div>'}
+function moodPick(ev,b){try{ev.stopPropagation()}catch(e){}
+  var box=b.closest(".dMood"),pid=box.getAttribute("data-pid"),s=+b.getAttribute("data-s"),mt=box.querySelector(".mt");
+  Array.prototype.forEach.call(box.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});
+  mt.textContent="저장 중…";
+  if(window._grtTm&&box.closest("#grtT")){clearTimeout(window._grtTm);var g=box.closest("#grtT");window._grtTm=setTimeout(function(){if(g.parentNode)g.remove()},9000)}
+  api("apiMood",K,TODAY,pid,s).then(function(r){
+    if(!r||!r.ok){mt.textContent=(r&&r.msg)||"저장하지 못했어요. 다시 눌러 주세요";return}
+    try{localStorage.setItem("hl_mood_"+TODAY+"_"+pid,String(s))}catch(e){}
+    var ae=MOODS[Math.min(4,Math.max(0,Math.round(r.avg)-1))][0];
+    mt.innerHTML=MOODS[s-1][0]+' 고마워요! 오늘 우리 팀 컨디션 <b>'+ae+' '+r.avg.toFixed(1)+'점</b> <span style="white-space:nowrap">· '+r.n+'명 참여</span>';
+  }).catch(function(){mt.textContent="연결이 불안정해요. 다시 눌러 주세요"});
+}
+window.moodPick=moodPick;
+function dShow(){var D=dToday();if(!D)return;var mp="";try{mp=localStorage.getItem("hl_pid")||""}catch(e){}var dd=S.days[TODAY];if(!(mp&&dd&&dd.rec&&dd.rec[mp]))mp="";var h=$("cfHost");h.innerHTML='<div class="cf"><div class="bx dbx">'+dArtHtml(D,mp)+'<div class="bt"><button type="button" id="cfNo">닫기</button></div></div></div>';$("cfNo").onclick=function(){h.innerHTML=""}}
 function dTeaser(open){var D=dToday(),nm=$("nm");if(!nm)return;var z=$("dTz");if(!D){if(z)z.remove();return}
   if(!z){z=document.createElement("button");z.type="button";z.id="dTz";nm.parentNode.insertBefore(z,nm);z.onclick=function(){if(z.classList.contains("open"))dShow();else toast("내 체크를 마치면 오늘의 명화가 열려요")}}
   z.className="dTz"+(open?" open":"");
@@ -1658,7 +1686,7 @@ function phFinish(t,dup){
   var bd=dup?"✓ 이미 제출했어요":(hit?"해당 있음 "+hit+"건 · 팀장님께 꼭 알려 주세요":"✓ 제출 완료");
   if(HLTEST&&MODE0==="phone")bd="🧪 시험 완료 · 저장 안 됨";
   $("dn").innerHTML='<div class="gcard"><div class="gbadge">'+esc(bd)+'</div><div class="gname">'+esc(G.l1n)+'</div>'+G.rest.map(function(s){return '<p>'+esc(s)+'</p>'}).join("")+'</div>'+
-   '<div class="gmeta">'+esc(fmtDate(TODAY))+' · '+esc(t||"")+' · '+VER+'</div>'+dArtHtml(DA);
+   '<div class="gmeta">'+esc(fmtDate(TODAY))+' · '+esc(t||"")+' · '+VER+'</div>'+dArtHtml(DA,PH.pid);
   if(DA)setTimeout(function(){try{var v=$("v3"),x=$("dn").querySelector(".dArt");if(v&&x&&PH.step===3)v.scrollTo({top:Math.max(0,x.offsetTop-v.offsetTop-12),behavior:"smooth"})}catch(e){}},2200);
   try{if(window.faceDone)faceDone(PH.pid,dup)}catch(x){}
   phShow(3);
@@ -2254,9 +2282,9 @@ try{if(window.top&&window.top!==window)window.top.__greetPreview=window.__greetP
 function greetTablet(pid,t,redo,hit){
   var G=greetOf(pid,t,redo,hit),old=$("grtT");if(old)old.remove();
   var e=document.createElement("div");e.id="grtT";e.className="grtT";
-  e.innerHTML='<div class="gbx"><div class="gbadge">'+(hit?"해당 있음 · 팀장님께 꼭 알려 주세요":"✓ 제출 완료")+'</div><div class="g1">'+esc(G.l1n)+'</div>'+G.rest.map(function(s){return '<p>'+esc(s)+'</p>'}).join("")+(dToday()?dArtHtml(dToday()):'')+'<div class="gx">눌러서 닫기</div></div>';
+  e.innerHTML='<div class="gbx"><div class="gbadge">'+(hit?"해당 있음 · 팀장님께 꼭 알려 주세요":"✓ 제출 완료")+'</div><div class="g1">'+esc(G.l1n)+'</div>'+G.rest.map(function(s){return '<p>'+esc(s)+'</p>'}).join("")+(dToday()?dArtHtml(dToday(),pid):'')+'<div class="gx">눌러서 닫기</div></div>';
   e.onclick=function(){e.remove()};document.body.appendChild(e);
-  setTimeout(function(){if(e.parentNode)e.remove()},dToday()?15000:8000);
+  if(window._grtTm)clearTimeout(window._grtTm);window._grtTm=setTimeout(function(){if(e.parentNode)e.remove()},dToday()?20000:8000);
 }
 
 /* ---------- 시작 ---------- */
