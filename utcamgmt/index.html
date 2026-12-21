@@ -21,7 +21,7 @@ button{font:inherit;cursor:pointer}
 /* 머리 */
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .hd{display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.lgw{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 10px;height:40px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.lgw img{height:30px;width:auto;display:block}.lglogo{display:block;height:52px;width:auto;margin:0 0 10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.lgw{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:4px 12px;height:48px;box-shadow:0 1px 3px rgba(0,0,0,.25)}.lgw img{height:40px;width:auto;display:block}@media(max-width:700px){.lgw{height:40px;padding:3px 8px}.lgw img{height:32px}}.lglogo{display:block;height:52px;width:auto;margin:0 0 10px}
 .logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 14px 'IBM Plex Sans KR';letter-spacing:-.5px}
 .brand h1{margin:0;font-size:20px;font-weight:700;white-space:nowrap}
 .ver{display:flex;gap:6px;flex-wrap:wrap}
@@ -208,7 +208,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 <div id="app" class="hide">
 <header>
  <div class="hd">
-  <div class="brand"><span class="lgw"><img src="utca-logo.png" alt="UTCA SOLUTION" width="104" height="30"></span><h1>경영관리 본부</h1></div>
+  <div class="brand"><span class="lgw"><img src="utca-logo.png" alt="UTCA SOLUTION"></span><h1>경영관리 본부</h1></div>
   <div class="ver"><span class="chip v" id="verChip"></span><span class="chip d" id="dataChip">자료 기준 -</span></div>
   <div class="sp"></div>
   <div class="who"><button id="btnFind" class="findb" title="사이트 안 찾기 (단축키 /)">🔍 찾기</button><span id="whoName"></span><button id="btnReload" title="새 자료 받기">새로고침</button><button id="btnOut">나가기</button></div>
@@ -226,7 +226,7 @@ table.ev td{vertical-align:top}.srcc{font-size:14px;color:var(--blue)}
 
 <script>
 var LS=(function(){try{localStorage.setItem('_t','1');return localStorage}catch(e){var m={};return{getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}}})();
-var APP_VER='v007', APP_BUILT='2026.12.22 07:27', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
+var APP_VER='v007', APP_BUILT='2026.12.22 07:29', API='https://script.google.com/macros/s/AKfycbwjpXnrmzx9E46sdjh9bdbZwTCMb2psxhIa45y5FKTq0jrCat0H7uxQqBdEm55D4PkD7g/exec';
 var S={token:LS.getItem('utcamgmt_t')||'',me:null,P:{},tab:'home',ym:null,estYm:null,users:null,log:null,serverAt:''};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
