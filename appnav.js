@@ -1,4 +1,4 @@
-/* 앱 공통 길잡이 appnav v004 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원, v004 homeClick 숨은 단추도 누름)
+/* 앱 공통 길잡이 appnav v004 (2026-12-22, v002 제목 카드형 효과, v003 구글 앱스 스크립트 화면 지원, v004 homeClick 숨은 단추도 누름, v005 육안검사일지 제목 지정)
    1. 화면 맨 위 제목을 누르면 → 새로고침하면서 그 앱의 첫 화면
    2. 브라우저 ←(뒤로)를 누르면 → 사이트를 나가지 않고 바로 전 작업 단계로 (첫 화면에서만 사이트를 나감)
    끄기: <meta name="appnav" content="off|notitle|noback"> 또는 window.APPNAV = {off:true}
@@ -14,7 +14,8 @@
 
   /* 앱별 설정 (주소 → 설정). title: 제목 선택자, home: 첫 화면 주소, back:false 뒤로 기능 끔, clear: 첫 화면으로 갈 때 지울 기억 이름 */
   var CFG = {
-    'lee1812-oss.github.io/drawbread/dash.html': { title: '.tt' }
+    'lee1812-oss.github.io/drawbread/dash.html': { title: '.tt' },
+    'lee1812-oss.github.io/wonryo/inspect.html': { title: '.sb-brand-name' }
   };
   var C = {}, k;
   var key = H + P, key2 = H + P.replace(/index\.html$/, '');
@@ -396,7 +397,7 @@
     setTimeout(markTitle, 3500);
     document.addEventListener('click', function () { setTimeout(markTitle, 600); }, false);
   }
-  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v004' };
+  window.__appnav = { sig: sig, stack: function () { return stack; }, cur: function () { return cur; }, title: function () { return titleEl; }, appHist: function () { return appHist; }, home: homeUrl, ver: 'v005' };
   if (document.readyState === 'complete') setTimeout(boot, 300);
   else window.addEventListener('load', function () { setTimeout(boot, 300); });
 })();
