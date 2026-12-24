@@ -32,7 +32,7 @@
       "#eduOv .card{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--card)}" +
       "#eduOv .card .t{font-size:19px;font-weight:800;line-height:1.4}#eduOv .card .m{font-size:15px;color:var(--sub);font-weight:700;margin:2px 0 6px}" +
       "#eduOv .chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800;margin-right:6px;white-space:nowrap}" +
-      "#eduOv .chip.o{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn)}#eduOv .chip.d{background:var(--okbg);color:var(--ink);border:2px solid var(--ok)}#eduOv .chip.x{background:var(--chip);color:var(--sub);border:2px solid var(--line)}" +
+      "#eduOv .card .t .chip{display:table;margin:0 0 6px}#eduOv .chip.o{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn)}#eduOv .chip.d{background:var(--okbg);color:var(--ink);border:2px solid var(--ok)}#eduOv .chip.x{background:var(--chip);color:var(--sub);border:2px solid var(--line)}" +
       "#eduOv label{display:block;font-size:16px;font-weight:800;margin:10px 0 4px}#eduOv input,#eduOv select,#eduOv textarea{font:inherit;font-size:17px;font-weight:700;min-height:50px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;width:100%;background:var(--card);color:var(--ink)}" +
       "#eduOv .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#eduOv .chk{display:flex;align-items:center;gap:10px;min-height:48px;font-size:17px;font-weight:700;margin:2px 0}#eduOv .chk input{width:26px;min-height:26px;height:26px}" +
       "#eduOv .pad{position:relative;border:2px solid var(--ink);border-radius:14px;background:#fff;height:210px;margin:10px 0;touch-action:none}#eduOv .pad canvas{width:100%;height:100%;display:block;border-radius:12px;touch-action:none}" +
@@ -108,7 +108,7 @@
       '<div class="card"><div class="t">' + E(e.title) + '</div><div class="m">' + FD(e.date) + ' · <span class="nw">' + E(e.start) + "~" + E(e.end) + "</span> · " + E(e.kind) + "</div></div>" +
       '<div class="stm">저는 위 교육에 <b>직접 참석</b>했음을 확인하며, 아래에 <b>제 서명</b>을 합니다.</div>' +
       '<div class="en r">참석하지 않았거나 본인이 아니면 서명하지 마세요. 저장된 서명은 고칠 수 없고, 정정은 담당자만 사유를 적어 할 수 있어요.</div>' +
-      '<div class="pad" id="eduPad"><canvas id="eduCv"></canvas><div class="ph" id="eduPh">여기에 서명해 주세요</div></div>' +
+      '<div class="pad" id="eduPad"><canvas id="eduCv"></canvas><div class="ph" id="eduPd">여기에 서명해 주세요</div></div>' +
       '<div class="rowb"><button id="eduClr">다시 쓰기</button><button id="eduSend" class="ok" disabled>서명하고 제출</button></div><div class="rowb"><button id="eduBk">← 목록으로</button></div>';
     ov(h); padOn();
     bind({ eduClr: function () { padReset() }, eduSend: send, eduBk: drawList });
@@ -118,7 +118,7 @@
     var cv = $q("eduCv"); pad.cv = cv; padReset();
     cv.addEventListener("pointerdown", function (e) {
       e.preventDefault(); try { cv.setPointerCapture(e.pointerId) } catch (x) { }
-      var p = pt(e); pad.drawing = true; pad.lx = p.x; pad.ly = p.y; pad.ctx.beginPath(); pad.ctx.arc(p.x, p.y, 1.5 * pad.sx, 0, 6.3); pad.ctx.fill(); var ph = $q("eduPh"); if (ph) ph.style.display = "none";
+      var p = pt(e); pad.drawing = true; pad.lx = p.x; pad.ly = p.y; pad.ctx.beginPath(); pad.ctx.arc(p.x, p.y, 1.5 * pad.sx, 0, 6.3); pad.ctx.fill(); var ph = $q("eduPd"); if (ph) ph.style.display = "none";
     });
     cv.addEventListener("pointermove", function (e) {
       if (!pad.drawing) return; e.preventDefault(); var p = pt(e);
@@ -134,7 +134,7 @@
     var cv = pad.cv; if (!cv) return; var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3);
     cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); pad.sx = dpr;
     pad.ctx = cv.getContext("2d"); pad.ctx.lineWidth = 3.2 * dpr; pad.ctx.lineCap = "round"; pad.ctx.lineJoin = "round"; pad.ctx.strokeStyle = "#111"; pad.ctx.fillStyle = "#111";
-    pad.len = 0; pad.drawing = false; var ph = $q("eduPh"); if (ph) ph.style.display = ""; var b = $q("eduSend"); if (b) b.disabled = true;
+    pad.len = 0; pad.drawing = false; var ph = $q("eduPd"); if (ph) ph.style.display = ""; var b = $q("eduSend"); if (b) b.disabled = true;
   }
   function sigData() {
     var W = 360, H = Math.round(360 * pad.cv.height / pad.cv.width), o = document.createElement("canvas"); o.width = W; o.height = H;
