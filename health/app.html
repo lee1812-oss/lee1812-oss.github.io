@@ -961,6 +961,7 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
 .grtT .gbx .dMood button{min-height:76px}
 </style><script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
 <script src="daily.js?v=v066"></script>
+<script src="edu.js?v=v067b"></script>
 </head><body><div id="boot" class="bootmsg" style="padding:40px 16px;text-align:center;color:var(--sub)">불러오는 중…</div>
 
 <div id="tabletApp" class="hide">
@@ -974,6 +975,7 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
     <span class="stc" id="stChip"></span>
   </div>
   <span class="sync" id="stSync"></span>
+  <button type="button" class="eduTop" data-edu="staff" id="eduTb">📝 교육 참석 서명</button>
   <div class="tabs">
     <button class="tab on" id="tIn">입력</button>
     <button class="tab" id="tForm">양식 보기</button>
@@ -1009,7 +1011,8 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
   <div class="uisw" data-ui="sw"><button data-ui="tablet">태블릿</button><button data-ui="phone" class="on">휴대폰</button></div></div>
  <div class="steps" id="steps"><div class="sp"><i></i><b>이름 선택</b></div><div class="sp"><i></i><b>질문 답하기</b></div><div class="sp"><i></i><b>서명</b></div></div>
  <main>
-  <section id="v0"><div class="msg hide" id="m0"></div><div class="nm" id="nm"></div></section>
+  <section id="v0"><div class="msg hide" id="m0"></div><div class="nm" id="nm"></div>
+   <div class="eduEnt"><button type="button" data-edu="staff" id="eduEntP">📝 교육 참석 확인 서명 <small style="font-weight:700">(교육 끝난 뒤)</small></button></div></section>
   <section id="v1" class="hide">
    <div class="who"><b id="w1"></b><button id="bBack1">← 이름 다시 선택</button></div>
    <button class="bulk" id="bAllX">전부 해당 없음(X)</button>
@@ -1035,7 +1038,7 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
  <main>
   <div id="admLogin" class="lgn"><p style="color:var(--sub);line-height:1.6">관리자만 열 수 있어요.<br>기간 조회·인증원 제출용 출력·직원/결재선 설정이 있어요.</p><button class="go2" id="aLogin">관리자 로그인</button></div>
   <div id="admBody" class="hide">
-   <div class="admh"><b>🔓 관리자 모드</b><span style="flex:1"></span><button id="aSet">직원·결재선 설정</button><button id="aHol">🗓 쉬는 날 설정</button><button id="aPw">비밀번호 변경</button><button id="aOff">로그아웃</button></div>
+   <div class="admh"><b>🔓 관리자 모드</b><span style="flex:1"></span><button id="aEdu" data-edu="admin">📚 교육 참석 서명 관리</button><button id="aSet">직원·결재선 설정</button><button id="aHol">🗓 쉬는 날 설정</button><button id="aPw">비밀번호 변경</button><button id="aOff">로그아웃</button></div>
    <div class="admq">
      <div class="prow"><label>시작 <input type="date" id="aFrom"></label><label>끝 <input type="date" id="aTo"></label><label>보기 <select id="aFlt"><option value="all">전체</option><option value="done">승인 완료</option><option value="prog">결재 진행 중·작성 중</option><option value="none">미작성</option><option value="hit">특이사항 있음</option></select></label></div>
      <div class="qb"><button data-q="d1">오늘</button><button data-q="m0">이번 달</button><button data-q="m1">지난 달</button><button data-q="d7">최근 7일</button><button data-q="d30">최근 30일</button></div>
@@ -1056,7 +1059,7 @@ html.ph #phoneApp section#v3:has(.hasArt){justify-content:flex-start}
 <div class="toast" id="toast"></div>
 <script>"use strict";
 var PHOTO_IDS={"0":"photo-1609178072967-d4279d8babf8","1":"photo-1600245892018-3826141b0822","2":"photo-1629031662322-486399584436","3":"photo-1618707588897-f39b1d11556e","4":"photo-1593455071238-92dd081a39b1","5":"photo-1546746186-bae4b464581d","6":"photo-1603346996604-cd77fc859e1d"};(function(){try{var id=PHOTO_IDS[new Date().getDay()],b="https://images.unsplash.com/"+id+"?auto=format&fit=crop&q=60&w=",r=document.documentElement.style;r.setProperty("--ph",'url("'+b+'900")');r.setProperty("--phL",'url("'+b+'1600")')}catch(e){}})();
-var VER="v066", VUPD="12/22 09:21", PNAME="건강상태확인일지";
+var VER="v067", VUPD="12/24 15:24", PNAME="건강상태확인일지";
 var K="__K__", MODE0="__MODE__", BOOT0="__BOOT__";
 /* v033 빠른 열기: GitHub의 app.html로 열리면(STATIC) 화면은 바로 뜨고, 자료는 아래 주소로 직접 주고받는다. 실패하면 예전 방식 주소로 넘어간다 */
 var EXEC_URL="https://script.google.com/macros/s/AKfycbzNl5rHzO50ma6wfpor9ScTccQkmXTviCfofLdq0E0EV3n1yRaA1lplrtoOgMfTPF0pDQ/exec", STATIC=!/googleusercontent\.com$/.test(location.hostname)&&!(window.google&&window.google.script&&window.google.script.run);

@@ -11,6 +11,7 @@
   function E(s) { return typeof esc === "function" ? esc(s) : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
   function T(m) { try { toast(m) } catch (e) { alert(m) } }
   function FD(d) { var q = String(d || "").split("-"); if (q.length < 3) return E(d); var w = ["일", "월", "화", "수", "목", "금", "토"][new Date(+q[0], +q[1] - 1, +q[2]).getDay()]; return '<span class="nw">' + q[0] + "." + q[1] + "." + q[2] + "(" + w + ")</span>" }
+  function FC(s) { return s === "이름 선택" ? "본인 직접 서명" : E(s) }
   function HM(s) { return s ? String(s).slice(11, 16) : "" }
   function DT(s) { return s ? '<span class="nw">' + E(String(s).slice(5, 16).replace("-", "/")) + "</span>" : "" }
   function css() {
@@ -32,7 +33,7 @@
       "#eduOv .card{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--card)}" +
       "#eduOv .card .t{font-size:19px;font-weight:800;line-height:1.4}#eduOv .card .m{font-size:15px;color:var(--sub);font-weight:700;margin:2px 0 6px}" +
       "#eduOv .chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800;margin-right:6px;white-space:nowrap}" +
-      "#eduOv .card .t .chip{display:table;margin:0 0 6px}#eduOv .chip.o{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn)}#eduOv .chip.d{background:var(--okbg);color:var(--ink);border:2px solid var(--ok)}#eduOv .chip.x{background:var(--chip);color:var(--sub);border:2px solid var(--line)}" +
+      "#eduOv .card .t .chip{display:table;margin:0 0 6px;line-height:1.5}#eduOv .chip.o{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn)}#eduOv .chip.d{background:var(--okbg);color:var(--ink);border:2px solid var(--ok)}#eduOv .chip.x{background:var(--chip);color:var(--sub);border:2px solid var(--line)}" +
       "#eduOv label{display:block;font-size:16px;font-weight:800;margin:10px 0 4px}#eduOv input,#eduOv select,#eduOv textarea{font:inherit;font-size:17px;font-weight:700;min-height:50px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;width:100%;background:var(--card);color:var(--ink)}" +
       "#eduOv .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#eduOv .chk{display:flex;align-items:center;gap:10px;min-height:48px;font-size:17px;font-weight:700;margin:2px 0}#eduOv .chk input{width:26px;min-height:26px;height:26px}" +
       "#eduOv .pad{position:relative;border:2px solid var(--ink);border-radius:14px;background:#fff;height:210px;margin:10px 0;touch-action:none}#eduOv .pad canvas{width:100%;height:100%;display:block;border-radius:12px;touch-action:none}" +
@@ -230,7 +231,7 @@
     var r = st.ro, e = r.edu;
     var h = '<h3>참석 명단 · ' + E(e.title) + '</h3><div class="ev">' + FD(e.date) + " · " + E(e.kind) + " · 서명 " + r.n + "/" + r.total + "명 · 종료 " + DT(e.closedAt) + "</div>" +
       '<table><tr><th>이름</th><th>서명</th><th>서명 일시</th><th>확인</th><th></th></tr>' +
-      r.rows.map(function (s, i) { var ok = s.status === "정상"; return "<tr" + (ok ? "" : ' style="opacity:.6"') + "><td><b>" + E(s.name) + "</b></td><td>" + (s.sig ? '<img src="' + E(s.sig) + '" alt="서명">' : "") + "</td><td>" + DT(s.at) + (s.late ? "<br>지연" : "") + "</td><td>" + E(s.face) + (ok ? "" : "<br>무효: " + E(s.why)) + "</td><td>" + (ok ? '<button class="bd" data-v="' + i + '" style="min-height:44px;font-size:15px;padding:0 8px">정정</button>' : "") + "</td></tr>" }).join("") + "</table>" +
+      r.rows.map(function (s, i) { var ok = s.status === "정상"; return "<tr" + (ok ? "" : ' style="opacity:.6"') + "><td><b>" + E(s.name) + "</b></td><td>" + (s.sig ? '<img src="' + E(s.sig) + '" alt="서명">' : "") + "</td><td>" + DT(s.at) + (s.late ? "<br>지연" : "") + "</td><td>" + FC(s.face) + (ok ? "" : "<br>무효: " + E(s.why)) + "</td><td>" + (ok ? '<button class="bd" data-v="' + i + '" style="min-height:44px;font-size:15px;padding:0 8px">정정</button>' : "") + "</td></tr>" }).join("") + "</table>" +
       (r.missing.length ? '<div class="en">미서명 ' + r.missing.length + "명: <b>" + r.missing.map(function (x) { return E(x.name) }).join(", ") + "</b><br>서명이 없는 분은 보충 교육 대상이에요 (직원 대신 서명하지 않아요)</div>" : '<div class="en g">대상자 전원이 서명했어요</div>') +
       '<div class="rowb"><button id="rP" class="p">참석 명단 인쇄 / PDF 저장</button><button id="rF">HTML 파일로 저장</button></div><div class="rowb"><button id="rBk">← 목록</button><button id="eduX">닫기</button></div>';
     var o = ov(h);
@@ -252,7 +253,7 @@
     var info = '<table><tr><th style="width:18%">교육명</th><td class="l" colspan="3"><b>' + E(e.title) + '</b></td></tr><tr><th>교육 일자</th><td>' + FD(e.date) + '</td><th style="width:18%">종류</th><td>' + E(e.kind) + '</td></tr>' +
       '<tr><th>예정 시간</th><td><span class="nw">' + E(e.start) + " ~ " + E(e.end) + '</span></td><th>교육 종료 처리</th><td><span class="nw">' + E(e.closedAt) + '</span></td></tr><tr><th>대상 / 서명</th><td colspan="3">대상 ' + r.total + "명 · 서명 " + r.n + "명 · 미서명 " + r.missing.length + "명 · 교육 ID " + E(e.id) + (e.ref ? " · 보충 교육(원본 " + E(e.ref) + ")" : "") + "</td></tr></table>";
     var tb = '<table><tr><th style="width:7%">번호</th><th style="width:17%">성명</th><th>참석자 본인 서명</th><th style="width:22%">서명 일시</th><th style="width:17%">본인 확인</th><th style="width:10%">비고</th></tr>' +
-      (ok.length ? ok.map(function (s, i) { return "<tr><td>" + (i + 1) + "</td><td><b>" + E(s.name) + "</b></td><td>" + (s.sig ? '<img src="' + E(s.sig) + '" alt="">' : "") + '</td><td><span class="nw">' + E(s.at.slice(0, 16)) + "</span></td><td>" + E(s.face) + "</td><td>" + (s.late ? "지연 서명" : "-") + "</td></tr>" }).join("") : '<tr><td colspan="6">서명 없음</td></tr>') + "</table>";
+      (ok.length ? ok.map(function (s, i) { return "<tr><td>" + (i + 1) + "</td><td><b>" + E(s.name) + "</b></td><td>" + (s.sig ? '<img src="' + E(s.sig) + '" alt="">' : "") + '</td><td><span class="nw">' + E(s.at.slice(0, 16)) + "</span></td><td>" + FC(s.face) + "</td><td>" + (s.late ? "지연 서명" : "-") + "</td></tr>" }).join("") : '<tr><td colspan="6">서명 없음</td></tr>') + "</table>";
     var ms = r.missing.length ? '<table><tr><th style="width:7%">번호</th><th style="width:20%">미서명자</th><th>조치(보충 교육 일시 등 · 담당자 기재)</th></tr>' + r.missing.map(function (x, i) { return "<tr><td>" + (i + 1) + "</td><td>" + E(x.name) + '</td><td class="l">&nbsp;</td></tr>' }).join("") + "</table>" : "";
     var bd = bad.length ? '<div class="nt"><b>정정(무효) 처리된 서명</b>: ' + bad.map(function (s) { return E(s.name) + " (" + E(s.whyAt.slice(0, 16)) + " · 사유: " + E(s.why) + ")" }).join(" / ") + " — 앞 서명은 시트에 그대로 보관돼 있습니다.</div>" : "";
     var nt = '<div class="nt">※ 이 명단의 서명은 교육이 끝난 뒤(교육 종료 처리 후) 참석자 본인이 건강일지 앱의 「교육 참석 확인 서명」에서 직접 한 것입니다.<br>※ 건강상태 확인 서명과는 별도 화면·별도 시트에 저장되며, 건강상태 서명을 옮겨 쓰지 않았습니다.<br>※ 서명 일시·기기·앱 버전은 서버에 자동 저장되며 저장 후 수정할 수 없습니다(정정은 사유와 이력이 남습니다).</div>';
