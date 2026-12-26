@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="version" content="v001">
+<meta name="version" content="v002">
 <title>자세별 운동 모음</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -68,9 +68,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:v
 </head>
 <body>
 <header>
+  <a id="homeBtn" href="https://jo-family.github.io/parents/pos/" style="display:none;background:#FCF1D0;color:#0D1C42;border-radius:14px;padding:10px 16px;font-size:19px;font-weight:900;text-decoration:none;white-space:nowrap">◀ 봉다방</a>
   <h1>자세별 운동 모음</h1>
   <span class="src">건강되찾기 프로젝트(EMS 최태선) 영상 122편에서 동작만 골라 이어 보기</span>
-  <span class="ver">v001 · 2026.12.26 14:39</span>
+  <span class="ver">v002 · 2026.12.26 14:49</span>
 </header>
 <nav id="tabs"></nav>
 <main>
@@ -99,7 +100,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:v
   영상은 내려받지 않고 유튜브 원본을 그대로 불러와 정해 둔 시작~끝 부분만 재생합니다. 조회수·저작권은 원래 채널에 그대로 남습니다.<br>
   동작 구간은 자막을 보고 나눈 것이라 몇 초 어긋날 수 있습니다. 아프거나 불편하면 바로 멈추세요.
 </footer>
-<script src="data.js?v=v001"></script>
+<script src="data.js?v=v002"></script>
 <script>
 const D = window.WK, V = Object.fromEntries(D.videos.map(v=>[v.id,v]));
 const TABS = [
@@ -118,7 +119,10 @@ const NOTES = {
 };
 const TIMES=[[0,'전체'],[5,'5분'],[10,'10분'],[15,'15분'],[30,'30분']];
 const LS='wk.state.v1';
+const QS=new URLSearchParams(location.search);
 let st=Object.assign({tab:'desk',time:10,part:'전체',kind:'전체',shuffle:false,done:{}},JSON.parse(localStorage.getItem(LS)||'{}'));
+if(QS.get('tab')&&['car','desk','chair','stand','lying'].includes(QS.get('tab')))st.tab=QS.get('tab');
+if(QS.get('from')==='bong'){document.getElementById('homeBtn').style.display='';}
 const save=()=>localStorage.setItem(LS,JSON.stringify(st));
 let loadedAt=0,endLock=0,queue=[],cur=-1,player=null,ready=false,repeat=false,pending=null;
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
