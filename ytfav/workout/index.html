@@ -120,13 +120,13 @@ const TIMES=[[0,'전체'],[5,'5분'],[10,'10분'],[15,'15분'],[30,'30분']];
 const LS='wk.state.v1';
 let st=Object.assign({tab:'desk',time:10,part:'전체',kind:'전체',shuffle:false,done:{}},JSON.parse(localStorage.getItem(LS)||'{}'));
 const save=()=>localStorage.setItem(LS,JSON.stringify(st));
-let queue=[],cur=-1,player=null,ready=false,repeat=false,pending=null;
+let loadedAt=0,endLock=0,queue=[],cur=-1,player=null,ready=false,repeat=false,pending=null;
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const dur=x=>x.end-x.start;
 const key=x=>x.id+'@'+x.start;
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
-function base(){const T=TABS.find(t=>t.k===st.tab);return D.items.filter(T.f)}
+function base(){const T=TABS.find(t=>t.k===st.tab);return D.items.filter(T.f).sort((a,b)=>(a.posture==='chair'?0:1)-(b.posture==='chair'?0:1))}
 function build(){
   let a=base();
   if(st.part!=='전체')a=a.filter(x=>(x.target||'').includes(st.part));
@@ -180,7 +180,7 @@ function showNow(){
 }
 function playAt(i){
   if(i<0||i>=queue.length)return;
-  cur=i;const x=queue[i];
+  cur=i;const x=queue[i];loadedAt=Date.now();
   const args={videoId:x.id,startSeconds:x.start,endSeconds:x.end};
   if(!ready){pending=args;}else player.loadVideoById(args);
   if(ph)ph.style.display='none';
@@ -189,6 +189,7 @@ function playAt(i){
   const el=list.querySelector('.it.cur');el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function onEnd(){
+  if(Date.now()-endLock<1500)return;endLock=Date.now();
   const x=queue[cur];if(x){st.done[key(x)]=1;save()}
   if(repeat)return playAt(cur);
   if(cur+1<queue.length)playAt(cur+1);else{cur=-1;refresh(false);now.innerHTML='<div class="cnt">끝</div><h2>수고하셨습니다!</h2><div class="how">목록의 동작을 모두 마쳤습니다. 「섞기」를 누르면 다른 순서로 다시 할 수 있습니다.</div>'}
@@ -205,10 +206,10 @@ bRep.onclick=()=>{repeat=!repeat;bRep.classList.toggle('on',repeat);bRep.textCon
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
     events:{onReady:()=>{ready=true;player.setVolume(100);if(pending){player.loadVideoById(pending);pending=null}},
-            onStateChange:e=>{if(e.data===0)onEnd();if(e.data===1)bPlay.textContent='⏸ 멈춤';if(e.data===2)bPlay.textContent='▶ 계속'}}});
+            onStateChange:e=>{if(e.data===0&&Date.now()-loadedAt>2500)onEnd();if(e.data===1)bPlay.textContent='⏸ 멈춤';if(e.data===2)bPlay.textContent='▶ 계속'}}});
 };
 // 끝 시각을 넘겨도 멈추지 않는 경우 대비
-setInterval(()=>{if(!ready||cur<0)return;const x=queue[cur];try{if(player.getPlayerState()===1&&player.getCurrentTime()>=x.end+0.8){player.pauseVideo();onEnd()}}catch(e){}},700);
+setInterval(()=>{if(!ready||cur<0||Date.now()-loadedAt<2500)return;const x=queue[cur];try{const d=player.getVideoData();if(d&&d.video_id===x.id&&player.getPlayerState()===1){const t=player.getCurrentTime();if(t>=x.start-2&&t>=x.end+0.8){player.pauseVideo();onEnd()}}}catch(e){}},700);
 refresh(true);
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 </script>
