@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="version" content="v001">
+<title>자세별 운동 모음</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0D1C42">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--nv:#0D1C42;--nv2:#22396F;--nv0:#010736;--cr:#FCF1D0;--gd:#BF913C;--bg:#F4F5F8;--ln:#D9DDE6;--tx:#14182B;--sub:#4A5268;--rd:#C8322B;--gn:#1E7B4A;--or:#C46A10}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--tx);font-size:18px;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+header{background:var(--nv);color:#fff;padding:10px 16px calc(10px) 16px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px;font-weight:900;letter-spacing:-.5px;color:var(--cr);white-space:nowrap}
+header .src{font-size:15px;color:#C9D2EA;font-weight:600}
+header .ver{margin-left:auto;background:var(--gd);color:#fff;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:800;white-space:nowrap}
+#tabs{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--ln);scrollbar-width:none;position:sticky;top:0;z-index:5}
+.tab{flex:none;min-height:58px;padding:6px 16px;border-radius:16px;border:2px solid var(--ln);background:#fff;font-size:18px;font-weight:800;white-space:nowrap;line-height:1.15;text-align:left}
+.tab small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.tab.on{background:var(--nv);border-color:var(--nv);color:#fff}.tab.on small{color:var(--cr)}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 60px}
+.warn{background:#FDECEA;border:2px solid var(--rd);color:#7A1712;border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;margin-bottom:10px;line-height:1.45}
+.warn b{color:var(--rd)}
+.info{background:#EAF2FB;border:1px solid #B9D0EE;color:#173E6E;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;margin-bottom:10px;line-height:1.45}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.pl{background:#000;border-radius:16px;overflow:hidden;position:relative;padding-top:56.25%}
+.pl>div,.pl iframe{position:absolute;inset:0;width:100%;height:100%}
+.pl .ph{display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;text-align:center;padding:20px;background:linear-gradient(135deg,var(--nv0),var(--nv2))}
+.now{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-top:10px}
+.now .cnt{font-size:15px;font-weight:800;color:var(--gd)}
+.now h2{font-size:23px;font-weight:900;margin:2px 0 4px;letter-spacing:-.3px}
+.now .how{font-size:18px;line-height:1.5;color:var(--tx);font-weight:600}
+.now .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-block;border-radius:10px;padding:3px 9px;font-size:15px;font-weight:800;background:#EEF0F5;color:var(--sub);white-space:nowrap}
+.pill.t{background:#E7EDF9;color:var(--nv2)}.pill.r{background:#FFF3DA;color:#7A5A12}.pill.c{background:#FDECEA;color:var(--rd)}.pill.q{background:#FFF0E0;color:var(--or)}
+.now .cau{margin-top:6px;font-size:16px;color:var(--rd);font-weight:700}
+.now .orig{margin-top:6px;font-size:14px;color:var(--sub);font-weight:600}
+.now .orig a{color:var(--nv2)}
+.ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ctl button{min-height:58px;border-radius:14px;border:2px solid var(--ln);background:#fff;font-size:18px;font-weight:900}
+.ctl button.main{background:var(--nv);border-color:var(--nv);color:#fff}
+.ctl button.on{background:var(--gd);border-color:var(--gd);color:#fff}
+.side{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fl .lb{width:100%;font-size:15px;font-weight:800;color:var(--sub);margin-top:4px}
+.chip{min-height:46px;padding:0 13px;border-radius:23px;border:2px solid var(--ln);background:#fff;font-size:16px;font-weight:800;white-space:nowrap}
+.chip.on{background:var(--nv2);border-color:var(--nv2);color:#fff}
+.sum{font-size:17px;font-weight:800;margin:6px 0 8px;color:var(--nv)}
+.sum span{color:var(--gd)}
+#list{max-height:62vh;overflow-y:auto;border-top:1px solid var(--ln);-webkit-overflow-scrolling:touch}
+@media (max-width:900px){#list{max-height:none}}
+.it{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:9px 2px;border-bottom:1px solid #EEF0F4;cursor:pointer;align-items:center}
+.it.cur{background:#FFF8E6;border-radius:12px}
+.it.done .nm::after{content:" 완료";color:var(--gn);font-size:14px;font-weight:900}
+.it img{width:118px;height:66px;object-fit:cover;border-radius:10px;background:#ddd;display:block}
+.it .nm{font-size:18px;font-weight:900;line-height:1.3}
+.it .sb{font-size:15px;color:var(--sub);font-weight:600;margin-top:2px;line-height:1.35}
+.empty{padding:30px 10px;text-align:center;font-size:18px;color:var(--sub);font-weight:700}
+footer{max-width:1180px;margin:0 auto;padding:0 14px 40px;font-size:14px;color:var(--sub);line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>자세별 운동 모음</h1>
+  <span class="src">건강되찾기 프로젝트(EMS 최태선) 영상 122편에서 동작만 골라 이어 보기</span>
+  <span class="ver">v001 · 2026.12.26 14:39</span>
+</header>
+<nav id="tabs"></nav>
+<main>
+  <div id="note"></div>
+  <div class="grid">
+    <section>
+      <div class="pl"><div id="yt"></div><div class="ph" id="ph">아래 「▶ 시작」을 누르면<br>고른 동작만 이어서 재생됩니다</div></div>
+      <div class="now" id="now"></div>
+      <div class="ctl">
+        <button id="bPrev">◀ 이전</button>
+        <button id="bPlay" class="main">▶ 시작</button>
+        <button id="bNext">다음 ▶</button>
+        <button id="bRep">한 동작 반복</button>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="fl" id="fTime"></div>
+      <div class="fl" id="fPart"></div>
+      <div class="fl" id="fKind"></div>
+      <div class="sum" id="sum"></div>
+      <div id="list"></div>
+    </aside>
+  </div>
+</main>
+<footer>
+  영상은 내려받지 않고 유튜브 원본을 그대로 불러와 정해 둔 시작~끝 부분만 재생합니다. 조회수·저작권은 원래 채널에 그대로 남습니다.<br>
+  동작 구간은 자막을 보고 나눈 것이라 몇 초 어긋날 수 있습니다. 아프거나 불편하면 바로 멈추세요.
+</footer>
+<script src="data.js?v=v001"></script>
+<script>
+const D = window.WK, V = Object.fromEntries(D.videos.map(v=>[v.id,v]));
+const TABS = [
+  {k:'car',  i:'🚗', t:'운전석', s:'주차·정차 중', f:x=>(x.posture==='chair'||x.seat)&&x.car},
+  {k:'desk', i:'💻', t:'책상 의자', s:'일하다가', f:x=>(x.posture==='chair'&&x.desk)||x.seat},
+  {k:'chair',i:'🪑', t:'의자 전체', s:'앉아서', f:x=>x.posture==='chair'},
+  {k:'stand',i:'🧍', t:'서서', s:'선 자세', f:x=>x.posture==='stand'},
+  {k:'lying',i:'🛏', t:'누워서', s:'바로·옆으로', f:x=>x.posture==='lying'}
+];
+const NOTES = {
+  car:'<div class="warn"><b>운전 중에는 절대 보지 마세요.</b> 운전 중 영상 시청·조작은 도로교통법 위반입니다. 주차장·휴게소처럼 시동을 끄거나 완전히 멈춘 뒤에만 하세요. 좁은 운전석에서도 되는 작은 동작만 모았습니다.</div>',
+  desk:'<div class="info">책상 의자에 앉은 채로, 바닥에 눕거나 크게 일어나지 않고 할 수 있는 동작만 모았습니다.</div>',
+  chair:'<div class="info">의자에 앉아서 하는 동작 전체입니다. 바퀴 달린 의자는 미끄러질 수 있으니 고정된 의자를 쓰세요.</div>',
+  stand:'<div class="info">서서 하는 동작입니다. 「벽」 표시가 있는 동작은 벽이나 의자 등받이를 잡고 하세요.</div>',
+  lying:'<div class="info">바닥에 누워서 하는 동작입니다. 매트나 이불 위에서 하세요. 「폼롤러」 표시는 도구가 있어야 합니다.</div>'
+};
+const TIMES=[[0,'전체'],[5,'5분'],[10,'10분'],[15,'15분'],[30,'30분']];
+const LS='wk.state.v1';
+let st=Object.assign({tab:'desk',time:10,part:'전체',kind:'전체',shuffle:false,done:{}},JSON.parse(localStorage.getItem(LS)||'{}'));
+const save=()=>localStorage.setItem(LS,JSON.stringify(st));
+let queue=[],cur=-1,player=null,ready=false,repeat=false,pending=null;
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const dur=x=>x.end-x.start;
+const key=x=>x.id+'@'+x.start;
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function base(){const T=TABS.find(t=>t.k===st.tab);return D.items.filter(T.f)}
+function build(){
+  let a=base();
+  if(st.part!=='전체')a=a.filter(x=>(x.target||'').includes(st.part));
+  if(st.kind!=='전체')a=a.filter(x=>x.kind===st.kind);
+  a=a.slice();
+  if(st.shuffle){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+  if(st.time){const lim=st.time*60;let t=0,b=[];for(const x of a){if(t>=lim)break;if(t+dur(x)>lim+90&&b.length)continue;b.push(x);t+=dur(x)}a=b}
+  return a;
+}
+function renderTabs(){
+  tabs.innerHTML=TABS.map(t=>{const n=D.items.filter(t.f);const m=Math.round(n.reduce((s,x)=>s+dur(x),0)/60);
+    return `<button class="tab ${st.tab===t.k?'on':''}" data-k="${t.k}">${t.i} ${t.t}<small>${t.s} · ${n.length}동작 · ${m}분</small></button>`}).join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{st.tab=b.dataset.k;st.part='전체';st.kind='전체';save();refresh(true)});
+}
+function chips(el,label,arr,val,set){
+  el.innerHTML=`<div class="lb">${label}</div>`+arr.map(([v,t])=>`<button class="chip ${v===val?'on':''}" data-v="${v}">${t}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{set(isNaN(+b.dataset.v)||b.dataset.v===''?b.dataset.v:+b.dataset.v);save();refresh(true)});
+}
+function refresh(reset){
+  renderTabs();
+  note.innerHTML=NOTES[st.tab]||'';
+  const b=base();
+  const parts=[...new Set(b.flatMap(x=>(x.target||'').split(/[·,\/ ]+/).filter(Boolean)))];
+  const cntP=p=>b.filter(x=>(x.target||'').includes(p)).length;
+  const P=parts.filter(p=>cntP(p)>=2).sort((x,y)=>cntP(y)-cntP(x)).slice(0,12);
+  if(st.part!=='전체'&&!P.includes(st.part))st.part='전체';
+  const K=[...new Set(b.map(x=>x.kind).filter(Boolean))];
+  chips(fTime,'시간',TIMES.map(([v,t])=>[v,t]),st.time,v=>st.time=v);
+  fTime.insertAdjacentHTML('beforeend',`<button class="chip ${st.shuffle?'on':''}" id="bShuf">🔀 섞기</button>`);
+  bShuf.onclick=()=>{st.shuffle=!st.shuffle;save();refresh(true)};
+  chips(fPart,'부위',[['전체','전체'],...P.map(p=>[p,p])],st.part,v=>st.part=v);
+  chips(fKind,'종류',[['전체','전체'],...K.map(k=>[k,k])],st.kind,v=>st.kind=v);
+  if(reset){queue=build();cur=-1;if(player&&ready)player.stopVideo();ph&&(ph.style.display='')}
+  const tot=queue.reduce((s,x)=>s+dur(x),0);
+  sum.innerHTML=`지금 목록 <span>${queue.length}동작 · 약 ${Math.max(1,Math.round(tot/60))}분</span>`;
+  list.innerHTML=queue.length?queue.map((x,i)=>{const v=V[x.id];return `<div class="it ${i===cur?'cur':''} ${st.done[key(x)]?'done':''}" data-i="${i}">
+    <img loading="lazy" src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="">
+    <div><div class="nm">${i+1}. ${esc(x.name)}</div><div class="sb">${esc(x.target)} · ${mmss(dur(x))}${x.equip&&x.equip!=='없음'?' · '+esc(x.equip):''}${x.lyingSide==='side'?' · 옆으로':''}</div></div></div>`}).join(''):'<div class="empty">조건에 맞는 동작이 없습니다.<br>부위·종류를 「전체」로 바꿔 보세요.</div>';
+  list.querySelectorAll('.it').forEach(el=>el.onclick=()=>playAt(+el.dataset.i));
+  showNow();
+}
+function showNow(){
+  const x=queue[cur];
+  if(!x){now.innerHTML=`<div class="cnt">준비</div><h2>${TABS.find(t=>t.k===st.tab).i} ${TABS.find(t=>t.k===st.tab).t} 운동</h2><div class="how">오른쪽(휴대폰은 아래) 목록 순서대로 이어서 재생합니다. 동작을 눌러 바로 그 동작부터 시작할 수도 있습니다.</div>`;bPlay.textContent='▶ 시작';return}
+  const v=V[x.id];
+  now.innerHTML=`<div class="cnt">${cur+1} / ${queue.length} 동작</div><h2>${esc(x.name)}</h2>
+   <div class="how">${esc(x.how)}</div>
+   <div class="meta"><span class="pill t">${esc(x.target)}</span><span class="pill">${esc(x.kind)}</span>${x.reps?`<span class="pill r">${esc(x.reps)}</span>`:''}${x.equip&&x.equip!=='없음'?`<span class="pill q">${esc(x.equip)} 필요</span>`:''}<span class="pill">${mmss(dur(x))}</span>${x.seat&&x.posture!=='chair'?'<span class="pill t">원본은 '+(x.posture==='stand'?'서서':'누워서')+' · 앉아서도 가능</span>':''}${x.confidence==='낮음'?'<span class="pill c">구간 확인 필요</span>':''}</div>
+   ${x.caution?`<div class="cau">주의: ${esc(x.caution)}</div>`:''}
+   <div class="orig">원본: <a href="https://www.youtube.com/watch?v=${x.id}&t=${x.start}s" target="_blank" rel="noopener">${esc(v?v.title:'')}</a> (${mmss(x.start)}~${mmss(x.end)})</div>`;
+}
+function playAt(i){
+  if(i<0||i>=queue.length)return;
+  cur=i;const x=queue[i];
+  const args={videoId:x.id,startSeconds:x.start,endSeconds:x.end};
+  if(!ready){pending=args;}else player.loadVideoById(args);
+  if(ph)ph.style.display='none';
+  bPlay.textContent='⏸ 멈춤';
+  refresh(false);
+  const el=list.querySelector('.it.cur');el&&el.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function onEnd(){
+  const x=queue[cur];if(x){st.done[key(x)]=1;save()}
+  if(repeat)return playAt(cur);
+  if(cur+1<queue.length)playAt(cur+1);else{cur=-1;refresh(false);now.innerHTML='<div class="cnt">끝</div><h2>수고하셨습니다!</h2><div class="how">목록의 동작을 모두 마쳤습니다. 「섞기」를 누르면 다른 순서로 다시 할 수 있습니다.</div>'}
+}
+bPlay.onclick=()=>{
+  if(cur<0)return playAt(0);
+  if(!ready)return;
+  const s=player.getPlayerState();
+  if(s===1){player.pauseVideo();bPlay.textContent='▶ 계속'}else{player.playVideo();bPlay.textContent='⏸ 멈춤'}
+};
+bNext.onclick=()=>playAt(Math.min(queue.length-1,cur+1));
+bPrev.onclick=()=>playAt(Math.max(0,cur-1));
+bRep.onclick=()=>{repeat=!repeat;bRep.classList.toggle('on',repeat);bRep.textContent=repeat?'반복 중':'한 동작 반복'};
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
+    events:{onReady:()=>{ready=true;player.setVolume(100);if(pending){player.loadVideoById(pending);pending=null}},
+            onStateChange:e=>{if(e.data===0)onEnd();if(e.data===1)bPlay.textContent='⏸ 멈춤';if(e.data===2)bPlay.textContent='▶ 계속'}}});
+};
+// 끝 시각을 넘겨도 멈추지 않는 경우 대비
+setInterval(()=>{if(!ready||cur<0)return;const x=queue[cur];try{if(player.getPlayerState()===1&&player.getCurrentTime()>=x.end+0.8){player.pauseVideo();onEnd()}}catch(e){}},700);
+refresh(true);
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "name": "자세별 운동 모음",
+ "short_name": "운동 모음",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#F4F5F8",
+ "theme_color": "#0D1C42",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
