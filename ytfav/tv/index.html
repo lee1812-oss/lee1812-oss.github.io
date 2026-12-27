@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="v003"><!-- 요디아 TV v003 · 2026-12-19 10:21 재생 끊김 기록·자동 복구 -->
+<meta name="version" content="v004"><!-- 요디아 TV v004 · 2026-12-27 14:47 제목·로고 누르면 새로고침(첫 화면) / v003 재생 끊김 기록·자동 복구 -->
 <title>요디아 TV</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0A1230">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -134,7 +134,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 @media (max-height:620px){.nb{min-height:62px;margin-bottom:4px}.nb i{font-size:22px}#pvBtns button{height:50px}#pvBtns .zz{height:56px}}
 </style></head><body>
 <header id="top">
- <a id="brand" href="#" onclick="go('home');return false"><span class="lg"><i></i></span><span><b>요디아 TV</b><small id="ver"></small></span></a>
+ <a id="brand" href="./" title="누르면 새로고침 · 첫 화면" onclick="location.replace(location.pathname);return false"><span class="lg"><i></i></span><span><b>요디아 TV</b><small id="ver"></small></span></a>
  <form id="sf" autocomplete="off"><input id="q" type="search" placeholder="보고 싶은 것 찾기 (예: 바게트, 찬양)" enterkeyhint="search" autocomplete="off" spellcheck="false"><button id="mic" type="button" title="말로 찾기">🎙</button><button id="go" type="submit">🔍 찾기</button></form>
  <div id="clk"></div>
  <button id="sync" type="button" onclick="go('set')">☁</button>
@@ -151,7 +151,7 @@ button{cursor:pointer;-webkit-user-select:none;user-select:none}
 <div id="dlg"><div id="dlgB"></div></div>
 <div id="tst"></div>
 <script>
-var VER='v003', UPD='2026-12-19 10:21';
+var VER='v004', UPD='2026-12-27 14:47';
 var API='https://script.google.com/macros/s/AKfycby3X7q8busypLQJGRwRitG2vOF_9JDcmWNOi2MoW1AZsxns-7c79O4fujdpMl4WBdOLKw/exec';
 var TKEY='ytfav-tok', DKEY='ytv-data', PKEY='ytv-pref', FKEY='ytv-feed', HKEY='ytv-hist', SKEY='ytv-sq';
 function $(i){return document.getElementById(i)}
